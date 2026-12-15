@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ScriptJsonLd from "@/components/ScriptJsonLd";
 import { LAST_CHANCE_DAYS, getCleanupDefaults } from "@/lib/cleanup";
-import { APP_NAME, FIRST_SEND, LIMITS, SENDER_WARMUP, getSenderDomain, getSharedDomain, isCloud } from "@/lib/config";
+import { APP_NAME, FIRST_SEND, LIMITS, SENDER_WARMUP, getSharedDomain, isCloud } from "@/lib/config";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { HELP_PATH, getHelpGroups, getHelpHref } from "@/lib/help";
 import { getPageMetadata } from "@/lib/site";
@@ -92,7 +92,6 @@ const LINK_CLASS = "font-medium text-foreground underline decoration-foreground/
 // Plain text: the structured data repeats them for search results.
 function getQuestions() {
 	const sharedDomain = getSharedDomain();
-	const senderDomain = getSenderDomain();
 	const cleanup = getCleanupDefaults();
 	const { pause, block } = LIMITS;
 	return [
@@ -113,7 +112,7 @@ function getQuestions() {
 		},
 		sharedDomain && {
 			question: "Do I need my own domain?",
-			answer: `No. Each newsletter can send from hello@your-newsletter.${senderDomain}, with its website at your-newsletter.${sharedDomain}. Add your own domain anytime on the Domains page, and your emails move to it.`,
+			answer: "No. You can use the shared sending address and website for your newsletter. To send from your own domain, add it on the Domains page.",
 			href: getHelpHref("sender-addresses"),
 		},
 		{

@@ -1720,5 +1720,7 @@
   ". Signups and confirmation emails keep coming in over the plan's limits. Campaign sends stop with": ". Las suscripciones y los correos electrónicos de confirmación siguen llegando superando los límites del plan. Los envíos de campañas se detienen con",
   ". Welcome emails count toward the month's emails like issues: once they're used up, new subscribers get none until the count starts over or the plan grows, and don't get one later.": ". Los correos electrónicos de bienvenida cuentan para los correos electrónicos del mes como las ediciones: una vez que se agotan, los suscriptores nuevos no reciben ninguno hasta que el contador se reinicia o el plan crece, y no reciben ninguno más tarde.",
   "in": "en",
-  "says so.": "lo indica."
+  "says so.": "lo indica.",
+  "Do I need my own domain?": "¿Necesito un dominio propio?",
+  "No. You can use the shared sending address and website for your newsletter. To send from your own domain, add it on the Domains page.": "No. Puedes usar la dirección de envío compartida y el sitio web que te ofrece GuestMail AI para tu boletín. Si prefieres enviar desde tu propio dominio, añádelo en la página Dominios."
 }
