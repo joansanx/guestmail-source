@@ -10,8 +10,8 @@
 # on. The plans: one paragraph, {{plans}}, the list of what every plan has. The last call: its paragraphs.
 # {{tokens}} are filled from the code: lib/marketing/content-render.js lists them.
 # Every claim here is something the product does today, and every tool named is in lib/actions/registry.js.
-title: "Email marketing for hotels and restaurants"
-description: "GuestMail AI is email marketing for hotels and restaurants: a guest list with stays, campaigns from your Google reviews, and AI agents that run it."
+title: "Your AI email marketing manager for hotels and restaurants"
+description: "GuestMail AI drafts email campaigns for hotels and restaurants based on what guests love in their Google reviews. You decide what to send and when."
 slug: "home"
 lang: en
 date: 2026-11-21
@@ -35,7 +35,7 @@ faq:
     a: "Yes, with a plan. What the GuestMail AI dashboard does also works from an AI agent through its MCP server, with {{tool_count}} tools, and from code through its REST API: read your reputation, pick the guests, draft a campaign, import guests, schedule a send. Sending, scheduling and turning on an automation are marked as irreversible and tell the agent to ask you first. Whether it asks is up to the AI client you use."
 ---
 
-Turn Google reviews into email campaigns with AI. Review each draft before you send it.
+GuestMail AI turns your Google reviews into email campaigns. You review each draft and decide when to send.
 
 From {{starter_price}} a month for {{starter_emails}} emails, billed every quarter. {{sales_note}}
 

@@ -10,8 +10,8 @@
 # {{plans}} y la lista de lo que trae cada plan. El cierre: sus párrafos.
 # Los {{tokens}} salen del código: lib/marketing/content-render.js los lista.
 # Todo lo que se afirma aquí lo hace hoy el producto, y cada herramienta nombrada está en lib/actions/registry.js.
-title: "Email marketing para hoteles y restaurantes"
-description: "GuestMail AI es email marketing para hoteles y restaurantes: lista de huéspedes con estancias, campañas con tus reseñas de Google y agentes de IA."
+title: "Tu asistente de email marketing con IA para hoteles y restaurantes"
+description: "GuestMail AI prepara campañas de email para hoteles y restaurantes a partir de las reseñas de Google. Tú decides qué enviar y cuándo."
 slug: "home"
 lang: es
 date: 2026-11-22
@@ -37,7 +37,7 @@ faq:
     a: "Sí. El panel de GuestMail AI está en español y en inglés: cada persona elige el idioma en el menú de su cuenta y, mientras no lo elige, manda el de su navegador. Lo que ven tus huéspedes sale en el idioma que elijas para tu establecimiento, como la web que GuestMail AI te aloja con su formulario y el aviso legal de tus formularios. Las campañas las escribes tú en el idioma que quieras. El centro de ayuda y la documentación de la API están en inglés."
 ---
 
-Convierte las reseñas de Google en campañas de email con IA. Tú revisas el borrador antes del envío.
+GuestMail AI convierte tus reseñas de Google en campañas de email. Tú revisas cada borrador y decides cuándo enviarlo.
 
 Desde {{starter_price}} al mes por {{starter_emails}} emails, con cobro por trimestre. {{sales_note}}
 
