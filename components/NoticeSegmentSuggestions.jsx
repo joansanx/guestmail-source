@@ -20,7 +20,7 @@ export default async function NoticeSegmentSuggestions({ account, newsletterId }
 		>
 			<Sparkles className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
 			<span className="flex-1 text-pretty">
-				GuestMail found {suggestions.length === 1 ? "a segment" : `${suggestions.length} segments`} worth making from your contacts, like{" "}
+				GuestMail AI found {suggestions.length === 1 ? "a segment" : `${suggestions.length} segments`} worth making from your contacts, like{" "}
 				{examples}.
 			</span>
 			<span className="flex shrink-0 items-center gap-1 font-medium">

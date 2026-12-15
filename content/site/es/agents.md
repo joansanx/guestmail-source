@@ -1,8 +1,8 @@
 ---
 # Cada herramienta que se nombra aquí está en lib/actions/registry.js, y cada cliente en lib/docs/mcp-clients.js (la
 # configuración que documenta /docs/mcp). Los recuentos son {{tokens}} que salen del registro: nunca se escriben a mano.
-title: "Maneja GuestMail desde tu agente de IA"
-description: "El servidor MCP de GuestMail da a ChatGPT, Claude, Cursor y otros agentes de IA {{tool_count}} herramientas para el email de hoteles y restaurantes."
+title: "Maneja GuestMail AI desde tu agente de IA"
+description: "El servidor MCP de GuestMail AI da a ChatGPT, Claude, Cursor y otros agentes de IA {{tool_count}} herramientas para el email de hoteles y restaurantes."
 slug: "agents"
 lang: es
 date: 2026-11-22
@@ -10,27 +10,27 @@ updated: 2026-11-22
 status: published
 translationOf: "agents"
 faq:
-  - q: "¿Qué agentes de IA funcionan con GuestMail?"
-    a: "GuestMail documenta la configuración de {{client_count}} clientes de IA. ChatGPT, Claude y Grok Bot se conectan con tu inicio de sesión de GuestMail, sin copiar ninguna clave. Claude Code, Codex y Cursor se conectan con una clave de API de acceso completo. Todos llegan al mismo servidor MCP y a las mismas {{tool_count}} herramientas."
-  - q: "¿Cuántas herramientas tiene el servidor MCP de GuestMail?"
-    a: "El servidor MCP de GuestMail tiene {{tool_count}} herramientas, una por cada acción del panel, con las mismas entradas, comprobaciones y errores. {{read_tool_count}} de ellas solo leen. Un asistente conectado con una clave de solo altas ve una única herramienta, la que añade un contacto."
-  - q: "¿Puede un agente de IA enviar una campaña de GuestMail sin preguntarme?"
-    a: "GuestMail marca sus {{send_tool_count}} herramientas que envían o programan una campaña, añaden a alguien a una automatización o encienden una automatización o un email automático de hotel como acciones que no se pueden deshacer, y la descripción de cada una le dice al asistente que te pregunte antes. Las instrucciones del servidor le piden además que te enseñe el asunto y el número de contactos. Que pregunte depende del cliente de IA que uses. Una campaña que le dejas programar sale a su hora sin volver a preguntar. Una automatización que le dejas encender sigue enviando a cada persona que entra hasta que la apagas."
-  - q: "¿Conectar un agente de IA a GuestMail tiene un coste extra?"
-    a: "No. El servidor MCP y la API REST entran en todos los planes de GuestMail, desde {{starter_price}} al mes, sin ningún extra de IA. Necesitan un plan de pago para funcionar, igual que enviar. Lo que cueste tu cliente de IA es cosa tuya y de su proveedor. {{sales_note}}"
-  - q: "¿Qué no puede hacer un agente de IA en GuestMail?"
-    a: "Un agente de IA no puede pasar de lo que puede hacer tu cuenta de GuestMail: se le aplican los mismos límites del plan, las mismas reglas de remitente y las mismas comprobaciones antes de enviar, y solo llega a tu cuenta. No puede recuperar un email ya enviado ni borrar una campaña enviada. Con una clave de solo altas puede añadir contactos y nada más, y cada clave tiene {{requests_per_minute}} peticiones por minuto."
-  - q: "¿Cómo desconecto un agente de IA de GuestMail?"
-    a: "Abre la página API keys de tu panel de GuestMail. Lista tus claves y las aplicaciones que conectaste con tu inicio de sesión, cada una con la fecha de su último uso. Revoca una clave o desconecta una aplicación ahí y deja de funcionar en el momento. Una cuenta tiene hasta {{max_api_keys}} claves activas."
-  - q: "¿GuestMail entrena modelos de IA con los datos de mis huéspedes?"
-    a: "No. GuestMail no entrena modelos de IA con tu contenido ni con tus contactos, y no los vende. Lo que haga tu propio asistente de IA con los datos que lee a través de GuestMail se rige por las condiciones de la empresa que lo ofrece, así que elige uno cuyas condiciones aceptes para datos de huéspedes."
+  - q: "¿Qué agentes de IA funcionan con GuestMail AI?"
+    a: "GuestMail AI documenta la configuración de {{client_count}} clientes de IA. ChatGPT, Claude y Grok Bot se conectan con tu inicio de sesión de GuestMail AI, sin copiar ninguna clave. Claude Code, Codex y Cursor se conectan con una clave de API de acceso completo. Todos llegan al mismo servidor MCP y a las mismas {{tool_count}} herramientas."
+  - q: "¿Cuántas herramientas tiene el servidor MCP de GuestMail AI?"
+    a: "El servidor MCP de GuestMail AI tiene {{tool_count}} herramientas, una por cada acción del panel, con las mismas entradas, comprobaciones y errores. {{read_tool_count}} de ellas solo leen. Un asistente conectado con una clave de solo altas ve una única herramienta, la que añade un contacto."
+  - q: "¿Puede un agente de IA enviar una campaña de GuestMail AI sin preguntarme?"
+    a: "GuestMail AI marca sus {{send_tool_count}} herramientas que envían o programan una campaña, añaden a alguien a una automatización o encienden una automatización o un email automático de hotel como acciones que no se pueden deshacer, y la descripción de cada una le dice al asistente que te pregunte antes. Las instrucciones del servidor le piden además que te enseñe el asunto y el número de contactos. Que pregunte depende del cliente de IA que uses. Una campaña que le dejas programar sale a su hora sin volver a preguntar. Una automatización que le dejas encender sigue enviando a cada persona que entra hasta que la apagas."
+  - q: "¿Conectar un agente de IA a GuestMail AI tiene un coste extra?"
+    a: "No. El servidor MCP y la API REST entran en todos los planes de GuestMail AI, desde {{starter_price}} al mes, sin ningún extra de IA. Necesitan un plan de pago para funcionar, igual que enviar. Lo que cueste tu cliente de IA es cosa tuya y de su proveedor. {{sales_note}}"
+  - q: "¿Qué no puede hacer un agente de IA en GuestMail AI?"
+    a: "Un agente de IA no puede pasar de lo que puede hacer tu cuenta de GuestMail AI: se le aplican los mismos límites del plan, las mismas reglas de remitente y las mismas comprobaciones antes de enviar, y solo llega a tu cuenta. No puede recuperar un email ya enviado ni borrar una campaña enviada. Con una clave de solo altas puede añadir contactos y nada más, y cada clave tiene {{requests_per_minute}} peticiones por minuto."
+  - q: "¿Cómo desconecto un agente de IA de GuestMail AI?"
+    a: "Abre la página API keys de tu panel de GuestMail AI. Lista tus claves y las aplicaciones que conectaste con tu inicio de sesión, cada una con la fecha de su último uso. Revoca una clave o desconecta una aplicación ahí y deja de funcionar en el momento. Una cuenta tiene hasta {{max_api_keys}} claves activas."
+  - q: "¿GuestMail AI entrena modelos de IA con los datos de mis huéspedes?"
+    a: "No. GuestMail AI no entrena modelos de IA con tu contenido ni con tus contactos, y no los vende. Lo que haga tu propio asistente de IA con los datos que lee a través de GuestMail AI se rige por las condiciones de la empresa que lo ofrece, así que elige uno cuyas condiciones aceptes para datos de huéspedes."
 ---
 
-GuestMail es un software de email marketing para hoteles y restaurantes que un agente de IA puede manejar. Su servidor MCP da a ChatGPT, Claude, Grok Bot, Claude Code, Codex y Cursor {{tool_count}} herramientas: las mismas acciones del panel, con las mismas comprobaciones y los mismos límites del plan.
+GuestMail AI es un software de email marketing para hoteles y restaurantes que un agente de IA puede manejar. Su servidor MCP da a ChatGPT, Claude, Grok Bot, Claude Code, Codex y Cursor {{tool_count}} herramientas: las mismas acciones del panel, con las mismas comprobaciones y los mismos límites del plan.
 
 Tú sigues decidiendo qué sale. Las {{send_tool_count}} herramientas que envían o programan una campaña, añaden a alguien a una automatización o encienden una automatización o un email automático de hotel están marcadas como acciones que no se pueden deshacer y le dicen al asistente que te pregunte antes.
 
-## Qué puede hacer un agente de IA con GuestMail
+## Qué puede hacer un agente de IA con GuestMail AI
 
 Cada línea es un trabajo que puedes encargar, con las herramientas que usa el agente para hacerlo.
 
@@ -49,27 +49,27 @@ Cada línea es un trabajo que puedes encargar, con las herramientas que usa el a
 
 Esa tabla es una parte de la lista. La página de [configuración del MCP](/docs/mcp), en inglés, enseña las {{tool_count}} herramientas, y {{read_tool_count}} de ellas solo leen.
 
-## Qué clientes de IA se conectan a GuestMail
+## Qué clientes de IA se conectan a GuestMail AI
 
 | Cliente | Cómo se conecta |
 | --- | --- |
-| ChatGPT | Con tu inicio de sesión de GuestMail |
-| Claude, en claude.ai, Claude Desktop y las apps móviles | Con tu inicio de sesión de GuestMail |
-| Grok Bot | Con tu inicio de sesión de GuestMail |
+| ChatGPT | Con tu inicio de sesión de GuestMail AI |
+| Claude, en claude.ai, Claude Desktop y las apps móviles | Con tu inicio de sesión de GuestMail AI |
+| Grok Bot | Con tu inicio de sesión de GuestMail AI |
 | Claude Code | Con una clave de API de acceso completo |
 | Codex | Con una clave de API de acceso completo |
 | Cursor | Con una clave de API de acceso completo |
 
 OpenAI decide qué planes de ChatGPT pueden añadir un servidor MCP propio y hacer cambios con él. La página de configuración dice lo que aplica hoy.
 
-## Conecta un agente de IA a GuestMail
+## Conecta un agente de IA a GuestMail AI
 
-1. Añade el servidor MCP de GuestMail a tu asistente. Su dirección es `{{mcp_url}}`.
-2. Inicia sesión en GuestMail y pulsa Allow, en ChatGPT, Claude y Grok Bot. En Claude Code, Codex y Cursor, pega en su lugar una clave de acceso completo de la página API keys de tu panel.
+1. Añade el servidor MCP de GuestMail AI a tu asistente. Su dirección es `{{mcp_url}}`.
+2. Inicia sesión en GuestMail AI y pulsa Allow, en ChatGPT, Claude y Grok Bot. En Claude Code, Codex y Cursor, pega en su lugar una clave de acceso completo de la página API keys de tu panel.
 
 La [configuración del MCP](/docs/mcp) tiene los pasos exactos y la configuración de cada cliente. Un agente de IA necesita un plan de pago, igual que enviar. {{sales_note}}
 
-## Qué puede hacer cada tipo de acceso a GuestMail
+## Qué puede hacer cada tipo de acceso a GuestMail AI
 
 | Acceso | Qué puede hacer | Dónde va |
 | --- | --- | --- |
@@ -77,15 +77,15 @@ La [configuración del MCP](/docs/mcp) tiene los pasos exactos y la configuraci�
 | Clave de solo altas (signups only) | Solo {{signup_tools}} | El código de tu web, para un formulario de alta propio |
 | Aplicación conectada | Lo mismo que una clave de acceso completo, solo en tu cuenta, hasta que la desconectes | ChatGPT, Claude y Grok Bot |
 
-Una clave se enseña una sola vez y GuestMail solo guarda su hash. Una cuenta tiene hasta {{max_api_keys}} claves activas, y cada una tiene {{requests_per_minute}} peticiones por minuto entre la API y el servidor MCP. Revocar una clave o desconectar una aplicación la detiene en el momento.
+Una clave se enseña una sola vez y GuestMail AI solo guarda su hash. Una cuenta tiene hasta {{max_api_keys}} claves activas, y cada una tiene {{requests_per_minute}} peticiones por minuto entre la API y el servidor MCP. Revocar una clave o desconectar una aplicación la detiene en el momento.
 
-## Qué le pide GuestMail a un agente de IA que confirme
+## Qué le pide GuestMail AI a un agente de IA que confirme
 
 Un envío no se puede deshacer, así que {{send_tools}} están marcadas como destructivas, y la descripción de cada una le dice al asistente que te pregunte antes de ejecutarla. Las instrucciones del servidor le piden además que te enseñe el asunto y a cuántos contactos va. Que el asistente pregunte depende del cliente de IA que uses.
 
-`send_test_email` va a tus direcciones de prueba guardadas, o al titular de la cuenta si no hay ninguna, salvo que nombre otras direcciones. GuestMail no elige, ejecuta ni supervisa tu asistente: lo que hace se hace en tu nombre, como explica [cómo usa GuestMail la IA](/es/ai).
+`send_test_email` va a tus direcciones de prueba guardadas, o al titular de la cuenta si no hay ninguna, salvo que nombre otras direcciones. GuestMail AI no elige, ejecuta ni supervisa tu asistente: lo que hace se hace en tu nombre, como explica [cómo usa GuestMail AI la IA](/es/ai).
 
-## Peticiones que un agente de IA puede ejecutar en GuestMail
+## Peticiones que un agente de IA puede ejecutar en GuestMail AI
 
 1. "Redacta una campaña con nuestras tres mejores reseñas de Google y envíame una prueba." Usa `get_reputation`, `create_review_campaign` y `send_test_email`.
 2. "Importa los huéspedes de este fichero del mes pasado y dime a quién dejaste fuera y por qué." Usa `import_contacts`, `get_import` y `list_left_out`, con las filas que el asistente pueda leer.

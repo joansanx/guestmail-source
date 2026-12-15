@@ -323,7 +323,7 @@ function SectionSender({ draft, set, update, newsletter, domains, sharedDomain, 
 				htmlFor={POSTAL_ADDRESS_ID}
 				hint={
 					defaultPostalAddress && postalAddress === defaultPostalAddress ? (
-						"GuestMail's address is used by default. Replace it with yours anytime."
+						"GuestMail AI's address is used by default. Replace it with yours anytime."
 					) : postalAddress.trim() ? (
 						"Shown in the footer of every email. Anti-spam laws require one."
 					) : (
@@ -337,7 +337,7 @@ function SectionSender({ draft, set, update, newsletter, domains, sharedDomain, 
 										onClick={() => set("postalAddress", defaultPostalAddress)}
 										className="font-medium text-foreground underline decoration-foreground/30 underline-offset-2 transition-colors duration-150 hover:decoration-foreground"
 									>
-										Use GuestMail&apos;s address
+										Use GuestMail AI&apos;s address
 									</button>
 								</>
 							)}
@@ -562,7 +562,7 @@ function SectionCleanup({ draft, setDraft, set, newsletter, sender, previewNewsl
 					doesn&apos;t answer by a send {LAST_CHANCE_DAYS} days later becomes dormant: not unsubscribed, not deleted, and
 					back if they sign up again.
 				</p>
-				<Field label="Ignored issues" hint="In a row, counting from the first issue GuestMail sent">
+				<Field label="Ignored issues" hint="In a row, counting from the first issue GuestMail AI sent">
 					<Input
 						name="cleanupIssues"
 						type="number"
@@ -626,7 +626,7 @@ function SectionStoppedDomains({ totals, stagger }) {
 	return (
 		<Section title="Stopped for their domain" stagger={stagger}>
 			<p className="px-4 py-3 text-sm text-pretty text-muted-foreground">
-				GuestMail checks your contacts&apos; domains in the background.
+				GuestMail AI checks your contacts&apos; domains in the background.
 				{totals.isSpamListOn && " Contacts on a known spam domain stop getting issues at once."} Contacts on one that
 				can&apos;t receive email stop after two checks a day apart, and get issues again once it can.{" "}
 				<LinkHelp article="list-cleanup" section="domains" />

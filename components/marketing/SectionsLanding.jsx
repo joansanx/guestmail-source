@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Sparkles, Star, Users, Mail, Hotel, Utensils, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Hotel, Utensils } from "lucide-react";
 import { DEMO_ICONS, DEMO_PANELS, FEATURE_VISUALS } from "@/components/marketing/DemoLanding";
 import GalleryTemplates from "@/components/marketing/GalleryTemplates";
-import TabsPage, { PanelTab } from "@/components/TabsPage";
+import { PanelTab } from "@/components/TabsPage";
 import { Button } from "@/components/ui/button";
-import { getAppUrl } from "@/lib/config";
-import { getMcpClients, getMcpConnectors } from "@/lib/docs/mcp-clients";
+import IconBrand, { AGENTS } from "@/components/IconBrand";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { areSalesPaused } from "@/lib/config";
 import { DEMO_TABS, getDemo } from "@/lib/marketing/landing-demo";
 import { DEMO_VENUES, listLandingTemplates } from "@/lib/marketing/landing-templates";
 import { PLANS, getPrice } from "@/lib/plans";
@@ -50,103 +51,77 @@ export function ButtonsStart({ strings, pricingHref, className }) {
 	);
 }
 
-// A static, expandable example using the same data as the full assistant walkthrough.
-export function SectionHero({ lang, title, lead, price, strip, strings }) {
-	const demos = `#${strings.anchors.demos}`;
-	const { ask } = getDemo(lang);
-	const es = lang === "es";
-	const labels = es ? ["Reseñas", "Huéspedes", "Borrador"] : ["Reviews", "Guests", "Draft"];
+// Keep the headline in sync with the translated page title.
+export function SectionHero({ lang, title, lead, strings }) {
+	const separator = lang === "es" ? " para " : " for ";
+	const [intro, venues] = title.split(separator);
+	const [hotel, ...rest] = (venues ?? "").split(" ");
 	return (
-		<section className="flex flex-col">
-			<div className="relative isolate overflow-hidden bg-[#071523] text-white">
-				<div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_55%,#104858,transparent_56%)]" />
-				<svg aria-hidden="true" viewBox="0 0 1440 620" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 -z-10 size-full text-teal-300">
-					{Array.from({ length: 32 }, (_, i) => (
-						<path key={i} d={`M-50 ${530 + i * 5} C460 ${780 - i * 3} 590 ${580 - i * 10} 860 ${395 + i * 5} S1280 ${100 + i * 12} 1500 ${46 + i * 4}`} stroke="currentColor" strokeOpacity={0.08 + i / 220} fill="none" />
-					))}
-				</svg>
-				<div className={`${WIDTH} grid items-center gap-9 py-10 sm:py-16 lg:grid-cols-[1fr_1.04fr] lg:gap-16 lg:py-20`}>
-					<div className="flex min-w-0 flex-col items-start gap-5">
-						<p className="flex items-center gap-2 text-sm font-medium text-teal-200"><Sparkles size={17} aria-hidden="true" />{es ? "Campañas con IA" : "AI campaigns"}</p>
-						<h1 className="text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.055em] text-balance sm:text-6xl xl:text-[4.15rem]">{title}</h1>
-						<Html html={lead} className="max-w-lg text-base leading-7 text-pretty text-slate-300 sm:text-lg" />
-						<div className="flex flex-wrap gap-3">
-							<Button asChild size="lg" className="h-12 rounded-xl bg-teal-200 px-5 font-semibold text-slate-950 hover:bg-teal-100">
-								<a href="#demo"><Play size={16} aria-hidden="true" />{strings.seeDemo}</a>
-							</Button>
-							<Button asChild size="lg" className="h-12 rounded-xl border border-white/25 bg-white/5 px-5 text-white hover:bg-white/15">
-								<Link href="/signin">{strings.start} <ArrowRight data-icon="inline-end" /></Link>
-							</Button>
-						</div>
-						<Html html={price} className="max-w-md text-sm text-pretty text-slate-300" />
-					</div>
-					<div className="min-w-0 rounded-[26px] border border-white/25 bg-white/10 p-1.5 shadow-2xl backdrop-blur-md sm:p-2">
-						<div className="overflow-hidden rounded-[19px] bg-white text-slate-950">
-							<div className="flex items-center gap-2.5 border-b border-slate-100 px-4 py-4 font-semibold sm:px-6">
-								<Sparkles className="size-8 rounded-xl bg-slate-950 p-1.5 text-teal-200" aria-hidden="true" />{ask.title}
-								<span className="ml-auto rounded-full bg-teal-50 px-3 py-1 text-xs text-teal-800">Demo</span>
-							</div>
-							<div className="p-4 sm:p-6">
-								<p className="mb-4 ml-auto max-w-[94%] rounded-2xl rounded-br-sm bg-slate-100 px-4 py-3 text-[15px] leading-6">{ask.request}</p>
-								{[Star, Users, Mail].map((Icon, index) => (
-									<details data-campaign-step="" key={labels[index]} open={index === 2} className="group border-b border-slate-100 py-1">
-										<summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 text-sm font-semibold hover:text-teal-800 [&::-webkit-details-marker]:hidden">
-											<Icon className="size-4 text-teal-800" aria-hidden="true" />{labels[index]}
-											<Check className="ml-auto size-5 rounded-full bg-teal-50 p-0.5 text-teal-700" aria-hidden="true" />
-											<ChevronDown className="size-4 group-open:rotate-180" aria-hidden="true" />
-										</summary>
-										<p className="pb-3 pl-7 text-sm leading-6 text-slate-600">{ask.steps[index].result}</p>
-									</details>
-								))}
-								<a href="#demo" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-teal-800 hover:underline">{es ? "Ver todos los pasos" : "View all steps"} <ArrowRight size={16} aria-hidden="true" /></a>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<p className="border-b border-border/60 bg-card px-4 py-4 text-center text-[15px] leading-6 text-pretty">
-				<Html as="span" html={strip} />{" "}
-				<a href={demos} className="inline-flex items-center gap-1 font-medium whitespace-nowrap underline underline-offset-4">
-					{strings.seeDemos} <ArrowRight className="size-3.5" aria-hidden="true" />
-				</a>
-			</p>
+		<section data-product-hero="" className="relative isolate px-4 pt-12 text-center sm:pt-20">
+			<div aria-hidden="true" className="absolute inset-0 -z-10 mx-auto max-w-6xl bg-dots [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_50%_0%,black,transparent_72%)]" />
+			<h1 className="font-display mx-auto max-w-6xl text-[clamp(2.3rem,5.25vw,4.25rem)] leading-[1.02] font-[540] tracking-[-0.045em] text-balance">
+				{venues ? <>
+				<span className="block">{intro}</span>{" "}
+				{lang === "es" ? "para" : "for"}{" "}
+				<span className="whitespace-nowrap"><Hotel aria-hidden="true" className="mr-[0.21em] inline-block size-[0.76em] translate-y-[-0.07em] rounded-[0.2em] bg-[#ffdf19] p-[0.12em] align-middle text-neutral-950 shadow-md" /><span className="bg-[linear-gradient(transparent_62%,var(--border)_62%,var(--border)_92%,transparent_92%)]">{hotel}</span></span>{" "}
+				{rest.join(" ")}
+				</> : title}
+			</h1>
+			<Html html={lead} className="mx-auto mt-5 max-w-[28rem] text-[17px] leading-8 text-balance text-muted-foreground" />
+			<Button asChild size="lg" className="mt-8 h-[42px]! rounded-lg px-5">
+				<Link href="/signin">{strings.start} <ArrowRight data-icon="inline-end" /></Link>
+			</Button>
+			{areSalesPaused() && <p className="mt-3 text-xs text-muted-foreground">{strings.salesBand.split(".")[0]}.</p>}
 		</section>
 	);
 }
 
-// The demo: a tab for each h3 of the section, its paragraph above the screen it opens (components/marketing/DemoLanding.jsx),
-// every panel in the server's HTML. Then the section's own paragraph, that an agent can do all of it, and the AI
-// assistants the docs set up (/docs/mcp), by name.
-export function SectionDemo({ section, strings, lang }) {
+export function SectionDemo({ section, strings, lang, price, strip }) {
 	const demo = getDemo(lang);
-	const tabs = section.items.map(({ title }, index) => ({ value: DEMO_TABS[index], label: title, icon: DEMO_ICONS[DEMO_TABS[index]] }));
-	const clients = [...getMcpConnectors(getAppUrl()), ...getMcpClients(getAppUrl())].map(({ name }) => name);
 	return (
-		<section aria-labelledby="demo" className={`${WIDTH} flex flex-col gap-6`}>
-			<h2 id="demo" className={`${HEADING} ${ANCHORED} text-center`}>
-				{section.title}
-			</h2>
-			<TabsPage tabs={tabs} className="gap-5 [&_[role=tablist]]:justify-center-safe">
+		<section aria-labelledby="demo" className="mx-auto mt-10 w-full max-w-[1042px] min-w-0 px-3 sm:px-6">
+			<h2 id="demo" className="sr-only scroll-mt-20">{section.title}</h2>
+			<Tabs defaultValue="automations" className="min-w-0 gap-8">
+				<TabsList className="mx-auto flex h-auto max-w-full flex-wrap justify-center gap-1 rounded-2xl bg-foreground/5 p-1 group-data-horizontal/tabs:h-auto md:rounded-full">
+					{section.items.map(({ title }, index) => {
+						const value = DEMO_TABS[index];
+						const Icon = DEMO_ICONS[value];
+						return (
+							<TabsTrigger key={value} value={value} className="h-9 flex-none gap-2 rounded-full px-2.5 text-xs data-active:shadow-sm sm:px-4 sm:text-sm">
+								<Icon aria-hidden="true" />{title}
+							</TabsTrigger>
+						);
+					})}
+				</TabsList>
 				{section.items.map(({ title, html }, index) => {
 					const Panel = DEMO_PANELS[DEMO_TABS[index]];
 					return (
-						<PanelTab key={title} value={DEMO_TABS[index]} className="flex flex-col gap-4">
-							<Html html={html} className={`${TEXT} ${CENTERED} ${LINKS} ${CODE} sm:min-h-18`} />
+						<PanelTab key={title} value={DEMO_TABS[index]} className="relative flex min-w-0 flex-col">
 							<Panel demo={demo} />
+							<details data-demo-note="" className="mt-5 text-center text-xs text-muted-foreground">
+								<summary className="cursor-pointer">{strings.demo.note}</summary>
+								<Html html={html} className={`${TEXT} ${CENTERED} ${LINKS} ${CODE} mt-2`} />
+							</details>
 						</PanelTab>
 					);
 				})}
-			</TabsPage>
-			<p className="text-center text-xs text-muted-foreground">{strings.demo.note}</p>
-			<div className="mt-4 flex flex-col items-center gap-3 text-center">
-				<Html html={section.paragraphs[0]} className={`text-lg leading-7 font-medium text-pretty ${LINKS}`} />
-				<ul className="flex flex-wrap justify-center gap-2">
-					{clients.map((name) => (
-						<li key={name} className="rounded-full bg-card px-3 py-1 text-sm text-muted-foreground shadow-border">
-							{name}
+			</Tabs>
+			<div className="mt-4 flex flex-col items-center gap-4 text-center">
+				<Html html={section.paragraphs[0]} className="text-[15px] leading-6 text-muted-foreground [&_a]:font-medium [&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4" />
+				<ul className="flex justify-center gap-3">
+					{AGENTS.map(({ id, name }) => (
+						<li key={id}>
+							<Link href={`/docs/mcp#${id}`} title={name} aria-label={name} className="block rounded-lg transition-transform hover:-translate-y-1">
+								<IconBrand brand={id} className="size-9" />
+							</Link>
 						</li>
 					))}
 				</ul>
+				<Html html={price} className={`${TEXT} mt-8`} />
+				<p className={TEXT}>
+					<Html as="span" html={strip} />{" "}
+					<a href={`#${strings.anchors.demos}`} className="font-medium text-foreground underline underline-offset-4">{strings.seeDemos}</a>
+				</p>
 			</div>
 		</section>
 	);

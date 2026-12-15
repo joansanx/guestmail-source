@@ -54,7 +54,7 @@ export function StepsVenue({ serverAction, isAddition = false }) {
 	const [isSearching, startSearching] = useTransition();
 	const [place, setPlace] = useState(null);
 	const [topics, setTopics] = useState(TOPICS.hotel.slice(0, 4));
-	const [language, setLanguage] = useState("es");
+	const [language, setLanguage] = useState("en");
 	const offer = OFFER_PRESETS[kind][0];
 	const word = { hotel: "hotel", restaurant: "restaurant", other: "business" }[kind];
 	const title = isAddition ? COMPACT_TITLE_CLASS : TITLE_CLASS;
@@ -103,7 +103,7 @@ export function StepsVenue({ serverAction, isAddition = false }) {
 					<p className="mt-3 text-pretty text-muted-foreground">
 						{isAddition
 							? "It gets its own newsletter, website and content agent, set up from Google Maps."
-							: "GuestMail sets itself up from it: your venue, your first ideas and your first draft."}
+							: "GuestMail AI sets itself up from it: your venue, your first ideas and your first draft."}
 					</p>
 					<div className={cn("mt-6 grid gap-3", !isAddition && "sm:grid-cols-3")}>
 						{KINDS.map(({ id, label, icon: Icon }) => (

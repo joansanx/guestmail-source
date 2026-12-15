@@ -19,7 +19,7 @@ export default function GettingStartedPage() {
 			<h2 id="activity">Activity at a glance</h2>
 			<p>The top of Overview shows current active subscribers, drafts, scheduled campaigns and paused campaigns for the selected venue. Open a row to see a contact, booking or campaign. Bookings use the booking or update time, with the arrival date below. Changes without a known date are omitted. Owners and admins can also see the latest step or outcome of each automation run and automatic hotel emails sent. Expand More activity to see up to ten entries. The next five scheduled campaigns appear in sending order. The date selector at the top applies to email performance.</p>
 			<h2 id="campaign-guide">Your first campaign</h2>
-			<p>Open <LinkApp href="/">Overview</LinkApp> and choose GuestMail or your assistant in the campaign guide. Pick Hotel or Restaurant to copy an example or a prompt. Connect your assistant using its setup instructions first. Copying a prompt does not connect an account or send an email.</p>
+			<p>Open <LinkApp href="/">Overview</LinkApp> and choose GuestMail or your assistant under AI assistants. Pick Hotel or Restaurant to copy an example or a prompt. Connect your assistant using its setup instructions first. Copying a prompt does not connect an account or send an email.</p>
 			<h2 id="sign-in">Sign in</h2>
 			<p>
 				{isGoogleEnabled() ? "Sign in with Google, or with your email address: " : "Sign in with your email address: "}

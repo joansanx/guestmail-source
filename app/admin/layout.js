@@ -1,3 +1,4 @@
+import TranslatePage from "@/components/TranslatePage";
 import Link from "next/link";
 import { signOut } from "@/app/signin/actions";
 import ButtonSignout from "@/components/ButtonSignout";
@@ -17,6 +18,7 @@ export default async function AdminLayout({ children }) {
 
 	return (
 		<div className="flex min-h-dvh flex-col">
+			<TranslatePage admin />
 			<header className="sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur-md">
 				<div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 md:px-10">
 					<LogoWordmark href="/admin">

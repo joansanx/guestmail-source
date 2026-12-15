@@ -25,7 +25,7 @@ GuestMail pone 5 cookies propias, todas en el panel: una que mantiene tu sesión
 | `newsletter` | Recuerda cuál de tus establecimientos tiene abierto el panel | 1 año |
 | `sidebar` | Recuerda si plegaste el menú del panel | 1 año |
 | `tz` | Guarda la zona horaria de tu navegador, para enseñar fechas y horas en tu hora local | 1 año |
-| `locale` | Recuerda el idioma del panel, solo si lo eliges en el menú de tu cuenta | 1 año |
+| `locale` | Recuerda el idioma del panel, solo si eliges un idioma | 1 año |
 
 Mientras inicias sesión o conectas una aplicación, el sistema de acceso puede poner otras cookies de corta duración cuyo nombre empieza por `better-auth`, para completar ese paso.
 

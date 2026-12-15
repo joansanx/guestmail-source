@@ -35,7 +35,7 @@ export default function FormLegal({ newsletter, siteUrl, notice }) {
 		<form onSubmit={save} className="flex flex-col gap-4">
 			<Section title="Who you are in law" stagger={1}>
 				<p className="px-4 pb-1 text-sm text-pretty text-muted-foreground">
-					You decide who gets your emails, so in law you&apos;re responsible for your subscribers&apos; data and GuestMail processes it for you.
+					You decide who gets your emails, so in law you&apos;re responsible for your subscribers&apos; data and GuestMail AI processes it for you.
 					The notice under your forms, your privacy page and the footer of every email show these details.
 				</p>
 				<Field label="Legal name" hint="As on your invoices, like Hoteles Sol SL. Empty: your newsletter's name.">
@@ -51,7 +51,7 @@ export default function FormLegal({ newsletter, siteUrl, notice }) {
 					label="Privacy policy"
 					hint={
 						<>
-							Your own, if you have one. Empty: GuestMail writes one with these details at{" "}
+							Your own, if you have one. Empty: GuestMail AI writes one with these details at{" "}
 							<a href={`${siteUrl}/privacy`} target="_blank" rel="noreferrer" className="underline underline-offset-2">
 								{`${siteUrl.replace(/^https?:\/\//, "")}/privacy`}
 							</a>

@@ -2,7 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import ProviderTheme from "@/components/ProviderTheme";
 import Toaster from "@/components/Toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { APP_NAME } from "@/lib/config";
+import { PRODUCT_NAME } from "@/lib/config";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -11,7 +11,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 // The icon files in app/ apply wherever a page sets no icons; archive pages set the newsletter's logo.
 // favicon.ico sits in public/ because Next links app/favicon.ico on every page, archive pages included.
 export const metadata = {
-	title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
+	title: { default: PRODUCT_NAME, template: `%s · ${PRODUCT_NAME}` },
 	robots: { index: false, follow: false },
 };
 

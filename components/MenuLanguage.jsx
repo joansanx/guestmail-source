@@ -44,14 +44,15 @@ function RadioGroupLanguage() {
 	);
 }
 
-// The same answer the server gave this page: the cookie, else the browser's first language.
+// The same answer the server gave this page: the cookie, else English.
 function readLocale() {
 	if (typeof document === "undefined") return DEFAULT_LOCALE;
 	const saved = document.cookie.match(new RegExp(`(?:^|; )${LOCALE_COOKIE}=([^;]*)`))?.[1];
-	return resolveLocale(saved, navigator.languages?.join(","));
+	return resolveLocale(saved);
 }
 
-function chooseLocale(locale) {
+export function chooseLocale(locale, destination) {
 	document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
-	window.location.reload();
+	if (typeof destination === "string") window.location.assign(destination);
+	else window.location.reload();
 }

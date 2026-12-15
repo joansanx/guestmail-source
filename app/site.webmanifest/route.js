@@ -1,4 +1,4 @@
-import { APP_NAME } from "@/lib/config";
+import { PRODUCT_NAME } from "@/lib/config";
 
 export const dynamic = "force-static";
 
@@ -9,8 +9,8 @@ export function GET() {
 	return Response.json(
 		{
 			id: "/",
-			name: APP_NAME,
-			short_name: APP_NAME,
+			name: PRODUCT_NAME,
+			short_name: PRODUCT_NAME,
 			start_url: "/",
 			display: "standalone",
 			background_color: "#ffffff",

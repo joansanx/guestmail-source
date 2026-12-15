@@ -11,7 +11,7 @@
 # Los {{tokens}} salen del código: lib/marketing/content-render.js los lista.
 # Todo lo que se afirma aquí lo hace hoy el producto, y cada herramienta nombrada está en lib/actions/registry.js.
 title: "Email marketing para hoteles y restaurantes"
-description: "GuestMail es email marketing para hoteles y restaurantes: lista de huéspedes con estancias, campañas con tus reseñas de Google y agentes de IA."
+description: "GuestMail AI es email marketing para hoteles y restaurantes: lista de huéspedes con estancias, campañas con tus reseñas de Google y agentes de IA."
 slug: "home"
 lang: es
 date: 2026-11-22
@@ -19,37 +19,37 @@ updated: 2026-12-15
 status: published
 translationOf: "home"
 faq:
-  - q: "¿Qué es GuestMail?"
-    a: "GuestMail es una herramienta de email para hoteles y restaurantes. Guarda la lista de huéspedes con sus estancias y reservas, envía campañas y newsletters, lanza automatizaciones cuando alguien se apunta o entra una reserva nueva, da a tu establecimiento una web con un formulario y un popup con el código de tu oferta, y convierte tus reseñas de Google Maps en el borrador de una campaña. Los planes empiezan en {{starter_price}} al mes. {{sales_note}}"
-  - q: "¿Cuánto cuesta GuestMail?"
-    a: "GuestMail cuesta desde {{starter_price}} al mes, con {{starter_emails}} emails mensuales y hasta {{starter_contacts}} contactos activos, y se cobra cada 3 meses, es decir {{starter_quarter}} por trimestre. Todos los planes traen todas las funciones. Quien se dio de baja, rebotó o quedó inactivo sigue en tu lista y no cuenta. {{sales_note}}"
-  - q: "¿Cómo sé qué plan de GuestMail necesito?"
-    a: "Cada plan de GuestMail fija dos números: los emails que puedes enviar al mes y los contactos activos que puedes tener. Starter cubre {{starter_emails}} emails y {{starter_contacts}} contactos activos. Quien se dio de baja, rebotó o quedó inactivo sigue en tu lista sin contar."
-  - q: "¿Cómo usa GuestMail mis reseñas de Google?"
-    a: "Conectas una vez tu ficha de Google Maps. GuestMail lee en vivo tu nota y las 5 reseñas que Google Maps considera más relevantes, marca hasta 3 que merece la pena citar y redacta con ellas el borrador de una campaña, cada cita con su autor y un enlace a la reseña. Tú lees el borrador y decides qué se envía."
-  - q: "¿GuestMail funciona con mi PMS, mi motor de reservas o el programa de reservas de mi restaurante?"
-    a: "GuestMail importa el CSV que exporta cualquiera de ellos: el huésped, las fechas de la estancia o de la reserva, el canal y el consentimiento comercial. También te da una URL privada que recibe cada reserva nueva en JSON, para que la envíe un PMS, un motor de reservas o una herramienta como Zapier, Make o n8n. Todavía no tiene una conexión propia con un PMS concreto."
-  - q: "¿Cómo gestiona GuestMail el consentimiento y las bajas?"
-    a: "GuestMail te pide confirmar, en cada importación, que esas personas aceptaron recibir tus emails. La doble confirmación viene activada de serie: quien se apunta por el formulario confirma por email antes de entrar en la lista. Cada email lleva un enlace de baja que funciona en 1 clic, y las direcciones que rebotan y quien marca tus emails como spam dejan de recibir emails sin que hagas nada."
-  - q: "¿Puede un agente de IA manejar GuestMail?"
-    a: "Sí, con un plan. Lo que hace el panel de GuestMail también lo hace un agente de IA por su servidor MCP, con {{tool_count}} herramientas, y tu propio código por su API REST: leer tu reputación, elegir a los huéspedes, redactar una campaña, importar huéspedes o programar un envío. Enviar, programar y encender una automatización están marcados como irreversibles y le dicen al agente que te pregunte antes. Que pregunte depende del cliente de IA que uses."
-  - q: "¿GuestMail está en español?"
-    a: "Sí. El panel de GuestMail está en español y en inglés: cada persona elige el idioma en el menú de su cuenta y, mientras no lo elige, manda el de su navegador. Lo que ven tus huéspedes sale en el idioma que elijas para tu establecimiento, como la web que GuestMail te aloja con su formulario y el aviso legal de tus formularios. Las campañas las escribes tú en el idioma que quieras. El centro de ayuda y la documentación de la API están en inglés."
+  - q: "¿Qué es GuestMail AI?"
+    a: "GuestMail AI es una herramienta de email para hoteles y restaurantes. Guarda la lista de huéspedes con sus estancias y reservas, envía campañas y newsletters, lanza automatizaciones cuando alguien se apunta o entra una reserva nueva, da a tu establecimiento una web con un formulario y un popup con el código de tu oferta, y convierte tus reseñas de Google Maps en el borrador de una campaña. Los planes empiezan en {{starter_price}} al mes. {{sales_note}}"
+  - q: "¿Cuánto cuesta GuestMail AI?"
+    a: "GuestMail AI cuesta desde {{starter_price}} al mes, con {{starter_emails}} emails mensuales y hasta {{starter_contacts}} contactos activos, y se cobra cada 3 meses, es decir {{starter_quarter}} por trimestre. Todos los planes traen todas las funciones. Quien se dio de baja, rebotó o quedó inactivo sigue en tu lista y no cuenta. {{sales_note}}"
+  - q: "¿Cómo sé qué plan de GuestMail AI necesito?"
+    a: "Cada plan de GuestMail AI fija dos números: los emails que puedes enviar al mes y los contactos activos que puedes tener. Starter cubre {{starter_emails}} emails y {{starter_contacts}} contactos activos. Quien se dio de baja, rebotó o quedó inactivo sigue en tu lista sin contar."
+  - q: "¿Cómo usa GuestMail AI mis reseñas de Google?"
+    a: "Conectas una vez tu ficha de Google Maps. GuestMail AI lee en vivo tu nota y las 5 reseñas que Google Maps considera más relevantes, marca hasta 3 que merece la pena citar y redacta con ellas el borrador de una campaña, cada cita con su autor y un enlace a la reseña. Tú lees el borrador y decides qué se envía."
+  - q: "¿GuestMail AI funciona con mi PMS, mi motor de reservas o el programa de reservas de mi restaurante?"
+    a: "GuestMail AI importa el CSV que exporta cualquiera de ellos: el huésped, las fechas de la estancia o de la reserva, el canal y el consentimiento comercial. También te da una URL privada que recibe cada reserva nueva en JSON, para que la envíe un PMS, un motor de reservas o una herramienta como Zapier, Make o n8n. Todavía no tiene una conexión propia con un PMS concreto."
+  - q: "¿Cómo gestiona GuestMail AI el consentimiento y las bajas?"
+    a: "GuestMail AI te pide confirmar, en cada importación, que esas personas aceptaron recibir tus emails. La doble confirmación viene activada de serie: quien se apunta por el formulario confirma por email antes de entrar en la lista. Cada email lleva un enlace de baja que funciona en 1 clic, y las direcciones que rebotan y quien marca tus emails como spam dejan de recibir emails sin que hagas nada."
+  - q: "¿Puede un agente de IA manejar GuestMail AI?"
+    a: "Sí, con un plan. Lo que hace el panel de GuestMail AI también lo hace un agente de IA por su servidor MCP, con {{tool_count}} herramientas, y tu propio código por su API REST: leer tu reputación, elegir a los huéspedes, redactar una campaña, importar huéspedes o programar un envío. Enviar, programar y encender una automatización están marcados como irreversibles y le dicen al agente que te pregunte antes. Que pregunte depende del cliente de IA que uses."
+  - q: "¿GuestMail AI está en español?"
+    a: "Sí. El panel de GuestMail AI está en español y en inglés: cada persona elige el idioma en el menú de su cuenta y, mientras no lo elige, manda el de su navegador. Lo que ven tus huéspedes sale en el idioma que elijas para tu establecimiento, como la web que GuestMail AI te aloja con su formulario y el aviso legal de tus formularios. Las campañas las escribes tú en el idioma que quieras. El centro de ayuda y la documentación de la API están en inglés."
 ---
 
-Pide a tu asistente de IA que prepare una campaña para quienes aún no han vuelto. GuestMail reúne sus estancias y tus reseñas de Google en un borrador que puedes revisar antes de enviarlo.
+Convierte las reseñas de Google en campañas de email con IA. Tú revisas el borrador antes del envío.
 
 Desde {{starter_price}} al mes por {{starter_emails}} emails, con cobro por trimestre. {{sales_note}}
 
 Prueba una demo que funciona: suscríbete al Hotel Brisa Lenta o a Tres Higueras, dos locales inventados, y recibe su correo de bienvenida.
 
-## GuestMail en acción
+## GuestMail AI en acción
 
 Todo lo que ves aquí también lo puede hacer tu agente de IA. [Mira cómo](/es/agents)
 
 ### Pregunta a tu IA
 
-Pídelo con tus palabras. Tu agente lee tus reseñas, elige a los huéspedes, escribe el borrador y te manda una prueba. GuestMail le dice que te pregunte antes de programar o enviar.
+Pídelo con tus palabras. Tu agente lee tus reseñas, elige a los huéspedes, escribe el borrador y te manda una prueba. GuestMail AI le dice que te pregunte antes de programar o enviar.
 
 ### Escribir
 
@@ -61,7 +61,7 @@ La ficha de cada huésped guarda sus estancias y reservas, con el canal, la habi
 
 ### Reseñas
 
-Conecta tu ficha de Google Maps. GuestMail lee las 5 reseñas que Google considera más relevantes, marca hasta 3 que merece la pena citar y redacta la campaña, cada cita con su autor y su enlace.
+Conecta tu ficha de Google Maps. GuestMail AI lee las 5 reseñas que Google considera más relevantes, marca hasta 3 que merece la pena citar y redacta la campaña, cada cita con su autor y su enlace.
 
 ### Automatizaciones
 
@@ -69,17 +69,17 @@ Dibuja el camino de cada huésped: qué lo pone en marcha, como apuntarse, una e
 
 ### Web
 
-Tu establecimiento tiene su propia web en GuestMail, con tu oferta, un formulario de alta y una página por cada campaña que envías, que los buscadores pueden encontrar. [Web, en el centro de ayuda (en inglés)](/help/website)
+Tu establecimiento tiene su propia web en GuestMail AI, con tu oferta, un formulario de alta y una página por cada campaña que envías, que los buscadores pueden encontrar. [Web, en el centro de ayuda (en inglés)](/help/website)
 
-## Plantillas de correo de GuestMail para hoteles y restaurantes
+## Plantillas de correo de GuestMail AI para hoteles y restaurantes
 
 Elige un diseño y pon tus palabras. Cada uno se abre en el editor como un borrador, con fotos que puedes cambiar.
 
 El Hotel Brisa Lenta y Tres Higueras son locales inventados para enseñar las plantillas, y sus precios y fechas son de ejemplo.
 
-## Prueba GuestMail como huésped o como comensal
+## Prueba GuestMail AI como huésped o como comensal
 
-Suscríbete y te llegará su correo de bienvenida, como a cualquiera que se apunte en su web. Son locales inventados que GuestMail usa como demo, y ese correo es el único que envían.
+Suscríbete y te llegará su correo de bienvenida, como a cualquiera que se apunte en su web. Son locales inventados que GuestMail AI usa como demo, y ese correo es el único que envían.
 
 ### Hotel Brisa Lenta
 
@@ -89,7 +89,7 @@ Un hotel en la costa mediterránea.
 
 Un restaurante de cocina de temporada.
 
-## Qué le da GuestMail a un hotel o a un restaurante
+## Qué le da GuestMail AI a un hotel o a un restaurante
 
 ### Programación
 
@@ -127,9 +127,9 @@ Doble confirmación, baja en un clic, gestión de rebotes y quejas, y una limpie
 
 Invita a quienes escriben y envían contigo, cada uno con su propio acceso, como admin o como miembro. [Equipo, en el centro de ayuda (en inglés)](/help/team)
 
-## Tu agente de IA hace en GuestMail todo lo que haces tú
+## Tu agente de IA hace en GuestMail AI todo lo que haces tú
 
-Conecta GuestMail a ChatGPT, Claude o Grok Bot con tu cuenta de GuestMail, o a Claude Code, Codex y Cursor con una clave de API. En ChatGPT, eso es en los espacios de trabajo Business, Enterprise y Edu. El agente trabaja con las mismas {{tool_count}} acciones del panel, con las mismas comprobaciones y los mismos límites del plan.
+Conecta GuestMail AI a ChatGPT, Claude o Grok Bot con tu cuenta de GuestMail AI, o a Claude Code, Codex y Cursor con una clave de API. En ChatGPT, eso es en los espacios de trabajo Business, Enterprise y Edu. El agente trabaja con las mismas {{tool_count}} acciones del panel, con las mismas comprobaciones y los mismos límites del plan.
 
 - **ChatGPT** lee tus reseñas de Google: `get_reputation`
 - **Claude** encuentra a los huéspedes que se alojaron en los últimos 6 meses: `create_segment`
@@ -138,11 +138,11 @@ Conecta GuestMail a ChatGPT, Claude o Grok Bot con tu cuenta de GuestMail, o a C
 - **Codex** te cuenta cómo ha ido: `get_campaign_report`
 - **Cursor** carga los huéspedes del mes pasado desde el CSV de tu PMS: `import_contacts`
 
-Enviar y programar están marcados como irreversibles, y GuestMail le dice a tu agente que te pregunte antes. Que pregunte depende del cliente de IA que uses.
+Enviar y programar están marcados como irreversibles, y GuestMail AI le dice a tu agente que te pregunte antes. Que pregunte depende del cliente de IA que uses.
 
-[Qué puede hacer un agente de IA con GuestMail](/es/agents) · [Configurar el MCP (en inglés)](/docs/mcp) · [Referencia de la API (en inglés)](/docs/api)
+[Qué puede hacer un agente de IA con GuestMail AI](/es/agents) · [Configurar el MCP (en inglés)](/docs/mcp) · [Referencia de la API (en inglés)](/docs/api)
 
-## Todas las funciones de GuestMail, en todos los planes
+## Todas las funciones de GuestMail AI, en todos los planes
 
 Cada plan fija los emails que puedes enviar al mes y los contactos activos que puedes tener. Los precios son por mes y se cobran cada trimestre. Cancela cuando quieras: tu plan sigue funcionando hasta el final del trimestre que pagaste. {{sales_note}}
 
@@ -164,6 +164,6 @@ Cada plan fija los emails que puedes enviar al mes y los contactos activos que p
 - Equipo
 - Agentes de IA y API
 
-## Trae tu lista de huéspedes a GuestMail
+## Trae tu lista de huéspedes a GuestMail AI
 
 Date de alta, conecta tu ficha de Google Maps y escribe tu primer borrador. Con un plan, importa el CSV de tu PMS o conecta tus reservas y pídele a tu agente la primera campaña.

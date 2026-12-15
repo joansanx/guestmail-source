@@ -208,7 +208,7 @@ export default async function ContactPage({ params, searchParams }) {
 								</Property>
 								{contact.confirmedAt && <Property label="Confirmed">{formatDate(contact.confirmedAt, timeZone)}</Property>}
 								<Property label="Last click">{formatDate(contact.lastClickAt, timeZone) ?? <TextEmpty label="Never" />}</Property>
-								{hasImportedNumbers(contact.imported) && <Property label="Before GuestMail">{describeImported(contact.imported)}</Property>}
+								{hasImportedNumbers(contact.imported) && <Property label="Before GuestMail AI">{describeImported(contact.imported)}</Property>}
 								{contact.guest?.language && <Property label="Language">{getLanguageName(contact.guest.language)}</Property>}
 								{contact.guest?.birthday && <Property label="Birthday">{formatBirthday(contact.guest.birthday)}</Property>}
 								{contact.guest?.totalSpent > 0 && <Property label="Total spent">{formatNumber(contact.guest.totalSpent)}</Property>}
@@ -590,7 +590,7 @@ function getInbox(email) {
 // A rate of the emails GuestMail sent them, else the one an import brought from their previous platform.
 function getRateCard(part, sent, importedRate) {
 	if (sent > 0) return { value: formatRate(part, sent, 0), detail: `${formatNumber(part)} of ${formatNumber(sent)}` };
-	if (Number.isFinite(importedRate)) return { value: `${Math.round(importedRate * 100)}%`, detail: "Before GuestMail" };
+	if (Number.isFinite(importedRate)) return { value: `${Math.round(importedRate * 100)}%`, detail: "Before GuestMail AI" };
 	return { value: null, detail: "No emails yet" };
 }
 

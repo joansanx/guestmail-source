@@ -23,6 +23,7 @@ export const metadata = {
 export default function SiteLayout({ children, lang }) {
 	return (
 		<div
+			lang={lang}
 			className={cn(
 				newsreader.variable,
 				"flex min-h-dvh flex-col bg-site [--site-width:72rem] has-[[data-layout=docs]]:[--site-width:80rem] has-[[data-layout=help]]:[--site-width:80rem]"

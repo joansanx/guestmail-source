@@ -25,7 +25,7 @@ GuestMail sets 5 cookies of its own, all in the dashboard: one that keeps you si
 | `newsletter` | Remembers which of your venues the dashboard has open | 1 year |
 | `sidebar` | Remembers whether you collapsed the dashboard's menu | 1 year |
 | `tz` | Keeps your browser's time zone, to show dates and times in your local time | 1 year |
-| `locale` | Remembers the dashboard's language, only if you pick one in your account menu | 1 year |
+| `locale` | Remembers the dashboard's language, only when you choose a language | 1 year |
 
 While you sign in or connect an app, the sign-in system can set other short-lived cookies whose names start with `better-auth`, to finish that step.
 

@@ -100,7 +100,7 @@ export default function PanelConnector({ newsletterId, connector, problem }) {
 			<CardSettings title="What to send">
 				<div className="flex flex-col gap-3 px-4 pb-4 text-sm text-pretty text-muted-foreground">
 					<p>
-						A <code className="font-mono text-foreground">POST</code> with one reservation as JSON. Only the email is required. Field names from most systems work
+						Send a <code className="font-mono text-foreground">POST</code> with one reservation as JSON. Only the email is required. Field names from most systems work
 						too, like <code className="font-mono text-foreground">check_in</code>, <code className="font-mono text-foreground">checkout</code> or{" "}
 						<code className="font-mono text-foreground">customer.email</code>. To take a reservation out, send it again with{" "}
 						<code className="font-mono text-foreground">reservation.cancelled</code> as the event, or a status like cancelled or no-show.

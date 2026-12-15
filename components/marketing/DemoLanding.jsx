@@ -1,4 +1,5 @@
 import Image from "next/image";
+import LogoMailcheap from "@/components/LogoMailcheap";
 import {
 	ArrowUp,
 	Check,
@@ -10,6 +11,7 @@ import {
 	Globe,
 	LayoutGrid,
 	LayoutTemplate,
+	Lock,
 	Mail,
 	PenLine,
 	Plug,
@@ -34,14 +36,14 @@ const CARD = "rounded-xl bg-card shadow-border";
 // A browser window: its address, then the screen.
 function Window({ address, children, className }) {
 	return (
-		<div className={cn("overflow-hidden rounded-xl bg-card shadow-border", className)}>
-			<div className="flex h-9 items-center gap-3 border-b border-border/60 bg-muted/50 px-3" aria-hidden="true">
+		<div className={cn("overflow-hidden rounded-[20px] bg-card shadow-[0_0_0_1px_#8882,0_30px_75px_-30px_#0002]", className)}>
+			<div className="flex h-10 items-center gap-3 border-b border-border/60 px-4" aria-hidden="true">
 				<span className="flex shrink-0 gap-1.5">
 					<span className="size-2.5 rounded-full bg-foreground/15" />
 					<span className="size-2.5 rounded-full bg-foreground/15" />
 					<span className="size-2.5 rounded-full bg-foreground/15" />
 				</span>
-				<span className="mx-auto max-w-xs min-w-0 flex-1 truncate rounded-md bg-background px-2.5 py-0.5 text-center text-xs text-muted-foreground shadow-border">{address}</span>
+				<span className="mx-auto flex min-w-0 items-center gap-2 rounded-lg bg-muted px-3 py-1 font-mono text-[11px] text-muted-foreground"><Lock className="size-3 shrink-0" /><span className="truncate">{address}</span></span>
 				<span className="w-[42px] shrink-0" />
 			</div>
 			{children}
@@ -67,15 +69,14 @@ function Dashboard({ demo, page, address, children }) {
 			<div className="flex md:h-[36rem]">
 				<div className="hidden w-48 shrink-0 flex-col gap-4 border-r border-border/60 p-3 md:flex">
 					<p className="flex items-center gap-2 px-1.5 pt-1 text-sm font-semibold">
-						<span className="grid size-6 place-items-center rounded-md bg-foreground text-xs text-background">M</span>
-						{demo.hotel.name}
+						<LogoMailcheap className="size-4" />GuestMail AI
 					</p>
 					<ul className="flex flex-col gap-0.5">
 						{NAV.map(({ key, icon: Icon }) => (
 							<li
 								key={key}
 								className={cn(
-									"flex h-8 items-center gap-2.5 rounded-lg px-2.5 text-sm font-medium",
+									"flex h-8 items-center gap-2 rounded-lg px-2 text-xs font-medium",
 									key === page ? "bg-muted text-foreground" : "text-muted-foreground"
 								)}
 							>
@@ -349,8 +350,8 @@ function DemoReviews({ demo }) {
 
 function Node({ icon: Icon, label, value, className }) {
 	return (
-		<span className={cn(`${CARD} flex w-full max-w-64 items-start gap-2.5 px-3 py-2.5`, className)}>
-			<Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+		<span className={cn(`${CARD} flex w-full max-w-[400px] items-center gap-2.5 px-3 py-3.5`, className)}>
+			<Icon className="size-7 shrink-0 rounded-lg bg-muted p-1.5" aria-hidden="true" />
 			<span className="flex min-w-0 flex-col">
 				<span className="text-[11px] text-muted-foreground">{label}</span>
 				<span className="text-sm leading-5 font-medium">{value}</span>
@@ -364,11 +365,12 @@ const Line = () => <span className="mx-auto h-4 w-px bg-border" aria-hidden="tru
 // Automations: the path a guest takes, drawn on a canvas, from what starts it to the branches of a condition.
 function DemoAutomations({ demo }) {
 	const { automations: flow } = demo;
+	const tools = demo.nav.overview === "Resumen" ? ["Correo", "Espera", "Condición"] : ["Email", "Wait", "Condition"];
 	return (
 		<Dashboard demo={demo} page="automations" address="automations/b7e310">
-			<div className="flex flex-col gap-3">
-				<div className="flex flex-wrap items-center justify-between gap-2">
-					<p className="flex items-center gap-2.5 font-semibold">
+			<div className="-m-4 flex flex-col sm:-m-6">
+				<div className="flex min-h-12 flex-wrap items-center justify-between gap-2 border-b border-border/60 px-4 py-2">
+					<p className="flex items-center gap-2.5 text-xs font-semibold">
 						{flow.name}
 						<span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
 							<span className="flex h-4 w-7 items-center justify-end rounded-full bg-foreground p-0.5" aria-hidden="true">
@@ -377,7 +379,7 @@ function DemoAutomations({ demo }) {
 							{flow.on}
 						</span>
 					</p>
-					<p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+					<p className="hidden flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground lg:flex">
 						{flow.templates.label}
 						{flow.templates.items.map((item) => (
 							<span key={item} className="rounded-md border border-border px-1.5 py-0.5 text-foreground">
@@ -386,14 +388,21 @@ function DemoAutomations({ demo }) {
 						))}
 					</p>
 				</div>
-				<div className="relative flex flex-col items-center rounded-xl border border-border/60 px-3 py-5">
+				<div className="relative flex flex-col items-center bg-site px-3 py-5 md:min-h-[30rem]">
 					<span className="absolute inset-0 bg-dots" aria-hidden="true" />
-					<div className="relative flex w-full flex-col items-center">
+					<div className="absolute top-4 left-4 hidden w-40 rounded-2xl bg-card p-2 shadow-border lg:block">
+						{[Mail, Clock, GitBranch].map((Icon, index) => (
+							<div key={tools[index]} className="flex items-center gap-2 px-1 py-1.5 text-xs font-medium">
+								<Icon className="size-7 rounded-lg bg-muted p-1.5" aria-hidden="true" />{tools[index]}
+							</div>
+						))}
+					</div>
+					<div className="relative flex w-full max-w-[440px] flex-col items-center lg:max-w-[400px]">
 						<Node icon={Zap} label={flow.trigger.label} value={flow.trigger.value} />
 						<Line />
 						<Node icon={Mail} label={flow.first.label} value={flow.first.value} />
 						<Line />
-						<span className="flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-medium">
+						<span className="flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 shadow-border text-xs font-medium">
 							<Clock className="size-3.5 text-muted-foreground" aria-hidden="true" />
 							{flow.wait}
 						</span>
@@ -410,7 +419,7 @@ function DemoAutomations({ demo }) {
 						</div>
 					</div>
 				</div>
-				<p className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+				<p className="flex flex-wrap items-center justify-center gap-1.5 border-t border-border/60 px-2 py-2 text-xs text-muted-foreground">
 					{flow.agent.label}
 					{flow.agent.tools.map((tool) => (
 						<code key={tool} className={CODE}>
@@ -432,7 +441,6 @@ function DemoWebsite({ demo }) {
 			<div className="flex flex-col gap-6 p-4 sm:p-6 md:h-[36rem] md:overflow-hidden">
 				<div className="flex items-center justify-between gap-3">
 					<p className="flex items-center gap-2 text-sm font-semibold">
-						<span className="grid size-6 place-items-center rounded-md bg-foreground text-xs text-background">M</span>
 						{demo.hotel.name}
 					</p>
 					<span className="inline-flex h-8 items-center rounded-lg border border-border px-3 text-sm">{copy.form.button}</span>

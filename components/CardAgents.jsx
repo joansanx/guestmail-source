@@ -16,7 +16,7 @@ export default function CardAgents({ className }) {
 			className={className}
 			title={
 				<span className="flex items-center gap-2">
-					<Bot className="size-4" aria-hidden="true" /> Run GuestMail from your AI agent
+					<Bot className="size-4" aria-hidden="true" /> Run GuestMail AI from your AI agent
 				</span>
 			}
 		>
