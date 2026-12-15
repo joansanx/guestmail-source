@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { saveLegal } from "@/app/(app)/newsletters/actions";
 import { Field, Section } from "@/components/FormNewsletter";
+import NoticePrivacy from "@/components/NoticePrivacy";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/lib/toast";
@@ -66,15 +67,8 @@ export default function FormLegal({ newsletter, siteUrl, notice }) {
 			</Section>
 			<Section title="What your forms say" stagger={2}>
 				<div className="flex flex-col gap-1.5 px-4 pb-4 text-xs text-pretty text-muted-foreground">
-					<p>
-						{notice.text}{" "}
-						{notice.more && (
-							<a href={notice.more.href} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-								{notice.more.label}
-							</a>
-						)}
-					</p>
-					<p className="pt-2">Under your website&apos;s form, your popup and the forms on your site, in your guests&apos; language. Saved changes show after reloading.</p>
+					<NoticePrivacy notice={notice} disabled className="text-xs" />
+					<p className="pt-2">Under your website&apos;s form, your popup and the forms on your site, in your guests&apos; language. Guests tick it to subscribe. Saved changes show after reloading.</p>
 				</div>
 			</Section>
 			<Button type="submit" disabled={isSaving} className="self-start">

@@ -22,6 +22,10 @@ export default function SendingPage() {
 
 	return (
 		<ArticleHelp slug="sending">
+			<h2 id="pilot-approval">Approving an autopilot campaign</h2>
+			<p>The link in an autopilot email opens a preview. To approve or reject it, sign in as the account owner. Forwarding the link does not let another account schedule the campaign.</p>
+			<p>If the draft or its audience selection changes after you open the preview, reload it and review the new version before approving. A double click schedules it only once.</p>
+			<p>The selected segment stays live: its rules and contacts can change before the scheduled send. Sending settings also use the current newsletter and author details. Check these on the <LinkApp href="/campaigns">Campaigns page</LinkApp> before it goes out.</p>
 			<h2 id="review">The review step</h2>
 			<p>Before a campaign can go out, the review step checks it:</p>
 			<ul>
@@ -245,6 +249,36 @@ export default function SendingPage() {
 				A send capped at a number of contacts, which the API can set, goes to the most engaged first. Send to more on the
 				campaign&apos;s page then sends it to the next most engaged contacts who haven&apos;t got it yet. You pick how many, and each
 				time starts a new step, so you can check the report in between.
+			</p>
+
+			{/* guestmail: lib/automation-runs.js and the send-batch automation guard. */}
+			<h2 id="automations">GuestMail automatic emails</h2>
+			<p>
+				Choose the property&apos;s IANA time zone in <LinkApp href="/newsletters/general">Settings / General</LinkApp>,
+				for example Europe/Madrid, Atlantic/Canary or America/Mexico_City. Existing properties start with Europe/Madrid.
+				Hotel automatic emails run from 09:00 until 20:00 in that zone, including daylight-saving changes.
+				Birthday and stay segments use its calendar day everywhere, including counts, exports and automation conditions.
+			</p>
+			<p>
+				An arrival date stays the date written on the reservation. “Arriving in the next 3 days” includes today and the
+				next two calendar days. A guest stays through checkout day and counts as having left the following day.
+				Birthday windows include today and the selected number of following days; February 29 matches only in leap years.
+				This setting does not change previously scheduled sends or the historical send-time suggestions.
+			</p>
+			<p>
+				In <LinkApp href="/automations">Automations</LinkApp>, an email step waits until the email provider accepts its message
+				before moving the contact forward. A wait after that email starts at its sending time, not when it was queued. Acceptance
+				does not guarantee inbox delivery. A failed, skipped or suppressed email ends that contact&apos;s path instead of starting
+				the next email.
+			</p>
+			<p>
+				Turning an automation off also pauses emails still waiting in the queue. Its campaign cannot be sent manually while the
+				automation is off. Turning it on lets those queued emails resume. This applies to the hotel&apos;s date-based emails too.
+				An email already being handed to the provider cannot be recalled.
+			</p>
+			<p>
+				A pause for content review, account limits or sending problems still needs its own resolution. Turning the automation on
+				does not clear those pauses. Each contact can currently enter an automation only once, including one started by a booking.
 			</p>
 
 			<h2 id="report">The report</h2>

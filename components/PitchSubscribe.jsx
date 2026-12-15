@@ -1,6 +1,5 @@
 import AvatarNewsletter from "@/components/AvatarNewsletter";
 import FormSubscribe from "@/components/FormSubscribe";
-import NoticePrivacy from "@/components/NoticePrivacy";
 import { formatNumber } from "@/lib/format";
 
 // A handful of readers makes weak social proof, so small lists get the name instead.
@@ -19,8 +18,7 @@ export default function PitchSubscribe({ newsletter, readers, labels, form, titl
 			{newsletter.description && (
 				<p className="mt-2 max-w-sm text-muted-foreground text-pretty">{newsletter.description}</p>
 			)}
-			<FormSubscribe newsletterSlug={newsletter.slug} labels={form} className="mt-6 max-w-sm" />
-			<NoticePrivacy notice={newsletter.notice} className="mt-3 max-w-sm text-left" />
+			<FormSubscribe notice={newsletter.notice} newsletterSlug={newsletter.slug} labels={form} className="mt-6 max-w-sm" />
 		</div>
 	);
 }

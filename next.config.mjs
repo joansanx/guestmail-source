@@ -51,6 +51,10 @@ const nextConfig = {
 			...(IMAGES_CDN_HOST ? [{ protocol: "https", hostname: IMAGES_CDN_HOST }] : []),
 		],
 	},
+	// guestmail: one public app address; venue subdomains and self-hosted domains are not aliases.
+	async redirects() {
+		return [{ source: "/:path*", has: [{ type: "host", value: "www\\.theguestmail\\.com" }], destination: "https://theguestmail.com/:path*", permanent: true }];
+	},
 	async headers() {
 		return [
 			{ source: "/:path((?!embed/).*)", headers: SECURITY_HEADERS },

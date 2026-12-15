@@ -183,7 +183,8 @@ export default function FormNewsletter({
 
 function SectionGeneral({ draft, setDraft, set, newsletter, sharedDomain, senderDomain, appUrl, discardCount }) {
 	const slugId = useId();
-	const { name, slug, imageUrl } = draft;
+	const timeZoneId = useId();
+	const { name, slug, imageUrl, timeZone } = draft;
 	const savedSlug = newsletter.slug ?? "";
 	const slugCheck = useSlugCheck({ slug, savedSlug, newsletterId: newsletter._id });
 	const isShared = Boolean(senderDomain) && draft.fromDomain === senderDomain;
@@ -201,6 +202,12 @@ function SectionGeneral({ draft, setDraft, set, newsletter, sharedDomain, sender
 						setDraft((current) => ({ ...current, name: value, ...(!current.isSlugEdited && { slug: slugify(value) }) }));
 					}}
 				/>
+			</Field>
+			<Field label="Time zone" htmlFor={timeZoneId}>
+				<Input id={timeZoneId} list={`${timeZoneId}-options`} name="timeZone" value={timeZone} required maxLength={64} placeholder="Europe/Madrid" onChange={(event) => set("timeZone", event.target.value)} />
+				<datalist id={`${timeZoneId}-options`}>
+					{["Europe/Madrid", "Atlantic/Canary", "Europe/London", "Europe/Paris", "America/Mexico_City", "America/Cancun", "America/Bogota", "America/Lima", "America/Argentina/Buenos_Aires", "America/New_York", "UTC"].map((zone) => <option key={zone} value={zone} />)}
+				</datalist>
 			</Field>
 			<Field label="Slug" htmlFor={slugId}>
 				<span className="relative flex">

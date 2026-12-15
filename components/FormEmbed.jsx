@@ -42,7 +42,7 @@ export default function FormEmbed({ newsletter, appUrl, hasBotCheck = true, noti
 	const [savedAt, setSavedAt] = useState(null);
 	const [isSaving, startSaving] = useTransition();
 	const settings = toSignupFormSettings(toInput(draft, newsletter));
-	const code = getEmbedCode({ appUrl, newsletterId: newsletter._id, settings, theme: newsletter.theme, newsletter });
+	const code = getEmbedCode({ appUrl, newsletterId: newsletter._id, settings, theme: newsletter.theme, newsletter, notice });
 	const prompt = getAgentPrompt({ appUrl, newsletterId: newsletter._id, newsletter, settings, code, isOn: saved.enabled, hasPlan });
 
 	function set(key, value) {

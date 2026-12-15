@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { CalendarCheck, CircleSlash, Link2Off, Loader2 } from "lucide-react";
 import { approveCampaign, rejectCampaign } from "@/app/approve/actions";
@@ -13,11 +14,14 @@ const COPY = {
 	en: {
 		title: (name) => `A campaign for ${name}, ready to go`,
 		intro: "Read it. Nothing is sent until you approve it.",
+		signIn: "Sign in to decide",
+		ownerOnly: "Only the account owner can decide. Sign out and use the owner’s account.",
 		subject: "Subject",
 		preview: "Preview",
 		noPreview: "The draft can't be shown here right now. Open it in GuestMail, on the Campaigns page.",
 		goesOut: "It goes out",
 		toEveryone: "to every active contact",
+		audienceCap: (count) => `Recipient limit: ${count}.`,
 		toSegment: (name) => `to the segment “${name}”`,
 		approve: "Approve and schedule",
 		approving: "Scheduling…",
@@ -36,11 +40,14 @@ const COPY = {
 	es: {
 		title: (name) => `Una campaña para ${name}, lista para salir`,
 		intro: "Léela. No se envía nada hasta que la apruebes.",
+		signIn: "Iniciar sesión para decidir",
+		ownerOnly: "Solo puede decidir el propietario de la cuenta. Cierra sesión y entra con su cuenta.",
 		subject: "Asunto",
 		preview: "Vista previa",
 		noPreview: "Ahora mismo no se puede mostrar el borrador aquí. Ábrelo en GuestMail, en la página Campaigns.",
 		goesOut: "Sale",
 		toEveryone: "a todos los contactos activos",
+		audienceCap: (count) => `Máximo de destinatarios: ${count}.`,
 		toSegment: (name) => `al segmento «${name}»`,
 		approve: "Aprobar y programar",
 		approving: "Programando…",
@@ -68,7 +75,7 @@ function When({ value, language }) {
 // The owner's one click. Nothing happens when the page loads: a link scanner that opens it, with or without running
 // its script, approves nothing. No <form>: posted from this page, which sends no referrer, it would come with
 // Origin: null, which Next.js refuses.
-export default function FormApprove({ token, view }) {
+export default function FormApprove({ token, view, canDecide = false, signInHref = null }) {
 	const copy = COPY[view.language] ?? COPY.en;
 	const [result, setResult] = useState(null);
 	const [pending, setPending] = useState(null);
@@ -79,7 +86,7 @@ export default function FormApprove({ token, view }) {
 	function decide(decision) {
 		setPending(decision);
 		startDeciding(async () => {
-			setResult(await (decision === "approved" ? approveCampaign(token) : rejectCampaign(token)));
+			setResult(await (decision === "approved" ? approveCampaign(token, view.reviewToken) : rejectCampaign(token)));
 			setPending(null);
 		});
 	}
@@ -141,22 +148,24 @@ export default function FormApprove({ token, view }) {
 				<p className="rounded-lg bg-muted px-4 py-3 text-sm text-pretty text-muted-foreground">{copy.noPreview}</p>
 			)}
 			<p className="text-sm text-pretty text-muted-foreground">
-				{copy.goesOut} {view.sendAt && <When value={view.sendAt} language={view.language} />} {view.segmentName ? copy.toSegment(view.segmentName) : copy.toEveryone}.
+				{copy.goesOut} {view.sendAt && <When value={view.sendAt} language={view.language} />} {view.segmentName ? copy.toSegment(view.segmentName) : copy.toEveryone}. {view.audienceLimit ? copy.audienceCap(view.audienceLimit) : null}
 			</p>
-			{result?.error && (
+			{result?.error && result.error !== "signin" && (
 				<p role="alert" className="rounded-lg bg-destructive/10 px-4 py-3 text-sm text-pretty text-destructive">
 					{result.error === "busy" ? copy.busy : result.message}
 				</p>
 			)}
-			<div className="flex flex-col gap-2 sm:flex-row">
-				<Button size="lg" disabled={Boolean(pending)} onClick={() => decide("approved")} className="sm:flex-1">
+			{!canDecide || result?.error === "signin" ? (
+				(signInHref || result?.href) ? <Button size="lg" asChild><Link href={result?.href || signInHref}>{copy.signIn}</Link></Button> : <p role="alert" className="text-sm text-muted-foreground">{copy.ownerOnly}</p>
+			) : <div className="flex flex-col gap-2 sm:flex-row">
+				<Button size="lg" disabled={Boolean(pending) || !view.reviewToken} onClick={() => decide("approved")} className="sm:flex-1">
 					{pending === "approved" && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
 					{pending === "approved" ? copy.approving : copy.approve}
 				</Button>
 				<Button size="lg" variant="outline" disabled={Boolean(pending)} onClick={() => decide("rejected")}>
 					{copy.reject}
 				</Button>
-			</div>
+			</div>}
 		</div>
 	);
 }

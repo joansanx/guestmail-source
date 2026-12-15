@@ -1,3 +1,4 @@
+import { getPropertyTimeZone } from "@/lib/time-zone";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { Users } from "lucide-react";
@@ -39,7 +40,7 @@ export default async function SegmentPage({ params, searchParams }) {
 	const filters = readContactFilters(query, LIST_STATUSES);
 	const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
 	const fields = getFieldOptions(account);
-	const conditions = compileSegment(segment);
+	const conditions = compileSegment(segment, { timeZone: getPropertyTimeZone(view.selected) });
 	const [{ contacts, counts, totalAll, total }, activity, list, tags, sources, campaigns] = await Promise.all([
 		findContactsPage(account, { newsletterId, page, segmentFilter: { $and: [conditions] }, ...toListQuery(filters) }),
 		countActivity(account, newsletterId, conditions),

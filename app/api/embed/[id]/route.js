@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { recordConsent } from "@/lib/consent-proof";
+import { CONSENT_UNAVAILABLE, prepareConsent } from "@/lib/consent-proof";
 import { after } from "next/server";
 import { sendAlert } from "@/lib/alerts";
 import { isBotRequest } from "@/lib/bot-check";
@@ -110,21 +110,36 @@ export async function POST(request, { params }) {
 		await alertFlood(newsletter, { limit, isPlain });
 		return reply.error(429, "This form is busy. Try again in a few minutes.");
 	}
+	let consentNotice;
+	try {
+		consentNotice = await prepareConsent({ newsletter, noticeHash: formToken ? formToken.noticeHash : fields.noticeHash, accepted: Boolean(fields.consent), channel: "embed", url: request.headers.get("referer") ?? host ?? "" });
+	} catch (error) {
+		return reply.error({ consent_required: 400, consent_changed: 409 }[error.code] ?? 503,
+			error.code === "consent_changed" && !formToken
+				? "This signup form needs updating. Please contact the site owner."
+				: error.message);
+	}
+
 	// Last, so a typo doesn't use it up: the limiter counts atomically, so two posts of one token can't both get through.
 	if (formToken && (await isRateLimited({ ...PER_TOKEN, key: formToken.id }))) {
 		return reply.error(400, "This form was already used. Reload the page to sign up another address.");
 	}
 
-	const { isPending, inbox } = await addSignup({
-		newsletter,
-		email,
-		source: EMBED_SOURCE,
-		sourceDomain: host,
-		firstName: settings.askFirstName ? cleanFirstName(fields.firstName) : "",
-		country: readCountry(request.headers),
-		confirmReturning: true,
-	});
-	await recordConsent({ newsletter, email, channel: "embed", url: request.headers.get("referer") ?? host ?? "" });
+	let isPending, inbox;
+	try {
+		({ isPending, inbox } = await addSignup({
+			newsletter,
+			email,
+			source: EMBED_SOURCE,
+			sourceDomain: host,
+			firstName: settings.askFirstName ? cleanFirstName(fields.firstName) : "",
+			country: readCountry(request.headers),
+			confirmReturning: true,
+			consentNotice,
+		}));
+	} catch {
+		return reply.error(503, CONSENT_UNAVAILABLE);
+	}
 	// guestmail: the offer's code, kept on the contact and shown by the framed form. The plain form's page has no code.
 	const code = getOfferCode(settings, { newsletterId: id, email });
 	if (code) await saveOfferCode({ accountId: newsletter.accountId, newsletterId: newsletter._id, email, code });
@@ -194,7 +209,7 @@ async function readFields(request) {
 		const body = isJson ? await request.json() : Object.fromEntries(await request.formData());
 		if (!isPlainObject(body)) return null;
 		const read = (key) => (typeof body[key] === "string" ? body[key] : "");
-		return { email: read("email"), firstName: read("first_name") || read("firstName"), website: read("website"), token: read("token") };
+		return { email: read("email"), firstName: read("first_name") || read("firstName"), website: read("website"), token: read("token"), noticeHash: read("noticeHash"), consent: read("consent") };
 	} catch {
 		return null;
 	}

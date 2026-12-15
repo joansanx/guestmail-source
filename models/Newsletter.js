@@ -1,3 +1,4 @@
+import { PROPERTY_TIME_ZONE, readTimeZone } from "../lib/time-zone.js";
 import mongoose from "mongoose";
 import { accountScoped } from "../lib/account-scope.js";
 import { contentReviewSchema } from "../lib/content-review-schema.js";
@@ -5,6 +6,7 @@ import { SUMMARY_FREQUENCIES } from "../lib/summary.js";
 
 const newsletterSchema = new mongoose.Schema(
 	{
+		timeZone: { type: String, default: PROPERTY_TIME_ZONE, validate: (value) => Boolean(readTimeZone(value)) },
 		name: { type: String, required: true, trim: true },
 		// Unique across accounts: the archive lives at /archive/<slug>.
 		slug: { type: String, required: true, unique: true, lowercase: true, trim: true },

@@ -41,6 +41,7 @@ import {
 	describeColumnTarget,
 	getColumnTargetOptions,
 	labelFromColumn,
+	importRowKey,
 	normalizeImportRow,
 	readDateOrder,
 	planColumns,
@@ -100,7 +101,7 @@ export default function DialogImportContacts({
 		for (const row of parsed.rows) {
 			const normalized = normalizeImportRow(row, columns, options);
 			if (!normalized) invalid.push({ email: String(row[columns.email] ?? "").slice(0, 254), status: "active" });
-			else if (!byEmail.has(normalized.email)) byEmail.set(normalized.email, withTags(normalized, importTags));
+			else if (!byEmail.has(importRowKey(normalized))) byEmail.set(importRowKey(normalized), withTags(normalized, importTags));
 		}
 		return { rows: [...byEmail.values()], invalidRows: invalid, duplicates: parsed.rows.length - invalid.length - byEmail.size };
 	}, [parsed, columns, profile, mode, importTags]);

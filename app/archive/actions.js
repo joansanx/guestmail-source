@@ -5,7 +5,7 @@ import { after } from "next/server";
 import { sendAlert } from "@/lib/alerts";
 import { isBotRequest } from "@/lib/bot-check";
 import { isSendingEnabled } from "@/lib/config";
-import { recordConsent } from "@/lib/consent-proof";
+import { CONSENT_UNAVAILABLE, prepareConsent } from "@/lib/consent-proof";
 import { getSignupProblem, upsertContact } from "@/lib/contacts";
 import { readCountry } from "@/lib/countries";
 import { connectDb } from "@/lib/db";
@@ -65,14 +65,25 @@ export async function subscribe(_state, formData) {
 		);
 	}
 
-	const { contact, created } = await upsertContact({
-		newsletter,
-		email,
-		source: "website",
-		resubscribe: true,
-		country: readCountry(requestHeaders),
-	});
-	await recordConsent({ newsletter, email, channel: "website", url: requestHeaders.get("referer") ?? "" });
+	let consentNotice;
+	try {
+		consentNotice = await prepareConsent({ newsletter, noticeHash: formData.get("noticeHash"), accepted: Boolean(formData.get("consent")), channel: "website", url: requestHeaders.get("referer") ?? "" });
+	} catch (error) {
+		return { error: error.message };
+	}
+	let contact, created;
+	try {
+		({ contact, created } = await upsertContact({
+			newsletter,
+			email,
+			source: "website",
+			resubscribe: true,
+			consentNotice,
+			country: readCountry(requestHeaders),
+		}));
+	} catch {
+		return { error: CONSENT_UNAVAILABLE };
+	}
 	const isPending = contact.status === "pending";
 	if (isSendingEnabled() && (isPending || (created && contact.status === "active"))) {
 		const queue = isPending ? queueConfirmationEmail : queueWelcomeEmail;

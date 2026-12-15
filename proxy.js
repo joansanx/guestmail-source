@@ -34,7 +34,7 @@ const PUBLIC_PATHS = [
 	/^\/unsubscribe$/,
 	/^\/confirm$/,
 	/^\/keep$/,
-	// guestmail: the autopilot's approval link, whose signed token is its credential (app/approve).
+	// guestmail: signed preview links are public; approving or rejecting also requires the account owner's session.
 	/^\/approve$/,
 	/^\/o\//,
 	/^\/c\//,

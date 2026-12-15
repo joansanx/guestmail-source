@@ -21,8 +21,10 @@ const pilotProposalSchema = new mongoose.Schema(
 		items: { type: [String], default: undefined },
 		notes: { type: [String], default: undefined },
 		decidedAt: { type: Date },
+		decidedByUserId: { type: String },
 		decidedVia: { type: String, enum: ["link", "dashboard", "api", "mcp"] },
 		scheduledAt: { type: Date },
+		approvedVersion: { type: String, match: /^[a-f0-9]{64}$/ },
 	},
 	{ timestamps: true }
 );

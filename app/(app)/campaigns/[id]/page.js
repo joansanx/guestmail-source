@@ -1,3 +1,4 @@
+import { getPropertyTimeZone } from "@/lib/time-zone";
 import { isValidObjectId } from "mongoose";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
@@ -131,7 +132,7 @@ export default async function CampaignPage({ params, searchParams }) {
 	const segment = campaign.segmentId ? segments.find(({ _id }) => _id.equals(campaign.segmentId)) : null;
 	const isSegmentDeleted = Boolean(campaign.segmentId && !segment);
 	const [audience, everyone, sender, sendTimes, domains, tips, otherPictures, isTeamDraft, authors, testRecipients] = await Promise.all([
-		isSegmentDeleted ? { contacts: 0, neverMailed: 0, gmail: 0 } : countAudience(account, newsletter._id, segment && compileSegment(segment)),
+		isSegmentDeleted ? { contacts: 0, neverMailed: 0, gmail: 0 } : countAudience(account, newsletter._id, segment && compileSegment(segment, { timeZone: getPropertyTimeZone(newsletter) })),
 		campaign.segmentId ? countSegmentCards(account, newsletter._id, []) : null,
 		loadSender(account, newsletter),
 		getSendTimes(campaign),

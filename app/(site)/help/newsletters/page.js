@@ -175,6 +175,14 @@ export default function NewslettersPage() {
 				on.{" "}
 				<Link href={getHelpHref("website", "form-on-your-site")}>A signup form on your own site</Link>
 			</p>
+			<p>
+				Each signup keeps the privacy notice shown on the form before the contact joins or any email is queued. If it cannot
+				be saved, the form asks the reader to retry. After changing your privacy notice, replace plain HTML forms on other
+				sites with the updated code. This also applies to HTML forms copied before notice versions were added: they cannot
+				accept signups until replaced. Readers see a message asking them to contact the site owner. Reloading that page does
+				not update pasted HTML. Script forms load the current notice automatically.
+			</p>
+
 			<FigureHelp
 				src="/help/newsletters/signup-form.webp"
 				alt="The Form for your site page with its switch on, and the signup form previewed as a card."

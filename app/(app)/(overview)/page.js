@@ -1,7 +1,8 @@
+import PanelActivity from "@/components/PanelActivity";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { ChevronRight, Newspaper, Plus } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import BannerUsage from "@/components/BannerUsage";
 import ButtonPeriod from "@/components/ButtonPeriod";
 import CardAttributedBookings from "@/components/CardAttributedBookings";
@@ -15,9 +16,9 @@ import ListStats from "@/components/ListStats";
 import NoticeOwnDomain from "@/components/NoticeOwnDomain";
 import SkeletonCampaigns from "@/components/SkeletonCampaigns";
 import { SkeletonSends, SkeletonStats, SkeletonSubscribers } from "@/components/SkeletonOverview";
-import StateEmpty from "@/components/StateEmpty";
+import GuideCampaign from "@/components/GuideCampaign";
 import TableCampaigns from "@/components/TableCampaigns";
-import { Button } from "@/components/ui/button";
+
 import { hasActiveSubscription } from "@/lib/account-state";
 import { getPeriodAttribution } from "@/lib/booking-attribution";
 import { listNewsletterCampaigns } from "@/lib/campaign-queries";
@@ -30,7 +31,7 @@ import { getAccountPlan } from "@/lib/plans";
 import { getSelectedNewsletter, openNewsletter } from "@/lib/selected-newsletter";
 import { findAccountDomains } from "@/lib/sender";
 import { getOwnDomainNudge, isOwnDomainNudgeShown } from "@/lib/sender-rules";
-import { OWNER_ROLE } from "@/lib/team-rules";
+import { OWNER_ROLE, hasRole } from "@/lib/team-rules";
 import { TIME_ZONE_COOKIE, resolveTimeZone, timeZoneLabel, toDateKey } from "@/lib/time-zone";
 import { getUsage, hasWelcomeEmailsOn } from "@/lib/usage";
 import { cn } from "@/lib/utils";
@@ -69,8 +70,13 @@ export default async function OverviewPage({ searchParams }) {
 			</Suspense>
 			{hasPlan && <BannerUsage usage={usage} isWelcomePaused={isWelcomePaused} />}
 			<HeaderPage title="Overview">{selected && <ButtonPeriod period={period} todayKey={todayKey} />}</HeaderPage>
-
-			<div className="flex flex-col gap-8">
+			<div className="flex flex-col gap-6">
+				<Suspense key={selectedId} fallback={<div className="h-64 animate-pulse rounded-2xl bg-muted" />}><PanelActivity canManage={hasRole(view.role, "admin")} accountId={accountId} newsletterId={selected?._id} timeZone={timeZone} setupPath={selected ? null : ADD_NEWSLETTER_PATH} /></Suspense>
+				<details>
+					<summary className="cursor-pointer text-sm font-medium">Campaign guide</summary>
+					<div className="mt-3"><GuideCampaign preview={process.env.GUESTMAIL_PREVIEW === "true"} setupPath={selected ? null : ADD_NEWSLETTER_PATH} /></div>
+				</details>
+				{selected && <div className="flex items-center justify-between gap-2"><h2 className="font-semibold">Email performance</h2><span className="text-sm text-muted-foreground">{period.label}</span></div>}
 				{isOwnDomainNudgeShown(domainNudge, selected) && (
 					<NoticeOwnDomain
 						variant="card"
@@ -79,7 +85,7 @@ export default async function OverviewPage({ searchParams }) {
 						stagger={1}
 					/>
 				)}
-				{selected ? (
+				{selected && (
 					<>
 						<Section aria-label={period.label} stagger={1}>
 							<div className={cn("overflow-hidden rounded-2xl bg-card shadow-border", fades)}>
@@ -115,15 +121,6 @@ export default async function OverviewPage({ searchParams }) {
 							</Suspense>
 						</Section>
 					</>
-				) : (
-					<StateEmpty icon={Newspaper} title="No newsletters yet">
-						<Button asChild variant="outline" size="sm">
-							<Link href={ADD_NEWSLETTER_PATH}>
-								<Plus data-icon="inline-start" />
-								Add a newsletter
-							</Link>
-						</Button>
-					</StateEmpty>
 				)}
 
 				{hasPlan && usage.emailsLimit !== null && (

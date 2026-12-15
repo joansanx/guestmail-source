@@ -3,7 +3,6 @@ import { Check, Gift } from "lucide-react";
 import AvatarNewsletter from "@/components/AvatarNewsletter";
 import CardIssue from "@/components/CardIssue";
 import FormSubscribe from "@/components/FormSubscribe";
-import NoticePrivacy from "@/components/NoticePrivacy";
 import { getSiteNotice } from "@/lib/archive-notice";
 import LinksSocial from "@/components/LinksSocial";
 import ScriptJsonLd from "@/components/ScriptJsonLd";
@@ -85,8 +84,7 @@ export default async function ArchivePage({ params }) {
 						style={{ "--stagger": 3 }}
 						className={cn("w-full max-w-md scroll-mt-24 animate-enter", landing.offer ? "mt-3" : "mt-8")}
 					>
-						<FormSubscribe newsletterSlug={newsletter.slug} labels={landing.form} />
-						<NoticePrivacy notice={getSiteNotice(newsletter)} className="mt-3 text-left" />
+						<FormSubscribe notice={getSiteNotice(newsletter)} newsletterSlug={newsletter.slug} labels={landing.form} />
 					</div>
 					{landing.benefits.length > 0 && (
 						<ul style={{ "--stagger": 4 }} className="mt-6 flex flex-col items-start gap-2 text-left text-sm text-muted-foreground animate-enter sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-5">

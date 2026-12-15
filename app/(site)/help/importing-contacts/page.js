@@ -46,6 +46,19 @@ export default function ImportingContactsPage() {
 				works too, but only brings email and status.
 			</p>
 
+			{/* guestmail: reservations use their own identity, separate from the guest's email. */}
+			<h2 id="reservations">Importing reservations into GuestMail</h2>
+			<p>
+				Several reservations can share a guest&apos;s email. Include the reservation ID to update its dates or amount later.
+				Without an ID, GuestMail matches by arrival date. A cancellation can use just the email and reservation ID.
+				A cancellation received before its reservation is kept, even without a date. An older reservation can fill the missing
+				dates without restoring it. Cancelled stays and no-shows do not count toward visits or spending. To restore one, import its status as confirmed.
+			</p>
+			<p>
+				Map the reservation&apos;s last-updated date when your source provides it. GuestMail then accepts only newer updates
+				for that reservation. Without that date, updates apply in the order they arrive. Missing fields keep their stored values.
+			</p>
+
 			<h2 id="columns">What the import reads</h2>
 			<ul>
 				<li>

@@ -40,8 +40,9 @@ export async function GET(request, { params }) {
 	const host = getHost(referer);
 	if (!isAllowedHost(host, settings.allowedDomains)) return respond(renderNoticePage("This form doesn't work on this site."), 403);
 
-	const token = createFormToken({ newsletterId: id, origin: host ? new URL(referer).origin : "" });
-	const html = renderFormPage({ newsletter, settings, endpoint: getSignupFormPaths(id).endpoint, token, botId: isBotIdEnabled(), notice: getSiteNotice(newsletter) });
+	const notice = getSiteNotice(newsletter);
+	const token = createFormToken({ newsletterId: id, noticeHash: notice.hash, origin: host ? new URL(referer).origin : "" });
+	const html = renderFormPage({ newsletter, settings, endpoint: getSignupFormPaths(id).endpoint, token, botId: isBotIdEnabled(), notice });
 	return respond(html, 200, getFramePolicy(settings.allowedDomains));
 }
 

@@ -9,13 +9,16 @@ export const CONTACT_STATUSES = ["active", "pending", "unsubscribed", "bounced",
 const visitSchema = new mongoose.Schema(
 	{
 		kind: { type: String, enum: ["stay", "reservation"] },
-		from: { type: Date, required: true },
+		// guestmail: an ID-only cancellation may arrive before its original reservation.
+		from: { type: Date, required() { return !["cancelled", "no_show"].includes(this.status); } },
 		to: { type: Date },
 		channel: { type: String, trim: true },
 		roomType: { type: String, trim: true },
 		partySize: { type: Number },
 		amount: { type: Number },
 		externalId: { type: String, trim: true },
+		// guestmail: source event time, for rejecting stale reservation updates.
+		updatedAt: { type: Date },
 		// When it was booked, and from there days booked ahead and nights (lib/guest-profile.js), kept so segments compare
 		// numbers instead of working them out on every contact.
 		bookedAt: { type: Date },

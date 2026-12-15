@@ -3,6 +3,7 @@
 import { useActionState, useEffect } from "react";
 import { Check, Loader2, MailOpen } from "lucide-react";
 import { subscribe } from "@/app/archive/actions";
+import NoticePrivacy from "@/components/NoticePrivacy";
 import { Button } from "@/components/ui/button";
 import { storeValue, subscribedKey } from "@/lib/storage";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,8 @@ import { SIGNUP_EVENT } from "@/lib/website-analytics";
 // guestmail: labels, the venue's language for the website's landing (lib/landing.js). The offer's code shows once they join.
 const DEFAULT_LABELS = { button: "Subscribe", placeholder: "you@example.com", subscribed: "You're in. The next issue lands in your inbox.", yourCode: "Your code" };
 
-export default function FormSubscribe({ newsletterSlug, className, labels = DEFAULT_LABELS }) {
+// notice: the privacy box to tick (components/NoticePrivacy.jsx), inside the form so the browser and the server ask for it.
+export default function FormSubscribe({ newsletterSlug, notice, className, labels = DEFAULT_LABELS }) {
 	const [state, action, isPending] = useActionState(subscribe, null);
 
 	useEffect(() => {
@@ -52,6 +54,7 @@ export default function FormSubscribe({ newsletterSlug, className, labels = DEFA
 	return (
 		<form action={action} className={cn("w-full", className)}>
 			<input type="hidden" name="newsletter" value={newsletterSlug} />
+			<input type="hidden" name="noticeHash" value={notice?.hash ?? ""} />
 			<div aria-hidden="true" className="absolute -left-[10000px] size-px overflow-hidden">
 				<input type="text" name="website" tabIndex={-1} autoComplete="off" />
 			</div>
@@ -69,6 +72,7 @@ export default function FormSubscribe({ newsletterSlug, className, labels = DEFA
 					{isPending ? <Loader2 className="animate-spin" /> : labels.button}
 				</Button>
 			</div>
+			<NoticePrivacy notice={notice} className="mt-3 text-left" />
 			{state?.error && (
 				<p role="alert" className="mt-2 text-sm text-destructive">
 					{state.error}

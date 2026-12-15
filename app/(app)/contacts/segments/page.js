@@ -1,3 +1,4 @@
+import { getPropertyTimeZone } from "@/lib/time-zone";
 import Link from "next/link";
 import { ChartPie, ChevronRight, Plus } from "lucide-react";
 import DialogSegment from "@/components/DialogSegment";
@@ -25,7 +26,7 @@ export default async function SegmentsPage() {
 	const canCreate = hasRole(role, "admin");
 	const segments = newsletterId ? await listLiveSegments(account, newsletterId) : [];
 	const [list, ...activities] = newsletterId
-		? await Promise.all([null, ...segments].map((segment) => countActivity(account, newsletterId, segment && compileSegment(segment))))
+		? await Promise.all([null, ...segments].map((segment) => countActivity(account, newsletterId, segment && compileSegment(segment, { timeZone: getPropertyTimeZone(selected) }))))
 		: [];
 	const fields = getFieldOptions(account);
 	// guestmail: what GuestMail proposes from the contacts, for whoever can make segments.

@@ -2,6 +2,7 @@ import { getErrorStatus, toActionError } from "@/lib/actions/errors";
 import { runAction } from "@/lib/actions/run-action";
 import { getCurrentAccount } from "@/lib/auth";
 import { getSelectedNewsletter } from "@/lib/selected-newsletter";
+import { readRequestBody } from "@/lib/read-request-body";
 import { MAX_UPLOAD_BYTES } from "@/lib/upload-image";
 
 // guestmail: the Content agent page's PDF upload: the file as the body, through the same read_menu action as the API,
@@ -14,9 +15,8 @@ export async function POST(request) {
 	const { user, account, selected } = await getSelectedNewsletter();
 	if (!selected) return Response.json({ error: "Create a newsletter first" }, { status: 404 });
 
-	const bytes = Buffer.from(await request.arrayBuffer());
-	if (bytes.length > MAX_UPLOAD_BYTES) return Response.json({ error: "The PDF must be under 4 MB" }, { status: 413 });
 	try {
+		const bytes = await readRequestBody(request, MAX_UPLOAD_BYTES);
 		const pilot = await runAction("read_menu", {
 			user,
 			account,
@@ -25,6 +25,7 @@ export async function POST(request) {
 		});
 		return Response.json({ pilot });
 	} catch (error) {
+		if (error.status === 413) return Response.json({ error: "The PDF must be under 4 MB" }, { status: 413 });
 		const { code, message } = toActionError(error);
 		return Response.json({ error: message, code }, { status: code === "validation_failed" ? 415 : getErrorStatus(code) });
 	}
