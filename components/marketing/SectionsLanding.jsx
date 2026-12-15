@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Sparkles, Star, Users, Mail, Hotel, Utensils, Play } from "lucide-react";
 import { DEMO_ICONS, DEMO_PANELS, FEATURE_VISUALS } from "@/components/marketing/DemoLanding";
 import GalleryTemplates from "@/components/marketing/GalleryTemplates";
 import TabsPage, { PanelTab } from "@/components/TabsPage";
@@ -10,7 +9,6 @@ import { getMcpClients, getMcpConnectors } from "@/lib/docs/mcp-clients";
 import { DEMO_TABS, getDemo } from "@/lib/marketing/landing-demo";
 import { DEMO_VENUES, listLandingTemplates } from "@/lib/marketing/landing-templates";
 import { PLANS, getPrice } from "@/lib/plans";
-import { findStockPhoto, getStockPhotoUrl } from "@/lib/stock-photos";
 import { cn } from "@/lib/utils";
 
 // guestmail: the sections of the public site (the landing and the pricing page, in each language). Their words come
@@ -25,8 +23,6 @@ const TEXT = "max-w-2xl text-[15px] leading-6 text-pretty text-muted-foreground"
 const CENTERED = "mx-auto text-center";
 // The landing's sections under the sticky header when the header's links lead to them.
 const ANCHORED = "scroll-mt-20";
-// The hero's photo, behind a dark veil that keeps white text above AA on any part of it.
-const HERO_PHOTO = "terrace-sea";
 const LINKS = "[&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-foreground";
 const CODE = "[&_code]:rounded [&_code]:bg-muted [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[13px] [&_code]:text-foreground";
 // A feature's link to its help article, on a line of its own under its words.
@@ -54,34 +50,58 @@ export function ButtonsStart({ strings, pricingHref, className }) {
 	);
 }
 
-// The landing's top, across the whole width over a photo: the page's title, its first paragraph, the way in, a demo,
-// and its line about the price. Under it, a line that leads to the demos a visitor can subscribe to.
-export function SectionHero({ title, lead, price, strip, strings }) {
+// A static, expandable example using the same data as the full assistant walkthrough.
+export function SectionHero({ lang, title, lead, price, strip, strings }) {
 	const demos = `#${strings.anchors.demos}`;
+	const { ask } = getDemo(lang);
+	const es = lang === "es";
+	const labels = es ? ["Reseñas", "Huéspedes", "Borrador"] : ["Reviews", "Guests", "Draft"];
 	return (
 		<section className="flex flex-col">
-			<div className="relative isolate flex min-h-[34rem] items-center justify-center overflow-hidden px-4 py-20 sm:min-h-[40rem] sm:px-6 lg:px-8">
-				<Image src={getStockPhotoUrl(findStockPhoto(HERO_PHOTO), "")} alt="" fill sizes="100vw" fetchPriority="high" className="-z-20 object-cover" />
-				<div aria-hidden="true" className="absolute inset-0 -z-10 bg-black/60" />
-				<div className="flex max-w-3xl flex-col items-center gap-6 text-center text-white">
-					<h1 className="font-display text-[2.6rem] leading-[1.04] font-[480] tracking-[-0.03em] text-balance sm:text-6xl">{title}</h1>
-					<Html html={lead} className="max-w-2xl text-lg leading-7 text-pretty text-white/90 [&_a]:underline [&_a]:underline-offset-4" />
-					<div className="flex flex-wrap items-center justify-center gap-3">
-						<Button asChild size="lg" className="rounded-full bg-white px-5 text-neutral-950 hover:bg-white/90 dark:bg-white dark:text-neutral-950 dark:hover:bg-white/90">
-							<Link href="/signin">
-								{strings.start} <ArrowRight data-icon="inline-end" />
-							</Link>
-						</Button>
-						<Button
-							asChild
-							size="lg"
-							variant="outline"
-							className="rounded-full border-white/70 bg-transparent px-5 text-white hover:bg-white/10 hover:text-white dark:border-white/70 dark:bg-transparent dark:hover:bg-white/10"
-						>
-							<a href={demos}>{strings.seeDemo}</a>
-						</Button>
+			<div className="relative isolate overflow-hidden bg-[#071523] text-white">
+				<div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_55%,#104858,transparent_56%)]" />
+				<svg aria-hidden="true" viewBox="0 0 1440 620" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 -z-10 size-full text-teal-300">
+					{Array.from({ length: 32 }, (_, i) => (
+						<path key={i} d={`M-50 ${530 + i * 5} C460 ${780 - i * 3} 590 ${580 - i * 10} 860 ${395 + i * 5} S1280 ${100 + i * 12} 1500 ${46 + i * 4}`} stroke="currentColor" strokeOpacity={0.08 + i / 220} fill="none" />
+					))}
+				</svg>
+				<div className={`${WIDTH} grid items-center gap-9 py-10 sm:py-16 lg:grid-cols-[1fr_1.04fr] lg:gap-16 lg:py-20`}>
+					<div className="flex min-w-0 flex-col items-start gap-5">
+						<p className="flex items-center gap-2 text-sm font-medium text-teal-200"><Sparkles size={17} aria-hidden="true" />{es ? "Campañas con IA" : "AI campaigns"}</p>
+						<h1 className="text-[2.6rem] leading-[1.02] font-semibold tracking-[-0.055em] text-balance sm:text-6xl xl:text-[4.15rem]">{title}</h1>
+						<Html html={lead} className="max-w-lg text-base leading-7 text-pretty text-slate-300 sm:text-lg" />
+						<div className="flex flex-wrap gap-3">
+							<Button asChild size="lg" className="h-12 rounded-xl bg-teal-200 px-5 font-semibold text-slate-950 hover:bg-teal-100">
+								<a href="#demo"><Play size={16} aria-hidden="true" />{strings.seeDemo}</a>
+							</Button>
+							<Button asChild size="lg" className="h-12 rounded-xl border border-white/25 bg-white/5 px-5 text-white hover:bg-white/15">
+								<Link href="/signin">{strings.start} <ArrowRight data-icon="inline-end" /></Link>
+							</Button>
+						</div>
+						<Html html={price} className="max-w-md text-sm text-pretty text-slate-300" />
 					</div>
-					<Html html={price} className="max-w-2xl text-sm text-pretty text-white/90" />
+					<div className="min-w-0 rounded-[26px] border border-white/25 bg-white/10 p-1.5 shadow-2xl backdrop-blur-md sm:p-2">
+						<div className="overflow-hidden rounded-[19px] bg-white text-slate-950">
+							<div className="flex items-center gap-2.5 border-b border-slate-100 px-4 py-4 font-semibold sm:px-6">
+								<Sparkles className="size-8 rounded-xl bg-slate-950 p-1.5 text-teal-200" aria-hidden="true" />{ask.title}
+								<span className="ml-auto rounded-full bg-teal-50 px-3 py-1 text-xs text-teal-800">Demo</span>
+							</div>
+							<div className="p-4 sm:p-6">
+								<p className="mb-4 ml-auto max-w-[94%] rounded-2xl rounded-br-sm bg-slate-100 px-4 py-3 text-[15px] leading-6">{ask.request}</p>
+								{[Star, Users, Mail].map((Icon, index) => (
+									<details data-campaign-step="" key={labels[index]} open={index === 2} className="group border-b border-slate-100 py-1">
+										<summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 text-sm font-semibold hover:text-teal-800 [&::-webkit-details-marker]:hidden">
+											<Icon className="size-4 text-teal-800" aria-hidden="true" />{labels[index]}
+											<Check className="ml-auto size-5 rounded-full bg-teal-50 p-0.5 text-teal-700" aria-hidden="true" />
+											<ChevronDown className="size-4 group-open:rotate-180" aria-hidden="true" />
+										</summary>
+										<p className="pb-3 pl-7 text-sm leading-6 text-slate-600">{ask.steps[index].result}</p>
+									</details>
+								))}
+								<a href="#demo" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-teal-800 hover:underline">{es ? "Ver todos los pasos" : "View all steps"} <ArrowRight size={16} aria-hidden="true" /></a>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 			<p className="border-b border-border/60 bg-card px-4 py-4 text-center text-[15px] leading-6 text-pretty">
@@ -103,7 +123,7 @@ export function SectionDemo({ section, strings, lang }) {
 	const clients = [...getMcpConnectors(getAppUrl()), ...getMcpClients(getAppUrl())].map(({ name }) => name);
 	return (
 		<section aria-labelledby="demo" className={`${WIDTH} flex flex-col gap-6`}>
-			<h2 id="demo" className={`${HEADING} text-center`}>
+			<h2 id="demo" className={`${HEADING} ${ANCHORED} text-center`}>
 				{section.title}
 			</h2>
 			<TabsPage tabs={tabs} className="gap-5 [&_[role=tablist]]:justify-center-safe">
@@ -148,21 +168,20 @@ export function SectionTemplates({ section, strings, lang }) {
 	);
 }
 
-// A card per h3, one per demo venue (DEMO_VENUES, in its order): its photo, the word Demo, its line and a way to its
+// A card per h3, one per demo venue (DEMO_VENUES, in its order): its icon, the word Demo, its line and a way to its
 // website. Then the section's paragraph, on what subscribing there does.
-export function SectionDemos({ section, strings, lang }) {
+export function SectionDemos({ section, strings }) {
 	return (
 		<section id={strings.anchors.demos} className={`${WIDTH} ${ANCHORED} flex flex-col items-center gap-8`}>
 			<h2 className={`${HEADING} text-center`}>{section.title}</h2>
 			<ul className="grid w-full grid-cols-1 gap-6 md:grid-cols-2">
 				{section.items.map(({ title, html }, index) => {
 					const venue = DEMO_VENUES[index];
-					const photo = findStockPhoto(venue.photo);
+					const Icon = venue.kind === "hotel" ? Hotel : Utensils;
 					return (
 						<li key={title} className={`${CARD} flex flex-col overflow-hidden`}>
-							<div className="relative aspect-[3/2]">
-								<Image src={getStockPhotoUrl(photo, "")} alt={photo.alt[lang]} fill sizes="(min-width: 768px) 34rem, 100vw" className="object-cover" />
-								<span className="absolute top-4 left-4 rounded-full bg-white px-3 py-1 text-xs font-semibold tracking-wide text-neutral-950 uppercase shadow-sm">{strings.demoVenue.label}</span>
+							<div className="mx-auto mt-6 flex items-center gap-2 rounded-full bg-teal-50 px-4 py-2 text-xs font-semibold tracking-wide text-teal-900 uppercase">
+								<Icon size={18} aria-hidden="true" />{strings.demoVenue.label}
 							</div>
 							<div className="flex flex-1 flex-col items-center gap-3 p-6 text-center">
 								<h3 className="text-xl font-semibold tracking-tight">{title}</h3>

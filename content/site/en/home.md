@@ -15,7 +15,7 @@ description: "GuestMail is email marketing for hotels and restaurants: a guest l
 slug: "home"
 lang: en
 date: 2026-11-21
-updated: 2026-11-23
+updated: 2026-12-15
 status: published
 translationOf: "home"
 faq:
@@ -35,7 +35,7 @@ faq:
     a: "Yes, with a plan. What the GuestMail dashboard does also works from an AI agent through its MCP server, with {{tool_count}} tools, and from code through its REST API: read your reputation, pick the guests, draft a campaign, import guests, schedule a send. Sending, scheduling and turning on an automation are marked as irreversible and tell the agent to ask you first. Whether it asks is up to the AI client you use."
 ---
 
-Ask your AI agent for a campaign: it reads your reviews, picks the guests and leaves a draft for you to approve. GuestMail is email marketing for hotels and restaurants, with a guest list that keeps every stay, automations and a website with your offer.
+Ask your AI assistant to bring past guests back. GuestMail uses stay history to select your audience and Google reviews to draft an email for your approval.
 
 From {{starter_price}} a month for {{starter_emails}} emails, billed every quarter. {{sales_note}}
 

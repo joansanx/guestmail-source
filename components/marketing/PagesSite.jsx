@@ -65,7 +65,7 @@ export function PageLanding({ lang }) {
 	const pricingHref = getPagePath(lang, "pricing");
 	return (
 		<main lang={lang} className="flex flex-col gap-20 pb-14 sm:gap-24 sm:pb-20">
-			<SectionHero title={doc.title} lead={lead} price={price} strip={strip} strings={strings} />
+			<SectionHero lang={lang} title={doc.title} lead={lead} price={price} strip={strip} strings={strings} />
 			<SectionDemo section={demo} strings={strings} lang={lang} />
 			<SectionTemplates section={templates} strings={strings} lang={lang} />
 			<SectionDemos section={demos} strings={strings} lang={lang} />

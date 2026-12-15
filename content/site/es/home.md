@@ -15,7 +15,7 @@ description: "GuestMail es email marketing para hoteles y restaurantes: lista de
 slug: "home"
 lang: es
 date: 2026-11-22
-updated: 2026-11-23
+updated: 2026-12-15
 status: published
 translationOf: "home"
 faq:
@@ -37,7 +37,7 @@ faq:
     a: "Sí. El panel de GuestMail está en español y en inglés: cada persona elige el idioma en el menú de su cuenta y, mientras no lo elige, manda el de su navegador. Lo que ven tus huéspedes sale en el idioma que elijas para tu establecimiento, como la web que GuestMail te aloja con su formulario y el aviso legal de tus formularios. Las campañas las escribes tú en el idioma que quieras. El centro de ayuda y la documentación de la API están en inglés."
 ---
 
-Pídele una campaña a tu agente de IA: lee tus reseñas, elige a los huéspedes y te deja un borrador para que lo apruebes. GuestMail es email marketing para hoteles y restaurantes, con una lista de huéspedes que guarda cada estancia, automatizaciones y una web con tu oferta.
+Pide a tu asistente de IA que prepare una campaña para quienes aún no han vuelto. GuestMail reúne sus estancias y tus reseñas de Google en un borrador que puedes revisar antes de enviarlo.
 
 Desde {{starter_price}} al mes por {{starter_emails}} emails, con cobro por trimestre. {{sales_note}}
 
