@@ -1,6 +1,10 @@
+import { cookies } from "next/headers";
+import { LOCALE_COOKIE, resolveLocale } from "@/lib/i18n/locale";
+import { workflowEndpoint } from "@/lib/automation-assistant";
+import AssistantWorkflow from "@/components/AssistantWorkflow";
 import PanelActivity from "@/components/PanelActivity";
 import { Suspense } from "react";
-import { cookies } from "next/headers";
+
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import BannerUsage from "@/components/BannerUsage";
@@ -71,11 +75,12 @@ export default async function OverviewPage({ searchParams }) {
 			{hasPlan && <BannerUsage usage={usage} isWelcomePaused={isWelcomePaused} />}
 			<HeaderPage title="Overview">{selected && <ButtonPeriod period={period} todayKey={todayKey} />}</HeaderPage>
 			<div className="flex flex-col gap-6">
-				<Suspense key={selectedId} fallback={<div className="h-64 animate-pulse rounded-2xl bg-muted" />}><PanelActivity canManage={hasRole(view.role, "admin")} accountId={accountId} newsletterId={selected?._id} timeZone={timeZone} setupPath={selected ? null : ADD_NEWSLETTER_PATH} /></Suspense>
-				<details>
-					<summary className="cursor-pointer text-sm font-medium">Campaign guide</summary>
+				{workflowEndpoint() && selectedId && hasRole(view.role, "admin") && <AssistantWorkflow locale={resolveLocale((await cookies()).get(LOCALE_COOKIE)?.value)} key={selectedId} newsletter={selectedId} />}
+				<details id="agents" className="scroll-mt-20" open={params.guide === "1"}>
+					<summary className="cursor-pointer rounded-xl bg-card px-4 py-3 font-semibold shadow-border">AI assistants · ChatGPT, Claude, Cursor, Codex</summary>
 					<div className="mt-3"><GuideCampaign preview={process.env.GUESTMAIL_PREVIEW === "true"} setupPath={selected ? null : ADD_NEWSLETTER_PATH} /></div>
 				</details>
+				<Suspense key={selectedId} fallback={<div className="h-64 animate-pulse rounded-2xl bg-muted" />}><PanelActivity canManage={hasRole(view.role, "admin")} accountId={accountId} newsletterId={selected?._id} timeZone={timeZone} setupPath={selected ? null : ADD_NEWSLETTER_PATH} /></Suspense>
 				{selected && <div className="flex items-center justify-between gap-2"><h2 className="font-semibold">Email performance</h2><span className="text-sm text-muted-foreground">{period.label}</span></div>}
 				{isOwnDomainNudgeShown(domainNudge, selected) && (
 					<NoticeOwnDomain

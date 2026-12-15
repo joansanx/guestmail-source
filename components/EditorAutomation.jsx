@@ -119,6 +119,17 @@ export default function EditorAutomation({ automation, segments, campaigns, tags
 	}
 
 	function toggle(enabled) {
+		if (!enabled) return changeState(false);
+		setConfirm({
+			title: "Turn on this automation?",
+			description: "Check who enters, the timing and the email content. Once approved, matching contacts can receive real emails.",
+			label: "Approve and turn on",
+			activation: true,
+			run: () => changeState(true),
+		});
+	}
+
+	function changeState(enabled) {
 		startSwitching(async () => {
 			const result = await (enabled ? turnOnAutomation : turnOffAutomation)(saved.id);
 			if (result?.error) return void toast.error(result.error);
@@ -220,7 +231,7 @@ export default function EditorAutomation({ automation, segments, campaigns, tags
 						</DialogClose>
 						<Button
 							type="button"
-							variant="destructive"
+							variant={confirm?.activation ? "default" : "destructive"}
 							onClick={() => {
 								confirm.run();
 								setConfirm(null);

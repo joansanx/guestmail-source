@@ -6,12 +6,18 @@ description: "Dónde usa GuestMail la IA, dónde no, qué envía a su modelo la 
 slug: "ai"
 lang: es
 date: 2026-11-22
-updated: 2026-11-23
+updated: 2026-12-15
 status: published
 translationOf: "ai"
 ---
 
 Esta página dice con claridad dónde usa GuestMail la inteligencia artificial, dónde no, y qué puede hacer con tu cuenta un asistente de IA que conectes.
+
+## Borradores de automatización con GuestMail AI
+
+Describe un correo para enviar tras una reserva, una suscripción al boletín o al añadir una etiqueta. GuestMail AI prepara el inicio, la espera opcional y el mensaje. La automatización queda desactivada hasta que la revises y confirmes la activación en el editor.
+
+Los ejemplos usan textos preparados. Para las peticiones personalizadas, Qwen 3 (1.7B) redacta el asunto y el cuerpo del correo en nuestro servidor. Recibe tus instrucciones sin adjuntar listas de contactos ni fichas de reservas. Omite nombres, datos de contacto y otros datos personales al hacer la petición. Revisa el texto y el plazo antes de aprobar el borrador.
 
 ## Dónde usa GuestMail la IA: la revisión de contenido
 
@@ -40,7 +46,7 @@ GuestMail tiene un servidor MCP y una API REST. Con ellos puedes conectar el asi
 
 - GuestMail no entrena modelos de IA con tu contenido ni con tus contactos.
 - GuestMail no vende tus datos ni los de tus huéspedes.
-- El texto que se envía a la revisión de contenido y al agente no lleva contactos, datos de huéspedes ni nombres de autores.
+- GuestMail no adjunta listas de contactos ni fichas de reservas a las solicitudes de borradores de automatización.
 
 ## Tus derechos sobre el uso de la IA en GuestMail
 

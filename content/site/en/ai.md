@@ -6,12 +6,18 @@ description: "Where GuestMail uses AI, where it does not, what the content check
 slug: "ai"
 lang: en
 date: 2026-11-21
-updated: 2026-11-23
+updated: 2026-12-15
 status: published
 translationOf: "ai"
 ---
 
 This page says plainly where GuestMail uses artificial intelligence, where it does not, and what an AI assistant you connect can do with your account.
+
+## GuestMail AI automation drafts
+
+Describe one email to send after a booking, a newsletter signup or the addition of a tag. GuestMail AI prepares a draft with the trigger, optional delay and message. The automation stays off until you review it and confirm activation in the editor.
+
+The examples use prepared text. For a custom request, Qwen 3 (1.7B) runs on our server and writes the subject and body. It receives your instructions without any attached contact list or booking records. Leave names, contact details and other personal data out of your request. Check the wording and timing before you approve the draft.
 
 ## Where GuestMail uses AI: the content check
 
@@ -40,7 +46,7 @@ GuestMail has an MCP server and a REST API. With them you can connect an AI assi
 
 - GuestMail does not train AI models with your content or your contacts.
 - GuestMail does not sell your data or your guests' data.
-- The text sent to the content check and to the agent carries no contacts, no guest data and no author names.
+- GuestMail does not attach contact lists or booking records to requests for automation drafts.
 
 ## Your rights over GuestMail's use of AI
 

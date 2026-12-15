@@ -1,3 +1,7 @@
+import { cookies } from "next/headers";
+import { LOCALE_COOKIE, resolveLocale } from "@/lib/i18n/locale";
+import { workflowEndpoint } from "@/lib/automation-assistant";
+import AssistantWorkflow from "@/components/AssistantWorkflow";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ChevronRight, TriangleAlert, Zap } from "lucide-react";
@@ -32,6 +36,7 @@ export default async function AutomationsPage() {
 				{automations.length > 0 && <ButtonNewAutomation newsletterId={newsletter} />}
 			</HeaderPage>
 			<div className="flex flex-col gap-10">
+				{workflowEndpoint() && <AssistantWorkflow locale={resolveLocale((await cookies()).get(LOCALE_COOKIE)?.value)} newsletter={newsletter} />}
 				{list.failure ? (
 					<p className="rounded-xl bg-card px-4 py-3 text-sm text-muted-foreground shadow-border">{list.failure.message}</p>
 				) : automations.length === 0 ? (
