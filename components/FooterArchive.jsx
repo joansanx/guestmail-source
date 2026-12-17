@@ -35,6 +35,9 @@ export default function FooterArchive({ newsletter, indexHref }) {
 				</p>
 				<PickerMode />
 			</div>
+			<nav aria-label={getLandingLanguage(newsletter)==="es"?"Recursos del blog":"Blog resources"} className="mx-auto flex max-w-5xl flex-wrap gap-x-5 gap-y-3 px-5 pb-8 text-xs text-muted-foreground">
+				{[["ai-instructions",getLandingLanguage(newsletter)==="es"?"Cómo citar":"How to cite"],["llms.txt","llms.txt"],["llms-full.txt","llms-full.txt"],["api/posts.json",getLandingLanguage(newsletter)==="es"?"Artículos en JSON":"Posts JSON"],["rss.xml","RSS"]].map(([path,label])=><a key={path} href={indexHref.replace(/\/$/,"")+"/"+path} className="underline underline-offset-4 hover:text-foreground">{label}</a>)}
+			</nav>
 		</footer>
 	);
 }

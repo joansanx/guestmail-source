@@ -10,6 +10,7 @@ const RULES = [...["*", ...AI_AGENTS].map((agent) => `User-agent: ${agent}`), "A
 
 // Served as /robots.txt on the newsletter's own domain (see proxy.js).
 export async function GET(_request, { params }) {
+	if(process.env.GUESTMAIL_PREVIEW==="true") return new Response("User-agent: *\nDisallow: /\n");
 	const newsletter = await getArchiveNewsletter((await params).slug);
 	if (!newsletter) return new Response("Not found", { status: 404 });
 

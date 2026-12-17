@@ -1,3 +1,4 @@
+import { postGraph } from "@/lib/hotel-blog";
 import { notFound } from "next/navigation";
 import { getSiteNotice } from "@/lib/archive-notice";
 import AvatarNewsletter from "@/components/AvatarNewsletter";
@@ -63,7 +64,7 @@ export default async function IssuePage({ params }) {
 
 	return (
 		<>
-			<ScriptJsonLd data={getIssueSeo(newsletter, issue).jsonLd} />
+			<ScriptJsonLd data={postGraph(newsletter,issue,body)} />
 			<article className="mx-auto max-w-2xl px-5 pt-12 sm:pt-16">
 				<header className="animate-enter">
 					<h1 className="text-4xl font-theme-heading text-balance sm:text-[2.75rem] sm:leading-[1.1]">
@@ -91,6 +92,7 @@ export default async function IssuePage({ params }) {
 								</a>
 							)}
 							{date && <BadgeDate date={date} locale={landing.labels.locale} />}
+							{issue.archiveListed!==false && <a className="underline" href={urls.post(issue.archiveSlug)+".md"} type="text/markdown">Markdown</a>}
 							{views > 0 && <BadgeViews views={views} />}
 						</div>
 						<LinksShare

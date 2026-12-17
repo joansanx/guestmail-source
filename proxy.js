@@ -94,6 +94,9 @@ export async function proxy(request) {
 		if (ARCHIVE_HOST_PATHS.some((pattern) => pattern.test(pathname))) return NextResponse.next();
 		if (!archiveSlug) return new NextResponse("Not found", { status: 404 });
 		if (pathname === "/") return rewriteTo(request, `/archive/${archiveSlug}`);
+		if(["/llms.txt","/llms-full.txt","/ai-instructions","/api/posts.json","/rss.xml"].includes(pathname)) return rewriteTo(request,"/archive/"+archiveSlug+pathname);
+		const markdown=/^\/p\/([a-z0-9][a-z0-9-]{0,119})\.md$/.exec(pathname);
+		if(markdown) return rewriteTo(request,`/archive/${archiveSlug}/markdown/${markdown[1]}`);
 		if (pathname === "/sitemap.xml") return rewriteTo(request, `/archive/${archiveSlug}/sitemap`);
 		if (pathname === "/robots.txt") return rewriteTo(request, `/archive/${archiveSlug}/robots`);
 		// guestmail: the privacy policy GuestMail writes for a venue without its own (app/archive/[slug]/privacy).
@@ -112,6 +115,9 @@ export async function proxy(request) {
 		const archiveUrl = getArchiveHostUrl(pathname, request.nextUrl.search);
 		if (archiveUrl) return NextResponse.redirect(archiveUrl, 308);
 	}
+
+	const twin=/^\/archive\/([a-z0-9-]+)\/p\/([a-z0-9][a-z0-9-]{0,119})\.md$/.exec(pathname);
+	if(twin) return rewriteTo(request,"/archive/"+twin[1]+"/markdown/"+twin[2]);
 
 	// Only whether a session cookie is there: pages, actions and routes check the session itself.
 	const hasSession = Boolean(getSessionCookie(request));

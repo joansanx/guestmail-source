@@ -1,5 +1,6 @@
 "use client";
 
+import PostReview from "@/components/PostReview";
 import { useCallback, useDeferredValue, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -166,6 +167,7 @@ export default function FormWebPage({
 					className="relative min-w-0 rounded-xl bg-card shadow-border animate-enter"
 				>
 					<div className="px-5 pt-8 pb-6 sm:pt-11 [@media(pointer:fine)]:pr-8 [@media(pointer:fine)]:pl-12">
+						<PostReview name={newsletter.name} title={title} description={description} body={body} host={host}/>
 						<textarea
 							value={values.title}
 							onChange={change("title")}

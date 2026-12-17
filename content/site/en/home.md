@@ -143,7 +143,7 @@ Sending and scheduling are marked as irreversible, and GuestMail AI tells your a
 
 ## Every GuestMail AI feature, on every plan
 
-Each amount covers the full period shown in USD. Accounts include three newsletters by default. {{sales_note}}
+Each amount covers the full period shown in USD. {{sales_note}}
 
 {{plans}}
 

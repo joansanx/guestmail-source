@@ -171,6 +171,16 @@ const accountSchema = new mongoose.Schema(
 	{ timestamps: true }
 );
 
+// Resolve current limits for lean and hydrated reads without persisting overrides on the account.
+accountSchema.post(["find","findOne","findOneAndUpdate"], async function attachCatalog(result) {
+	const accounts=(Array.isArray(result)?result:[result]).filter(a=>a?.plan || a?.comp?.plan);
+	if(!accounts.length) return;
+	const catalog=await this.model.db.collection("platformPlanCatalog").findOne({_id:"sales"},{projection:{entries:1}});
+	if(!catalog?.entries) return;
+	const limits=Object.fromEntries(Object.entries(catalog.entries).filter(([,entry])=>entry.limits).map(([id,entry])=>[id,entry.limits]));
+	for(const account of accounts) account.catalogLimits=limits;
+});
+
 accountSchema.index(
 	{ stripeCustomerId: 1 },
 	{ unique: true, partialFilterExpression: { stripeCustomerId: { $type: "string" } } }

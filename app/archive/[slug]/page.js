@@ -36,6 +36,7 @@ export default async function ArchivePage({ params }) {
 	return (
 		<>
 			<ScriptJsonLd data={getHomeSeo(newsletter).jsonLd} />
+			<ScriptJsonLd data={{"@context":"https://schema.org","@type":"Blog","@id":urls.siteIndex+"#blog",url:urls.siteIndex,name:newsletter.name,publisher:{"@id":getHomeSeo(newsletter).jsonLd["@id"]===urls.siteIndex+"#venue"?urls.siteIndex+"#venue":urls.siteIndex+"#organization",name:newsletter.name}}}/>
 			<WebsiteHero newsletter={newsletter} landing={landing} notice={getSiteNotice(newsletter)} readers={readers} />
 
 			{pinned.length > 0 && (

@@ -29,7 +29,7 @@ faq:
 
 Compara los planes por envíos mensuales y contactos activos.
 
-Cada importe cubre todo el periodo indicado en USD. Cada cuenta incluye tres boletines por defecto. {{sales_note}}
+Cada importe cubre todo el periodo indicado en USD. {{sales_note}}
 
 {{plans}}
 

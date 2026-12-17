@@ -145,7 +145,7 @@ Enviar y programar están marcados como irreversibles, y GuestMail AI le dice a 
 
 ## Todas las funciones de GuestMail AI, en todos los planes
 
-Cada importe cubre todo el periodo indicado en USD. Cada cuenta incluye tres boletines por defecto. {{sales_note}}
+Cada importe cubre todo el periodo indicado en USD. {{sales_note}}
 
 {{plans}}
 

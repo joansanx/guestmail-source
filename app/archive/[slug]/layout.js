@@ -36,6 +36,7 @@ export default async function ArchiveLayout({ children, params }) {
 
 	return (
 		<ProviderSubscribe newsletter={pitch} readers={readers} labels={landing.labels} form={landing.form}>
+			<link rel="alternate" type="application/rss+xml" href={index.replace(/\/$/,"")+"/rss.xml"} />
 			<StyleTheme theme={newsletter.theme} />
 			{isBotIdEnabled() && <ScriptBotId protect={BOTID_WEBSITE} />}
 			{analytics && <ScriptWebsiteAnalytics analytics={analytics} />}

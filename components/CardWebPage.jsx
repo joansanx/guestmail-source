@@ -1,5 +1,6 @@
 "use client";
 
+import PostReview from "@/components/PostReview";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { updateWebPage } from "@/app/(app)/campaigns/actions";
@@ -100,6 +101,7 @@ export default function CardWebPage({
 							isDisabled={isSavingImage}
 						/>
 					</RowCampaign>
+					<PostReview name={newsletter.name} title={shownTitle} description={shownDescription} body={format==="rich"?forWeb(body):body} host={new URL(archiveUrlBase).host}/>
 					<RowWebField label="Title" field={title} placeholder={subject || "Same as the subject"} maxLength={MAX_WEB_TITLE_LENGTH} />
 					<RowWebField
 						label="Description"

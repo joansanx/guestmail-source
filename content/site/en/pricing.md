@@ -29,7 +29,7 @@ faq:
 
 Compare plans by monthly sends and active contacts.
 
-Each amount covers the full period shown in USD. Accounts include three newsletters by default. {{sales_note}}
+Each amount covers the full period shown in USD. {{sales_note}}
 
 {{plans}}
 

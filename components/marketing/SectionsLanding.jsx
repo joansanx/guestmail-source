@@ -261,6 +261,7 @@ export function SectionPricing({ catalog, section, title = section.title, string
 							<tr key={plan.id}>
 								<th scope="row" className="px-4 py-3 font-medium">
 									{plan.name}
+									{catalog && <small className="block font-normal">{plan.newsletters} {lang==="es"?"boletines":"newsletters"}</small>}
 								</th>
 								<td className="px-4 py-3">
 									{number.format(plan.emailsPerMonth)}
@@ -271,7 +272,7 @@ export function SectionPricing({ catalog, section, title = section.title, string
 								<td className="hidden px-4 py-3 sm:table-cell">
 									{plans.upTo} {number.format(plan.subscribers)}
 								</td>
-								<td className="px-4 py-3 text-right font-medium">{catalog ? plan.periods.map(term=><div key={term}>{price(getPrice(plan,term))} / {getIntervalTerms(term).months} {lang==="es"?(term==="month"?"mes":"meses"):(term==="month"?"month":"months")}</div>) : price(plan.monthlyPrice)}</td>
+								<td className="px-4 py-3 text-right font-medium">{catalog ? plan.periods.map(term=><div key={term}>{plan.discounts?.[term]>0 && <small className="mr-1">−{plan.discounts[term]}%</small>}{price(getPrice(plan,term))} / {getIntervalTerms(term).months} {lang==="es"?(term==="month"?"mes":"meses"):(term==="month"?"month":"months")}</div>) : price(plan.monthlyPrice)}</td>
 								{!catalog && <td className="hidden px-4 py-3 text-right text-muted-foreground sm:table-cell">{price(getPrice(plan, "quarter"))}</td>}
 							</tr>
 						))}
