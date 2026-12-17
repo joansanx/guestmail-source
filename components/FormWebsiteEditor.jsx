@@ -1,6 +1,7 @@
 "use client";
 
-import { suggestWebsite } from "@/app/(app)/newsletters/website/editor/assistant";
+import { offerPlan } from "@/lib/website-copy";
+import { createOfferDraft, suggestWebsite } from "@/app/(app)/newsletters/website/editor/assistant";
 import { Sparkles } from "lucide-react";
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
@@ -14,11 +15,14 @@ import { parseSocialLinks } from "@/lib/social";
 import { getThemeVariables, resolveTheme } from "@/lib/themes";
 
 export default function FormWebsiteEditor({ ai, site, landing, notice, readers }) {
+	const [bundle, setBundle] = useState(false);
+	const [workflow, setWorkflow] = useState(null);
 	const [brief, setBrief] = useState("");
+	const plan = bundle ? offerPlan(brief, landing.language) : null;
 	const [idea, setIdea] = useState(null);
 	const [busy, generate] = useTransition();
 	const [saved, setSaved] = useState({
-		description: site.description ?? "", socialLinks: (site.socialLinks ?? []).join("\n"),
+		offerCode: "", offerText: "", description: site.description ?? "", socialLinks: (site.socialLinks ?? []).join("\n"),
 		button: site.websiteTexts?.button ?? "", subscribed: site.websiteTexts?.subscribed ?? "",
 	});
 	const [draft, setDraft] = useState(saved);
@@ -53,7 +57,7 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 		start(async () => {
 			try {
 				const clean = Object.fromEntries(Object.entries(draft).map(([key, value]) => [key, value.trim()]));
-				const result = await saveWebsite(site.id, { ...clean, socialLinks: links.links });
+				const result = await saveWebsite(site.id, { ...clean, offerCode: clean.offerCode !== saved.offerCode ? clean.offerCode : "", socialLinks: links.links });
 				if (result.error) return setMessage(result.error);
 				clean.socialLinks = links.links.join("\n");
 				setDraft(clean);
@@ -66,7 +70,7 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 	}
 
 	const copy = {
-		...landing, about: draft.description.trim() || landing.about,
+		...landing, ...(draft.offerText && { offer: { title: landing.language === "es" ? "Consigue tu descuento" : "Get your discount", text: draft.offerText } }), about: draft.description.trim() || landing.about,
 		form: { ...landing.form, button: draft.button.trim() || landing.form.button, subscribed: draft.subscribed.trim() || landing.form.subscribed },
 	};
 
@@ -93,11 +97,13 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 					{ai && <section className="mt-5 grid gap-3 rounded-xl border bg-muted/40 p-4 text-sm">
 						<label className="grid gap-2 font-semibold">
 							<span className="flex items-center gap-2"><Sparkles className="size-4" />GuestMail AI</span>
-							<Textarea name="brief" disabled={busy} maxLength={400} value={brief} onChange={(e) => { setBrief(e.target.value); setIdea(null); }}
+							<Textarea name="brief" disabled={busy || pending} maxLength={400} value={brief} onChange={(e) => { setBrief(e.target.value); setIdea(null); }}
 								placeholder="Invite guests to subscribe for weekend offers." />
 						</label>
-						<p className="text-xs text-muted-foreground">Leave out personal data. This only drafts text. It creates no offers or automations.</p>
-						<Button disabled={busy || pending || brief.trim().length < 5} onClick={() => generate(async () => {
+						<label className="flex items-center gap-2"><input type="checkbox" checked={bundle} disabled={busy || pending} onChange={(e) => { setBundle(e.target.checked); setIdea(null); }} />Include a direct booking offer</label>
+						<p className="text-xs text-muted-foreground">Leave out personal data. For an offer, include one whole percentage, such as 10%.</p>
+						{bundle && <p className="text-xs">Use “10% off direct bookings with code SUMMER”. No dates or extra conditions.</p>}
+						<Button disabled={busy || pending || brief.trim().length < 5 || (bundle && !plan)} onClick={() => generate(async () => {
 							setIdea(null);
 							setMessage("");
 							const result = await suggestWebsite(site.id, brief, landing.language).catch(() => null);
@@ -108,15 +114,36 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 							<div data-no-translate className="grid gap-2 break-words rounded-lg bg-background p-3">
 								<p>{idea.description}</p><strong>{idea.button}</strong><p>{idea.subscribed}</p>
 							</div>
-							<Button disabled={pending} onClick={() => {
+							{plan ? <div className="grid gap-3">
+								<strong>Offer and discount code</strong>
+								<p data-no-translate>{plan.text} · {plan.code}</p>
+								<strong>Welcome email</strong>
+								<div data-no-translate><b>{plan.subject}</b><p className="whitespace-pre-line">{plan.body}</p></div>
+								<strong>Offer tag → Welcome email · Off</strong>
+								<p className="text-xs">Check the code in your booking engine. Saving replaces the current signup offer with this shared code. The email stays off until you activate the automation.</p>
+								<Button disabled={pending || busy || Boolean(workflow)} onClick={() => start(async () => {
+									const id = await createOfferDraft(site.id, brief, landing.language).catch(() => null);
+									if (!id) return setMessage("Could not create the automation. Check your drafts.");
+									setWorkflow(id);
+									setDraft({ ...draft, ...idea, offerCode: plan.code, offerText: plan.text });
+									setIdea(null);
+									setView("home");
+									setMessage("Automation saved off. Save to apply the website and offer.");
+								})}>Create draft and apply</Button>
+							</div> : <Button disabled={pending || busy} onClick={() => {
 								setDraft({ ...draft, ...idea });
 								setIdea(null);
 								setMessage("");
 								setView("home");
-							}}>Apply to draft</Button>
+							}}>Apply to draft</Button>}
 						</>}
 					</section>}
+					{workflow && <div className="mt-4 grid gap-2 rounded-xl border p-3 text-sm">
+						<Link className="underline" target="_blank" href={"/automations/" + workflow}>Review automation</Link>
+						<p>Discard only resets website edits. The automation remains off.</p>
+					</div>}
 					<fieldset disabled={pending} className="mt-6 grid gap-5 text-sm font-medium">
+						{draft.offerCode && <strong data-no-translate>{draft.offerText} · {draft.offerCode}</strong>}
 						<label className="grid gap-2">Description<Textarea rows={4} maxLength={200} {...field("description")} /></label>
 						<label className="grid gap-2">Subscribe button<Input maxLength={24} placeholder={landing.form.button} {...field("button")} /></label>
 						<label className="grid gap-2">Message after signup<Textarea maxLength={120} rows={2} placeholder={landing.form.subscribed} {...field("subscribed")} /></label>

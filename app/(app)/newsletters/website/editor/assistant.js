@@ -4,7 +4,9 @@ import { requireRole } from "@/lib/selected-newsletter";
 import { workflowEndpoint } from "@/lib/automation-assistant";
 import { isBlocked } from "@/lib/account-state";
 import { isRateLimited } from "@/lib/rate-limit";
-import { websiteCopy, validBrief } from "@/lib/website-copy";
+import { runDashboardAction } from "@/lib/actions/dashboard";
+import { draftInput } from "@/lib/automation-assistant";
+import { offerPlan, websiteCopy, validBrief } from "@/lib/website-copy";
 
 export async function suggestWebsite(id, brief, language) {
 	const { account, selected } = await requireRole("admin");
@@ -32,4 +34,17 @@ export async function suggestWebsite(id, brief, language) {
 	} catch {
 		return null;
 	}
+}
+
+export async function createOfferDraft(id, brief, language) {
+	const { account, selected } = await requireRole("admin");
+	const plan = offerPlan(brief, language);
+	if (!workflowEndpoint() || !plan || !selected || String(selected._id) !== id || isBlocked(account) || account.deletion?.requestedAt) return null;
+	if (await isRateLimited({ name: "offer-draft", key: String(account._id), window: "1 m", limit: 5 })) return null;
+	const input = draftInput(id, {
+		trigger: "tag", tag: "offer", hours: 0, name: plan.code + " · " + plan.subject,
+		subject: plan.subject, body: plan.body,
+	});
+	const { output, failure } = await runDashboardAction("create_automation", input);
+	return !failure && output.enabled === false ? output.id : null;
 }

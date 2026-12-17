@@ -140,6 +140,7 @@ export async function saveWebsite(id, draft) {
 		id,
 		description: draft.description,
 		socialLinks: draft.socialLinks,
+		...(draft.offerCode && { signupForm: { offerText: draft.offerText, offerCode: draft.offerCode, offerUnique: false } }),
 		websiteTexts: { button: draft.button, subscribed: draft.subscribed },
 	});
 	if (failure) return toFormError(failure);
