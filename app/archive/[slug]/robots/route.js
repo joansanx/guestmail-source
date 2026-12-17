@@ -6,7 +6,7 @@ import { getArchiveUrls } from "@/lib/archive-hosts";
 // each with its reader's token, which a crawler has no business following, and its APIs.
 const CLOSED_PATHS = ["/api/", "/c/", "/o/", "/confirm", "/keep", "/unsubscribe"];
 // AI agents share everyone's group: one of their own would replace these rules for them.
-const RULES = [...["*", ...AI_AGENTS].map((agent) => `User-agent: ${agent}`), "Allow: /", ...CLOSED_PATHS.map((path) => `Disallow: ${path}`)].join("\n");
+const RULES = [...["*", ...AI_AGENTS].map((agent) => `User-agent: ${agent}`), "Allow: /", "Allow: /api/posts.json$", ...CLOSED_PATHS.map((path) => `Disallow: ${path}`)].join("\n");
 
 // Served as /robots.txt on the newsletter's own domain (see proxy.js).
 export async function GET(_request, { params }) {
