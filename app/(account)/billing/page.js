@@ -13,7 +13,7 @@ import { getBlockedMessage, getWelcomePauseNotice, hasActiveSubscription, isBloc
 import { requireAccount } from "@/lib/auth";
 import { isCloud } from "@/lib/config";
 import { getRecommendedPlanId } from "@/lib/onboarding";
-import { isOnFreePlan, readInterval } from "@/lib/plans";
+import { isOnFreePlan, SALE_PERIODS } from "@/lib/plans";
 import { findPlansOnSale } from "@/lib/stripe";
 import { getUsage, hasWelcomeEmailsOn } from "@/lib/usage";
 import { cn } from "@/lib/utils";
@@ -30,7 +30,8 @@ export default async function BillingPage({ searchParams }) {
 	const params = await searchParams;
 	const isActive = hasActiveSubscription(account);
 	if (isActive && params.checkout === "pending") redirect("/");
-	const interval = readInterval(params.interval ?? account.interval);
+	const requested = (params.interval ?? account.interval);
+	const interval = SALE_PERIODS.includes(requested) ? requested : "quarter";
 	const notice = getNotice({ account, isActive, ...params });
 	const isAccountBlocked = isBlocked(account);
 

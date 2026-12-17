@@ -1,4 +1,5 @@
 ---
+seoTitle: "GuestMail AI | Email marketing for hotels and restaurants"
 # The landing page (components/marketing/PagesSite.jsx) reads this file in a fixed shape: three paragraphs (the lead,
 # the line about the price and the line that leads to the demos), then eight sections in this order. The demo: one
 # paragraph, then an h3 and one paragraph per tab, in the order of DEMO_TABS (lib/marketing/landing-demo.js): ask, write,
@@ -20,9 +21,9 @@ status: published
 translationOf: "home"
 faq:
   - q: "What is GuestMail AI?"
-    a: "GuestMail AI is an email tool for hotels and restaurants. It keeps a guest list with stays and reservations, sends campaigns and newsletters, runs automations from a signup or a new booking, gives your venue a website with a signup form and a popup with your offer's code, and turns your Google Maps reviews into a campaign draft. Plans start at {{starter_price}} a month. {{sales_note}}"
+    a: "GuestMail AI is an email tool for hotels and restaurants. It keeps a guest list with stays and reservations, sends campaigns and newsletters, runs automations from a signup or a new booking, gives your venue a website with a signup form and a popup with your offer's code, and turns your Google Maps reviews into a campaign draft. {{sales_note}}"
   - q: "How much does GuestMail AI cost?"
-    a: "GuestMail AI starts at {{starter_price}} a month for {{starter_emails}} emails a month and up to {{starter_contacts}} active contacts, billed every 3 months, so {{starter_quarter}} a quarter. Every plan has every feature. Guests who unsubscribed, bounced or went dormant stay on your list and don't count. {{sales_note}}"
+    a: "The GuestMail AI pricing table shows the full charge for each available period. Email limits reset monthly, even if you pay for several months in advance. {{sales_note}}"
   - q: "How does GuestMail AI decide which plan I need?"
     a: "Each GuestMail AI plan sets two numbers: the emails you can send in a month and the active contacts you can keep. Starter covers {{starter_emails}} emails and {{starter_contacts}} active contacts. Guests who unsubscribed, bounced or went dormant stay on your list without counting."
   - q: "How does GuestMail AI use my Google reviews?"
@@ -37,7 +38,7 @@ faq:
 
 GuestMail AI turns your Google reviews into email campaigns. You review each draft and decide when to send.
 
-From {{starter_price}} a month for {{starter_emails}} emails, billed every quarter. {{sales_note}}
+Compare plans by monthly sends and active contacts. {{sales_note}}
 
 Try a demo that works: subscribe to Hotel Brisa Lenta or Tres Higueras, two made-up venues, and get their welcome email.
 
@@ -142,7 +143,7 @@ Sending and scheduling are marked as irreversible, and GuestMail AI tells your a
 
 ## Every GuestMail AI feature, on every plan
 
-Each plan sets the emails you can send in a month and the active contacts you can keep. Prices are per month and billed every quarter. Cancel anytime: your plan keeps working until the end of the quarter you paid for. {{sales_note}}
+Each amount covers the full period shown in USD. Accounts include three newsletters by default. {{sales_note}}
 
 {{plans}}
 

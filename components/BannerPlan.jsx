@@ -10,6 +10,7 @@ import { getPlan } from "@/lib/plans";
 // to send. plans: the ones on sale.
 export default function BannerPlan({ account, plans }) {
 	const plan = getPlan(getRecommendedPlanId(account, plans));
+	if (!plan) return null;
 	const hasList = Boolean(account.onboarding?.listSize) && account.onboarding.listSize !== "none";
 	const price = `${formatUsd(plan.monthlyPrice)} a month`;
 	const offer = hasList ? `${plan.name} fits your list, at ${price}` : `From ${price}`;
@@ -22,7 +23,7 @@ export default function BannerPlan({ account, plans }) {
 			>
 				<p className="min-w-0 truncate text-[13px] font-medium sm:text-sm">
 					Pick a plan to start sending
-					<span className="hidden font-normal text-background/60 md:inline">{` · ${offer}`}</span>
+					{!plans.some(item=>item.periods) && <span className="hidden font-normal text-background/60 md:inline">{` · ${offer}`}</span>}
 				</p>
 				<Button asChild size="sm" variant="secondary">
 					<Link href="/billing">

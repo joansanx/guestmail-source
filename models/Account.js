@@ -12,6 +12,7 @@ const accountSchema = new mongoose.Schema(
 		// Written by the Stripe webhook (lib/billing.js) and the checkout return, never from a form.
 		plan: { type: String, enum: PLAN_IDS },
 		interval: { type: String, enum: INTERVALS },
+		subscriptionAmountUsd: Number,
 		stripeCustomerId: { type: String },
 		stripeSubscriptionId: { type: String },
 		subscriptionStatus: { type: String },

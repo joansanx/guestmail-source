@@ -41,7 +41,7 @@ export function getSiteMetadata(lang, slug) {
 // and a paragraph, in its order), what GuestMail gives (an h3 and a paragraph per card, in FEATURE_VISUALS' order),
 // agents (a paragraph, a list of an assistant doing one thing each, the paragraphs on), the plans (a paragraph, the list
 // of what every plan has) and the last call (its paragraphs). A file in another shape stops the build here.
-export function PageLanding({ lang }) {
+export function PageLanding({ lang, catalog }) {
 	requireCloud();
 	const doc = readPage(lang, "home");
 	const strings = STRINGS[lang];
@@ -71,9 +71,21 @@ export function PageLanding({ lang }) {
 			</div>
 			<SectionTemplates section={templates} strings={strings} lang={lang} />
 			<SectionDemos section={demos} strings={strings} lang={lang} />
+			<section className="mx-auto w-full max-w-4xl px-6">
+				<div className="mb-6 flex items-baseline justify-between gap-4">
+					<h2 className="text-3xl font-semibold tracking-tight">{lang==="es"?"Guías de GuestMail AI":"GuestMail AI field guides"}</h2>
+					<Link className="shrink-0 underline underline-offset-4" href={getPagePath(lang,BLOG_SLUG)}>Blog ↗</Link>
+				</div>
+				<div className="grid gap-6 sm:grid-cols-2">{listPosts(lang).filter(post=>/^(hotel-welcome|bienvenida-hotel|restaurant-menu|menu-restaurante)/.test(post.slug)).map(post=>
+					<Link href={post.path} key={post.slug} className="group border-t pt-5">
+						<span className="inline-block rounded bg-yellow-300 px-2 py-1 text-xs font-medium text-black">{/^(hotel|bienvenida)/.test(post.slug)?"01 / Hotel":lang==="es"?"02 / Restaurante":"02 / Restaurant"}</span>
+						<h3 className="my-3 text-xl font-medium tracking-tight group-hover:underline">{post.title} ↗</h3>
+						<p className="text-sm leading-6 text-muted-foreground">{post.description}</p>
+					</Link>)}</div>
+			</section>
 			<SectionFeatures section={features} strings={strings} lang={lang} />
 			<SectionAgents section={agents} />
-			<SectionPricing section={pricing} strings={strings} lang={lang} isCentered />
+			<SectionPricing catalog={catalog} section={pricing} strings={strings} lang={lang} isCentered />
 			<SectionFaq faq={doc.faq} strings={strings} isCentered />
 			<SectionClosing section={closing} strings={strings} pricingHref={pricingHref} />
 			<ScriptJsonLd data={getStructuredData(doc)} />
@@ -82,14 +94,14 @@ export function PageLanding({ lang }) {
 }
 
 // The pricing page: what's before its first h2 around the table of plans, then each section as plain words.
-export function PagePricing({ lang }) {
+export function PagePricing({ lang, catalog }) {
 	requireCloud();
 	const doc = readPage(lang, "pricing");
 	const strings = STRINGS[lang];
 	const [intro, ...sections] = readSections(doc);
 	return (
 		<main lang={lang} className="flex flex-col gap-20 py-14 sm:py-20">
-			<SectionPricing section={intro} title={doc.title} strings={strings} lang={lang} headingLevel="h1" />
+			<SectionPricing catalog={catalog} section={intro} title={doc.title} strings={strings} lang={lang} headingLevel="h1" />
 			{sections.map((section) => (
 				<SectionText key={section.title} section={section} />
 			))}
@@ -106,9 +118,9 @@ export function PageArticle({ lang, slug }) {
 	return <ArticleContent doc={readPage(lang, slug)} section={isLegal ? { label: STRINGS[lang].legal } : null} hasAction={!isLegal} />;
 }
 
-export function PageSite({ lang, slug }) {
-	if (slug === "home") return <PageLanding lang={lang} />;
-	if (slug === "pricing") return <PagePricing lang={lang} />;
+export function PageSite({ lang, slug, catalog }) {
+	if (slug === "home") return <PageLanding catalog={catalog} lang={lang} />;
+	if (slug === "pricing") return <PagePricing catalog={catalog} lang={lang} />;
 	return <PageArticle lang={lang} slug={slug} />;
 }
 
@@ -129,7 +141,8 @@ export function PageBlog({ lang }) {
 	const posts = listPosts(lang);
 	return (
 		<main lang={lang} className="mx-auto max-w-(--site-width) px-4 py-10 sm:px-6 lg:px-8">
-			<div className="max-w-2xl pb-24">
+			<ScriptJsonLd data={getStructuredData(doc,{posts,crumbs:[{href:getPagePath(lang,"home"),label:strings.home}]})}/>
+			<div className="mx-auto max-w-3xl pb-24">
 				<nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-1.5 text-sm text-muted-foreground">
 					<Link href={getPagePath(lang, "home")} className="transition-colors duration-150 hover:text-foreground">
 						{strings.home}
@@ -143,9 +156,10 @@ export function PageBlog({ lang }) {
 					<p className="mt-10 text-sm text-muted-foreground">{strings.noPosts}</p>
 				) : (
 					<ul className="mt-10 flex flex-col divide-y divide-border/60">
-						{posts.map((post) => (
+						{posts.map((post,index) => (
 							<li key={post.slug} className="flex flex-col gap-1.5 py-5">
-								<h2 className="text-lg font-semibold tracking-tight text-balance">
+								<span className="text-xs font-medium text-muted-foreground">{String(index+1).padStart(2,"0")} / {Math.max(1,Math.ceil(post.body.split(/\s+/).length/200))} min</span>
+								<h2 className="text-2xl font-semibold tracking-tight text-balance">
 									<Link href={post.path} className="hover:underline hover:underline-offset-4">
 										{post.title}
 									</Link>

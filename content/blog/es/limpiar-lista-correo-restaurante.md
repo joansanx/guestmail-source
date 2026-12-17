@@ -1,4 +1,5 @@
 ---
+seoTitle: "Cómo limpiar la lista de tu restaurante | GuestMail AI"
 title: "Limpiar la lista de correo de un restaurante sin borrar contactos"
 description: "Por qué insistir con quien no abre perjudica la entrega, qué tasa de spam fija Gmail y cómo pasar a dormidos los contactos fríos de un restaurante."
 slug: limpiar-lista-correo-restaurante

@@ -20,11 +20,11 @@ export default async function AdminLayout({ children }) {
 		<div className="flex min-h-dvh flex-col">
 			<TranslatePage admin />
 			<header className="sticky top-0 z-30 border-b border-border/60 bg-background/80 backdrop-blur-md">
-				<div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 md:px-10">
+				<div className="mx-auto flex min-h-14 flex-wrap w-full max-w-6xl items-center justify-between gap-1 px-4 py-2 md:px-10">
 					<LogoWordmark href="/admin">
-						<span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">Admin</span>
+						<span className="hidden sm:inline rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">Admin</span>
 					</LogoWordmark>
-					<div className="flex min-w-0 items-center gap-1">
+					<div className="flex min-w-0 flex-wrap items-center gap-1">
 						<span className="mr-2 hidden truncate text-xs text-muted-foreground sm:block">{admin.email}</span>
 						{isCloud() &&
 							siteExtensions.adminLinks.map(({ href, label }) => (
@@ -32,6 +32,9 @@ export default async function AdminLayout({ children }) {
 									<Link href={href}>{label}</Link>
 								</Button>
 							))}
+						<Button asChild variant="ghost" size="sm">
+							<Link href="/admin/plans">Plans</Link>
+						</Button>
 						<Button asChild variant="ghost" size="sm">
 							<Link href="/">Dashboard</Link>
 						</Button>

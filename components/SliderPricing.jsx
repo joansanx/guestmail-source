@@ -1,5 +1,6 @@
 "use client";
 
+import { getIntervalTerms } from "@/lib/plans";
 import { useId, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
@@ -11,10 +12,13 @@ import { cn } from "@/lib/utils";
 // action: with a plan Stripe bills, the server action that switches to the plan picked. Without it, the button
 // subscribes through Checkout.
 // children: under the button. The Subscribe link isn't a <Link>: a prefetch would open a Checkout session.
-export default function SliderPricing({ plans, initialIndex = 0, initialPeriod: period = "quarter", current, action, children }) {
+export default function SliderPricing({ plans, initialIndex = 0, initialPeriod = "quarter", current, action, children }) {
 	const id = useId();
 	const [index, setIndex] = useState(initialIndex);
+	const [selected, select] = useState(initialPeriod);
+	if (!plans.length) return <p>Plans are currently unavailable.</p>;
 	const plan = plans[index];
+	const period = plan.prices[selected] ? selected : Object.keys(plan.prices)[0];
 	const price = plan.prices[period];
 	const lastIndex = plans.length - 1;
 	const barWidth = (100 - lastIndex * BAR_GAP) / plans.length;
@@ -48,7 +52,7 @@ export default function SliderPricing({ plans, initialIndex = 0, initialPeriod: 
 									stopIndex === index ? "bg-foreground text-background" : "bg-foreground/[0.07] text-muted-foreground hover:bg-foreground/[0.12]"
 								)}
 							>
-								{stop.prices[period].monthly}
+								{(stop.prices[period] ?? Object.values(stop.prices)[0]).monthly}
 								{stopIndex === currentIndex && (
 									<span className="absolute bottom-full mb-1.5 text-[11px] font-medium text-foreground">Current</span>
 								)}
@@ -102,7 +106,8 @@ export default function SliderPricing({ plans, initialIndex = 0, initialPeriod: 
 					<span className="text-5xl font-semibold tracking-tight">{price.monthly}</span>
 					<span className="text-muted-foreground">/month</span>
 				</p>
-				<p className="mt-1.5 h-5 text-sm text-muted-foreground tabular-nums">Billed quarterly, {price.price} every 3 months</p>
+				<div className="mt-3 flex flex-wrap gap-2">{Object.keys(plan.prices).map((term) => <button key={term} type="button" className="rounded-lg border px-2 py-1 text-sm aria-pressed:bg-muted" aria-pressed={term === period} onClick={() => select(term)}>{getIntervalTerms(term).months} mo</button>)}</div>
+				<p className="mt-1.5 h-5 text-sm text-muted-foreground tabular-nums">{period === "quarter" ? <>Billed quarterly, {price.price} every 3 months</> : <>{price.price} / {getIntervalTerms(period).months} mo</>}</p>
 				<div className="mt-6 border-t border-border/70 pt-6">
 					<p className="text-xs font-medium text-muted-foreground">Every plan includes</p>
 					<ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-[13px]">
@@ -117,6 +122,7 @@ export default function SliderPricing({ plans, initialIndex = 0, initialPeriod: 
 				<div className="mt-auto pt-8">
 					{action ? (
 						<form action={action}>
+							<input type="hidden" name="interval" value={period} />
 							<input type="hidden" name="plan" value={plan.id} />
 							<ButtonSwitch isCurrent={isCurrent} />
 						</form>

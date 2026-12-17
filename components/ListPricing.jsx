@@ -9,6 +9,7 @@ import { findPlansOnSale } from "@/lib/stripe";
 // the account's plan or the one its list fits. current and action: SliderPricing's.
 export default async function ListPricing({ initialPlanId, initialPeriod, current, action }) {
 	const plans = await findPlansOnSale();
+	if (!plans.length) return <p>Plans are currently unavailable.</p>;
 
 	return (
 		<div className="flex flex-col gap-4">

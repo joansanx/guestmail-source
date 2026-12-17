@@ -1,3 +1,5 @@
+import { readCatalog } from "@/lib/catalog-store";
+export const dynamic = "force-dynamic";
 import { notFound } from "next/navigation";
 import { PageSite, getSiteMetadata } from "@/components/marketing/PagesSite";
 import { PAGE_SLUGS } from "@/lib/marketing/site-pages";
@@ -20,5 +22,5 @@ export async function generateMetadata({ params }) {
 export default async function SitePageEs({ params }) {
 	const { page } = await params;
 	if (!SLUGS.includes(page)) notFound();
-	return <PageSite lang="es" slug={page} />;
+	return <PageSite catalog={page==="pricing" ? (await readCatalog()).rows.filter(row=>row.active) : undefined} lang="es" slug={page} />;
 }

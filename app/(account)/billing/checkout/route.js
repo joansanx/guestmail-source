@@ -1,9 +1,10 @@
+import { selectedPeriod } from "@/lib/catalog-store";
 import { redirect } from "next/navigation";
 import { hasActiveSubscription } from "@/lib/account-state";
 import { runAccountAction, toBillingError } from "@/lib/actions/dashboard";
 import { getCurrentAccount } from "@/lib/auth";
 import { areSalesPaused } from "@/lib/config";
-import { getPlan, isOnFreePlan, readInterval } from "@/lib/plans";
+import { getPlan, isOnFreePlan } from "@/lib/plans";
 
 // The plans slider's Subscribe link, on the public pages, the paywall and billing: Stripe Checkout for that plan.
 // Accounts that already pay get the billing page, where a plan change is confirmed on Stripe; one on a free plan gets
@@ -11,7 +12,8 @@ import { getPlan, isOnFreePlan, readInterval } from "@/lib/plans";
 export async function GET(request) {
 	const url = new URL(request.url);
 	const plan = getPlan(url.searchParams.get("plan"));
-	const interval = readInterval(url.searchParams.get("interval"));
+	const requested = (url.searchParams.get("interval"));
+	const interval = await selectedPeriod(requested);
 	const current = await getCurrentAccount();
 	if (!current) redirect(`/signin?next=${encodeURIComponent(`${url.pathname}${url.search}`)}`);
 	if (!plan || (hasActiveSubscription(current.account) && !isOnFreePlan(current.account))) redirect(`/billing?interval=${interval}`);

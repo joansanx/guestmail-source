@@ -1,4 +1,5 @@
 ---
+seoTitle: "Restaurant email list cleanup | GuestMail AI"
 title: "How a restaurant cleans its email list without deleting guests"
 description: "Why mailing guests who never open hurts delivery, the spam rate Gmail sets as a limit, and how a restaurant retires dormant contacts without deleting them."
 slug: clean-restaurant-email-list

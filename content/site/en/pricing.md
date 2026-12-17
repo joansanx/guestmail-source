@@ -3,7 +3,7 @@
 # (the paragraphs, {{plans}}, the list of what every plan has), then each h2 as a section of plain words.
 # Every number comes from the code (lib/plans.js and the help center's plans article): {{tokens}} where the page can.
 title: "GuestMail AI pricing: every feature on every plan"
-description: "GuestMail AI costs from {{starter_price}} a month for {{starter_emails}} emails, billed every quarter. Every plan has every feature, AI agents and the API included."
+description: "Compare GuestMail AI plans by monthly email volume, active contacts and billing frequency. See the total charge for each available period."
 slug: "pricing"
 lang: en
 date: 2026-11-21
@@ -11,8 +11,8 @@ updated: 2026-11-22
 status: published
 translationOf: "pricing"
 faq:
-  - q: "How does GuestMail AI bill: monthly, quarterly or yearly?"
-    a: "GuestMail AI bills every 3 months, in advance, through Stripe. The prices on its pricing page are per month, so the Starter plan at {{starter_price}} a month is {{starter_quarter}} a quarter. Monthly and yearly billing are not on sale."
+  - q: "How often does GuestMail AI charge for a plan?"
+    a: "The GuestMail AI pricing table shows the full charge for each available period. Email limits reset monthly, even if you pay for several months in advance."
   - q: "Does GuestMail AI have a free plan or a free trial?"
     a: "No. GuestMail AI has no free plan and no free trial. Without a plan you can set up your venue, write and preview drafts, and add {{trial_contacts}} contacts a day by hand. Sending, imports, your own domain, API keys and AI assistants need a plan. {{sales_note}}"
   - q: "Which contacts count toward a GuestMail AI plan?"
@@ -22,14 +22,14 @@ faq:
   - q: "Are AI agents and the API included in every GuestMail AI plan?"
     a: "Yes. Every GuestMail AI plan includes the MCP server, with {{tool_count}} tools for an AI agent, and the REST API, at no extra cost. They need a paid plan to work, like sending does. Each API key gets {{requests_per_minute}} requests a minute."
   - q: "Can I cancel GuestMail AI at any time?"
-    a: "Yes. You cancel GuestMail AI from your billing page, and the plan keeps working until the end of the 3 months you paid for. After that sending stops, and your list, your campaigns and your settings are kept for when you come back. Partial quarters are not refunded."
+    a: "Yes. You cancel GuestMail AI from your billing page, and the plan keeps working until the end of your paid period. After that sending stops, and your list, your campaigns and your settings are kept for when you come back. Partial periods are not refunded."
   - q: "In what currency does GuestMail AI charge?"
-    a: "GuestMail AI charges in US dollars, through Stripe, every 3 months. Stripe shows the amount before you confirm, and GuestMail AI never sees or stores your card number."
+    a: "GuestMail AI charges in US dollars, through Stripe. Stripe shows the amount before you confirm, and GuestMail AI never sees or stores your card number."
 ---
 
-GuestMail AI costs from {{starter_price}} a month for {{starter_emails}} emails and up to {{starter_contacts}} active contacts, billed every quarter. Each plan sets those two numbers, and every plan has every feature, AI agents and the API included.
+Compare plans by monthly sends and active contacts.
 
-Prices are per month, in US dollars, and paid 3 months at a time. Cancel anytime: your plan keeps working until the end of the quarter you paid for. {{sales_note}}
+Each amount covers the full period shown in USD. Accounts include three newsletters by default. {{sales_note}}
 
 {{plans}}
 
@@ -68,4 +68,4 @@ There is no add-on for AI. Every plan includes the MCP server, with {{tool_count
 
 Change your plan from the billing page at any time: Stripe shows what you'll pay before you confirm. An upgrade is charged at once for the rest of the period, and a downgrade starts at the end of the period you already paid.
 
-When you cancel, your plan runs until the end of the quarter you paid for. Then sending stops, and your list, your campaigns and your settings are kept for when you come back. Partial quarters aren't refunded, and there is no free trial.
+When you cancel, your plan runs until the end of your paid period. Then sending stops, and your list, your campaigns and your settings are kept for when you come back. Partial periods aren't refunded, and there is no free trial.

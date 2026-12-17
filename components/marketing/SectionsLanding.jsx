@@ -9,7 +9,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { areSalesPaused } from "@/lib/config";
 import { DEMO_TABS, getDemo } from "@/lib/marketing/landing-demo";
 import { DEMO_VENUES, listLandingTemplates } from "@/lib/marketing/landing-templates";
-import { PLANS, getPrice } from "@/lib/plans";
+import { PLANS, getPrice, getIntervalTerms } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 // guestmail: the sections of the public site (the landing and the pricing page, in each language). Their words come
@@ -234,7 +234,7 @@ export function SectionAgents({ section }) {
 
 // The same plans whatever the size of the list, each billed for a quarter at a time. The table is drawn from the plans
 // themselves; the file's {{plans}} is the same table, for the page's twin in Markdown.
-export function SectionPricing({ section, title = section.title, strings, lang, headingLevel: Heading = "h2", isCentered = false }) {
+export function SectionPricing({ catalog, section, title = section.title, strings, lang, headingLevel: Heading = "h2", isCentered = false }) {
 	const { plans } = strings;
 	const number = new Intl.NumberFormat(strings.locale);
 	const price = (value) => (lang === "en" ? `$${number.format(value)}` : `${number.format(value)} USD`);
@@ -251,12 +251,13 @@ export function SectionPricing({ section, title = section.title, strings, lang, 
 							<th className="px-4 py-3 font-medium">{plans.plan}</th>
 							<th className="px-4 py-3 font-medium">{plans.emails}</th>
 							<th className="hidden px-4 py-3 font-medium sm:table-cell">{plans.contacts}</th>
-							<th className="px-4 py-3 text-right font-medium">{plans.perMonth}</th>
-							<th className="hidden px-4 py-3 text-right font-medium sm:table-cell">{plans.perQuarter}</th>
+							<th className="px-4 py-3 text-right font-medium">{catalog ? (lang==="es"?"Total por periodo":"Total per period") : plans.perMonth}</th>
+							{!catalog && <th className="hidden px-4 py-3 text-right font-medium sm:table-cell">{plans.perQuarter}</th>}
 						</tr>
 					</thead>
 					<tbody className="divide-y divide-border/60">
-						{PLANS.map((plan) => (
+						{catalog?.length===0 && <tr><td className="p-4" colSpan={4}>{lang==="es"?"No hay planes disponibles.":"No plans available."}</td></tr>}
+						{(catalog ?? PLANS).map((plan) => (
 							<tr key={plan.id}>
 								<th scope="row" className="px-4 py-3 font-medium">
 									{plan.name}
@@ -270,8 +271,8 @@ export function SectionPricing({ section, title = section.title, strings, lang, 
 								<td className="hidden px-4 py-3 sm:table-cell">
 									{plans.upTo} {number.format(plan.subscribers)}
 								</td>
-								<td className="px-4 py-3 text-right font-medium">{price(plan.monthlyPrice)}</td>
-								<td className="hidden px-4 py-3 text-right text-muted-foreground sm:table-cell">{price(getPrice(plan, "quarter"))}</td>
+								<td className="px-4 py-3 text-right font-medium">{catalog ? plan.periods.map(term=><div key={term}>{price(getPrice(plan,term))} / {getIntervalTerms(term).months} {lang==="es"?(term==="month"?"mes":"meses"):(term==="month"?"month":"months")}</div>) : price(plan.monthlyPrice)}</td>
+								{!catalog && <td className="hidden px-4 py-3 text-right text-muted-foreground sm:table-cell">{price(getPrice(plan, "quarter"))}</td>}
 							</tr>
 						))}
 					</tbody>
