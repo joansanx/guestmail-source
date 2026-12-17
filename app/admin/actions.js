@@ -138,7 +138,7 @@ export async function saveLimits(_state, formData) {
 	const admin = await requireAdmin();
 	const accountId = String(formData.get("accountId") ?? "");
 	if (!isValidObjectId(accountId)) return { error: "Account not found" };
-	const limits = { emailsPerMonth: readLimit(formData.get("emailsPerMonth")), subscribers: readLimit(formData.get("subscribers")) };
+	const limits = { unlimitedNewsletters: formData.get("unlimitedNewsletters") === "on", emailsPerMonth: readLimit(formData.get("emailsPerMonth")), subscribers: readLimit(formData.get("subscribers")) };
 	if (Object.values(limits).some(Number.isNaN)) return { error: "Use whole numbers, or leave empty for the plan's" };
 
 	if (!(await setLimitOverrides(accountId, limits))) return { error: "Account not found" };

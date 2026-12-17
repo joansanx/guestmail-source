@@ -145,6 +145,7 @@ const accountSchema = new mongoose.Schema(
 		},
 		// Set by an admin; they replace the plan's numbers.
 		limitOverrides: {
+			unlimitedNewsletters: Boolean,
 			emailsPerMonth: { type: Number, min: 0 },
 			subscribers: { type: Number, min: 0 },
 		},

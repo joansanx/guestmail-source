@@ -183,6 +183,10 @@ function FormLimits({ accountId, overrides, planLimits, onDone }) {
 			</DialogHeader>
 			<FieldLimit label="Emails a month" name="emailsPerMonth" value={overrides.emailsPerMonth} planValue={planLimits?.emailsPerMonth} />
 			<FieldLimit label="Subscribers" name="subscribers" value={overrides.subscribers} planValue={planLimits?.subscribers} />
+			<label className="flex items-center gap-2 text-sm">
+				<input type="checkbox" name="unlimitedNewsletters" defaultChecked={overrides.unlimitedNewsletters === true} />
+				Allow unlimited newsletters
+			</label>
 			{state?.error && <p className="text-sm text-destructive">{state.error}</p>}
 			<DialogFooter>
 				<DialogClose asChild>
