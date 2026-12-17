@@ -1,3 +1,4 @@
+import { workflowEndpoint } from "@/lib/automation-assistant";
 import FormWebsiteEditor from "@/components/FormWebsiteEditor";
 import { countReaders } from "@/lib/archive-data";
 import { getSiteNotice } from "@/lib/archive-notice";
@@ -16,7 +17,7 @@ export default async function WebsiteEditorPage() {
 	return (
 		<>
 			<style dangerouslySetInnerHTML={{ __html: css }} />
-			<FormWebsiteEditor key={String(_id)}
+			<FormWebsiteEditor ai={Boolean(workflowEndpoint())} key={String(_id)}
 				site={serialize({ id: String(_id), name, imageUrl, description, socialLinks, websiteTexts, theme })}
 				landing={getLandingCopy({ ...newsletter, description: "", websiteTexts: null })}
 				notice={getSiteNotice(newsletter)} readers={await countReaders(newsletter)} />

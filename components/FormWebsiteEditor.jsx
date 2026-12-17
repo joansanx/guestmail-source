@@ -1,5 +1,7 @@
 "use client";
 
+import { suggestWebsite } from "@/app/(app)/newsletters/website/editor/assistant";
+import { Sparkles } from "lucide-react";
 import { useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, ChevronLeft, Monitor, Moon, Smartphone, Sun } from "lucide-react";
@@ -11,7 +13,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { parseSocialLinks } from "@/lib/social";
 import { getThemeVariables, resolveTheme } from "@/lib/themes";
 
-export default function FormWebsiteEditor({ site, landing, notice, readers }) {
+export default function FormWebsiteEditor({ ai, site, landing, notice, readers }) {
+	const [brief, setBrief] = useState("");
+	const [idea, setIdea] = useState(null);
+	const [busy, generate] = useTransition();
 	const [saved, setSaved] = useState({
 		description: site.description ?? "", socialLinks: (site.socialLinks ?? []).join("\n"),
 		button: site.websiteTexts?.button ?? "", subscribed: site.websiteTexts?.subscribed ?? "",
@@ -85,6 +90,32 @@ export default function FormWebsiteEditor({ site, landing, notice, readers }) {
 				<aside className={(preview ? "hidden md:block " : "") + "w-full overflow-y-auto border-r p-6 md:w-80 lg:w-96"}>
 					<h1 className="text-xl font-semibold">Edit website</h1>
 					<p className="mt-2 text-sm text-muted-foreground">Saving updates your published website immediately.</p>
+					{ai && <section className="mt-5 grid gap-3 rounded-xl border bg-muted/40 p-4 text-sm">
+						<label className="grid gap-2 font-semibold">
+							<span className="flex items-center gap-2"><Sparkles className="size-4" />GuestMail AI</span>
+							<Textarea name="brief" disabled={busy} maxLength={400} value={brief} onChange={(e) => { setBrief(e.target.value); setIdea(null); }}
+								placeholder="Invite guests to subscribe for weekend offers." />
+						</label>
+						<p className="text-xs text-muted-foreground">Leave out personal data. This only drafts text. It creates no offers or automations.</p>
+						<Button disabled={busy || pending || brief.trim().length < 5} onClick={() => generate(async () => {
+							setIdea(null);
+							setMessage("");
+							const result = await suggestWebsite(site.id, brief, landing.language).catch(() => null);
+							if (result) setIdea(result);
+							else setMessage("No draft available. Check your request or try again later.");
+						})}>{busy ? "Writing…" : "Draft with AI"}</Button>
+						{idea && <>
+							<div data-no-translate className="grid gap-2 break-words rounded-lg bg-background p-3">
+								<p>{idea.description}</p><strong>{idea.button}</strong><p>{idea.subscribed}</p>
+							</div>
+							<Button disabled={pending} onClick={() => {
+								setDraft({ ...draft, ...idea });
+								setIdea(null);
+								setMessage("");
+								setView("home");
+							}}>Apply to draft</Button>
+						</>}
+					</section>}
 					<fieldset disabled={pending} className="mt-6 grid gap-5 text-sm font-medium">
 						<label className="grid gap-2">Description<Textarea rows={4} maxLength={200} {...field("description")} /></label>
 						<label className="grid gap-2">Subscribe button<Input maxLength={24} placeholder={landing.form.button} {...field("button")} /></label>
