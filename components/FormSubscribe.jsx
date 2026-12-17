@@ -13,7 +13,7 @@ import { SIGNUP_EVENT } from "@/lib/website-analytics";
 const DEFAULT_LABELS = { button: "Subscribe", placeholder: "you@example.com", subscribed: "You're in. The next issue lands in your inbox.", yourCode: "Your code" };
 
 // notice: the privacy box to tick (components/NoticePrivacy.jsx), inside the form so the browser and the server ask for it.
-export default function FormSubscribe({ newsletterSlug, notice, className, labels = DEFAULT_LABELS }) {
+export default function FormSubscribe({ newsletterSlug, notice, className, preview, labels = DEFAULT_LABELS }) {
 	const [state, action, isPending] = useActionState(subscribe, null);
 
 	useEffect(() => {
@@ -28,6 +28,7 @@ export default function FormSubscribe({ newsletterSlug, notice, className, label
 		</p>
 	) : null;
 
+	if (preview === "confirm") return <CardConfirmEmail email={labels.placeholder} />;
 	if (state?.pending) {
 		return (
 			<>
@@ -37,10 +38,10 @@ export default function FormSubscribe({ newsletterSlug, notice, className, label
 		);
 	}
 
-	if (state?.ok) {
+	if (state?.ok || preview === "success") {
 		return (
 			<div className={className}>
-				<p role="status" className="flex h-12 items-center justify-center gap-2 font-medium animate-enter">
+				<p role="status" className="flex min-h-12 break-words items-center justify-center gap-2 font-medium animate-enter">
 					<span className="grid size-6 place-items-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
 						<Check className="size-3.5 animate-icon-in" />
 					</span>
@@ -52,7 +53,7 @@ export default function FormSubscribe({ newsletterSlug, notice, className, label
 	}
 
 	return (
-		<form action={action} className={cn("w-full", className)}>
+		<form action={preview ? undefined : action} inert={preview ? true : undefined} className={cn("w-full", className)}>
 			<input type="hidden" name="newsletter" value={newsletterSlug} />
 			<input type="hidden" name="noticeHash" value={notice?.hash ?? ""} />
 			<div aria-hidden="true" className="absolute -left-[10000px] size-px overflow-hidden">
@@ -60,7 +61,7 @@ export default function FormSubscribe({ newsletterSlug, notice, className, label
 			</div>
 			<div className="flex items-center gap-1.5 rounded-xl bg-background p-1.5 shadow-border transition-shadow duration-150 focus-within:shadow-border-hover focus-within:ring-3 focus-within:ring-ring/25">
 				<input
-					type="email"
+					disabled={Boolean(preview)} type="email"
 					name="email"
 					required
 					autoComplete="email"
@@ -68,11 +69,11 @@ export default function FormSubscribe({ newsletterSlug, notice, className, label
 					aria-label="Email"
 					className="h-9 min-w-0 flex-1 bg-transparent px-2.5 text-base outline-none placeholder:text-muted-foreground"
 				/>
-				<Button type="submit" disabled={isPending} className="h-9 min-w-24 rounded-md px-4">
+				<Button type="submit" disabled={isPending || Boolean(preview)} className="h-9 min-w-24 rounded-md px-4">
 					{isPending ? <Loader2 className="animate-spin" /> : labels.button}
 				</Button>
 			</div>
-			<NoticePrivacy notice={notice} className="mt-3 text-left" />
+			<NoticePrivacy disabled={Boolean(preview)} notice={notice} className="mt-3 text-left" />
 			{state?.error && (
 				<p role="alert" className="mt-2 text-sm text-destructive">
 					{state.error}

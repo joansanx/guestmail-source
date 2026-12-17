@@ -56,6 +56,10 @@ const newsletterSchema = new mongoose.Schema(
 		// The domain it last sent a campaign from, whose warm-up its sends follow (models/SenderDomain.js).
 		sendingDomain: { type: String, lowercase: true, trim: true },
 		description: { type: String, trim: true },
+		websiteTexts: {
+			button: { type: String, maxlength: 24 },
+			subscribed: { type: String, maxlength: 120 },
+		},
 		socialLinks: [{ type: String, trim: true }],
 		// The archive's author page; the author's name is fromName.
 		author: {

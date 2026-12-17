@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { Pencil } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import FormNewsletter from "@/components/FormNewsletter";
 import HeaderPage from "@/components/HeaderPage";
 import LayoutNarrow from "@/components/LayoutNarrow";
@@ -13,7 +16,9 @@ export default function LayoutSettingsSection({ section, page, preselectDomain =
 
 	return (
 		<LayoutNarrow>
-			<HeaderPage title={getSection(section).label} parent={SETTINGS_PARENT} />
+			<HeaderPage title={getSection(section).label} parent={SETTINGS_PARENT}>
+				{section === "website" && <Button asChild><Link href="/newsletters/website/editor"><Pencil />Edit website</Link></Button>}
+			</HeaderPage>
 			<FormNewsletter
 				key={String(newsletter._id)}
 				section={section}

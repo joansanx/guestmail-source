@@ -1,0 +1,25 @@
+import FormWebsiteEditor from "@/components/FormWebsiteEditor";
+import { countReaders } from "@/lib/archive-data";
+import { getSiteNotice } from "@/lib/archive-notice";
+import { getLandingCopy } from "@/lib/landing";
+import { getSettingsPage } from "@/lib/settings-page";
+import { getThemeFonts, resolveTheme } from "@/lib/themes";
+import { getFontFaceCss } from "@/lib/theme-fonts";
+import { serialize } from "@/lib/serialize";
+
+export const metadata = { title: "Website editor" };
+
+export default async function WebsiteEditorPage() {
+	const { newsletter } = await getSettingsPage({ section: "website" });
+	const { _id, name, imageUrl, description, socialLinks, websiteTexts, theme } = newsletter;
+	const css = getFontFaceCss(getThemeFonts(resolveTheme(theme)));
+	return (
+		<>
+			<style dangerouslySetInnerHTML={{ __html: css }} />
+			<FormWebsiteEditor key={String(_id)}
+				site={serialize({ id: String(_id), name, imageUrl, description, socialLinks, websiteTexts, theme })}
+				landing={getLandingCopy({ ...newsletter, description: "", websiteTexts: null })}
+				notice={getSiteNotice(newsletter)} readers={await countReaders(newsletter)} />
+		</>
+	);
+}

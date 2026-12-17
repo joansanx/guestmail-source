@@ -132,3 +132,17 @@ export async function removeWebsiteDomain(newsletterId) {
 	revalidatePath(SETTINGS_PATH, "layout");
 	return failure ? toFormError(failure) : { ok: true, removed: output.removed };
 }
+
+export async function saveWebsite(id, draft) {
+	const { selected } = await getSelectedNewsletter();
+	if (!selected || String(selected._id) !== id) return { error: "The open newsletter changed. Reload the page." };
+	const { failure } = await runDashboardAction("update_newsletter", {
+		id,
+		description: draft.description,
+		socialLinks: draft.socialLinks,
+		websiteTexts: { button: draft.button, subscribed: draft.subscribed },
+	});
+	if (failure) return toFormError(failure);
+	revalidatePath(SETTINGS_PATH, "layout");
+	return { ok: true };
+}
