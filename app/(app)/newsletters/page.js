@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { LOCALE_COOKIE, resolveLocale } from "@/lib/i18n/locale";
 import { AtSign, Bell, BrushCleaning, CodeXml, Globe, Hand, MailCheck, Palette, Scale, UsersRound } from "lucide-react";
 import AvatarNewsletter from "@/components/AvatarNewsletter";
 import CardSettingsSection from "@/components/CardSettingsSection";
@@ -19,7 +21,8 @@ export const metadata = { title: "Settings" };
 export default async function SettingsPage() {
 	const page = await getSettingsPage();
 	const { newsletter } = page;
-	const summary = getSettingsSummary(page);
+	const locale = resolveLocale((await cookies()).get(LOCALE_COOKIE)?.value);
+	const summary = getSettingsSummary({ ...page, locale });
 	const design = getDesignSummary(getThemeSummary(newsletter));
 	const isOwner = page.role === OWNER_ROLE;
 	const team = isOwner ? await listTeam(page.account, newsletter._id) : null;

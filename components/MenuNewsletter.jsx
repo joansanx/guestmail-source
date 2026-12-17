@@ -17,7 +17,7 @@ import {
 	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ADD_NEWSLETTER_PARAM, NEWSLETTER_COOKIE, NEWSLETTER_LIMIT_MESSAGE } from "@/lib/newsletters";
+import { ADD_NEWSLETTER_PARAM, NEWSLETTER_COOKIE, newsletterLimitMessage } from "@/lib/newsletters";
 import { readCookie } from "@/lib/storage";
 import { ROLE_LABELS } from "@/lib/team-rules";
 import { toast } from "@/lib/toast";
@@ -29,7 +29,7 @@ let refreshedFor = null;
 
 // The newsletter the dashboard shows, and the others to switch to. savedId: the cookie the layout was rendered from.
 // addForm: FormAddNewsletter, for Add a newsletter's dialog.
-export default function MenuNewsletter({ newsletters, selectedId, savedId, isCompact = false, isAtLimit, addForm }) {
+export default function MenuNewsletter({ newsletters, selectedId, savedId, isCompact = false, isAtLimit, limit, offerPaidAccount, addForm }) {
 	const router = useRouter();
 	const pathname = usePathname();
 	const searchParams = useSearchParams();
@@ -156,7 +156,10 @@ export default function MenuNewsletter({ newsletters, selectedId, savedId, isCom
 								<Plus />
 								Add a newsletter
 							</DropdownMenuItem>
-							<p className="mt-1 text-xs text-pretty text-muted-foreground">{NEWSLETTER_LIMIT_MESSAGE}</p>
+							<p className="mt-1 text-xs text-pretty text-muted-foreground">{newsletterLimitMessage(limit)}</p>
+							<p className="mt-1 text-xs text-muted-foreground">
+								{offerPaidAccount ? "Contact support to add another paid account." : "Contact support about increasing your limit."}
+							</p>
 						</div>
 					)}
 					{hasSettings && (

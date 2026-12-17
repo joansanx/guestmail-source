@@ -1,3 +1,4 @@
+import { newsletterLimit } from "@/lib/newsletters";
 import BadgeStatus from "@/components/BadgeStatus";
 import MenuAccount from "@/components/MenuAccount";
 import TextEmpty from "@/components/TextEmpty";
@@ -31,12 +32,15 @@ export default function TableAccounts({ accounts, pinnedId }) {
 						const plan = getAccountPlan(account);
 						const freePlan = hasActiveFreePlan(account) ? { plan: account.comp.plan, until: account.comp.until ?? null } : null;
 						const limits = getAccountLimits(account);
-						const hasOverrides = Object.values(account.limitOverrides ?? {}).some((value) => value !== undefined && value !== null);
+						const capacity = newsletterLimit(account);
 						const blockedBy = isBlocked(account) ? `Blocked by ${describeBlocker(account.pausedBy)}` : null;
 						return (
 							<TableRow key={account._id} data-state={account._id === pinnedId ? "selected" : undefined} className="tabular-nums">
 								<TableCell className="max-w-0 py-2.5 pl-4 sm:w-1/4">
 									<span className="block truncate font-medium">{account.ownerEmail ?? <TextEmpty />}</span>
+									{hasPlans && <span className="block text-xs text-muted-foreground">
+										<span>Newsletters</span>{" "}<span className="tabular-nums">{account.newsletterCount} / {capacity ?? "∞"}</span>
+									</span>}
 									{blockedBy && (
 										<span className="block truncate text-xs text-red-600 dark:text-red-400" title={account.pauseReason}>
 											{blockedBy}
@@ -53,10 +57,10 @@ export default function TableAccounts({ accounts, pinnedId }) {
 									<BadgeStatus status={getAccountStatus(account)} />
 								</TableCell>
 								<TableCell className="hidden text-right md:table-cell">
-									<Usage used={account.usage?.emailsSent ?? 0} limit={limits?.emails} isCustom={hasOverrides} />
+									<Usage used={account.usage?.emailsSent ?? 0} limit={limits?.emails} isCustom={account.limitOverrides?.emailsPerMonth != null} />
 								</TableCell>
 								<TableCell className="hidden text-right md:table-cell">
-									<Usage used={account.activeContacts} limit={limits?.subscribers} isCustom={hasOverrides} />
+									<Usage used={account.activeContacts} limit={limits?.subscribers} isCustom={account.limitOverrides?.subscribers != null} />
 								</TableCell>
 								<TableCell className="hidden text-right lg:table-cell">
 									<Health health={account.health} />

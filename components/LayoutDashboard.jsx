@@ -30,7 +30,7 @@ import { OWNER_ROLE } from "@/lib/team-rules";
 // account: the one the open newsletter belongs to; ownAccount: the user's, whose notifications the bell shows. role: the
 // user's on the open newsletter. On a newsletter shared with them, what's the owner's to see or decide (the plan, a
 // block, the setup panels, what's new) stays out.
-export default async function LayoutDashboard({ user, account, ownAccount = account, role = OWNER_ROLE, isAdmin, children }) {
+export default async function LayoutDashboard({ websiteUrl, user, account, ownAccount = account, role = OWNER_ROLE, isAdmin, children }) {
 	const isTeam = role !== OWNER_ROLE;
 	// The team never sees plans: the owner picks them. Only an account without a plan sees them here, in the paywall and
 	// the banner, so only then is Stripe read. The bell's first page is the one its server action answers; one that fails
@@ -65,6 +65,7 @@ export default async function LayoutDashboard({ user, account, ownAccount = acco
 							isCollapsed={isSidebarCollapsed}
 							isAdmin={isAdmin}
 							role={role}
+							websiteUrl={websiteUrl}
 							switcher={
 								<Suspense fallback={<Skeleton className="h-11 rounded-xl" />}>
 									<NavNewsletter />
@@ -76,6 +77,7 @@ export default async function LayoutDashboard({ user, account, ownAccount = acco
 						<NavMobile
 							isAdmin={isAdmin}
 							role={role}
+							websiteUrl={websiteUrl}
 							switcher={
 								<Suspense fallback={<Skeleton className="h-8 w-32 rounded-lg" />}>
 									<NavNewsletter isCompact />

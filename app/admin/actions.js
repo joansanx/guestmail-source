@@ -138,7 +138,17 @@ export async function saveLimits(_state, formData) {
 	const admin = await requireAdmin();
 	const accountId = String(formData.get("accountId") ?? "");
 	if (!isValidObjectId(accountId)) return { error: "Account not found" };
-	const limits = { unlimitedNewsletters: formData.get("unlimitedNewsletters") === "on", emailsPerMonth: readLimit(formData.get("emailsPerMonth")), subscribers: readLimit(formData.get("subscribers")) };
+	const unlimitedNewsletters = formData.get("unlimitedNewsletters") === "on";
+	const raw = String(formData.get("newsletters") ?? "").trim();
+	if (!unlimitedNewsletters && raw && (!/^[0-9]+$/.test(raw) || !Number.isSafeInteger(Number(raw)) || Number(raw) < 1)) {
+		return { error: "Enter a whole number of newsletters greater than zero" };
+	}
+	const limits = {
+		unlimitedNewsletters,
+		newsletters: unlimitedNewsletters || !raw ? null : Number(raw),
+		emailsPerMonth: readLimit(formData.get("emailsPerMonth")),
+		subscribers: readLimit(formData.get("subscribers")),
+	};
 	if (Object.values(limits).some(Number.isNaN)) return { error: "Use whole numbers, or leave empty for the plan's" };
 
 	if (!(await setLimitOverrides(accountId, limits))) return { error: "Account not found" };

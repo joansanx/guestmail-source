@@ -23,7 +23,7 @@ export default function NewslettersPage() {
 		<ArticleHelp slug="newsletters">
 			<h2 id="several">More than one newsletter</h2>
 			<p>
-				By default, an account can have {MAX_NEWSLETTERS_PER_ACCOUNT} newsletters. A platform administrator can remove this limit. Add one from the newsletter menu at the top of the sidebar, where
+				By default, an account can have {MAX_NEWSLETTERS_PER_ACCOUNT} newsletters. A platform administrator can change or remove this limit. Add one from the newsletter menu at the top of the sidebar, where
 				you also switch between them: the dashboard shows one newsletter at a time.{" "}
 				{isCloud() && "They share your plan's emails and subscribers."} Each has its own contacts, campaigns, sender and website.
 			</p>

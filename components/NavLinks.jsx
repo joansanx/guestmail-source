@@ -2,16 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Globe, KeyRound, LayoutGrid, LayoutTemplate, Plug, Send, Settings, Shield, Sparkles, Star, Users, Zap } from "lucide-react";
+import { ExternalLink, Globe, KeyRound, LayoutGrid, LayoutTemplate, Plug, Send, Settings, Shield, Sparkles, Star, Users, Zap } from "lucide-react";
 import { OWNER_ROLE, hasRole } from "@/lib/team-rules";
 import { cn } from "@/lib/utils";
 
 // The open newsletter's pages, then the account's, which every newsletter shares. notifications: the bell
 // (components/ButtonNotifications.jsx), in a section of its own after them, in the sidebar only: the phone has it in its
 // top bar. role: the user's on the open newsletter, which leaves out the pages it doesn't open (lib/team-rules.js).
-export default function NavLinks({ isAdmin, role = OWNER_ROLE, onNavigate, notifications = null }) {
+export default function NavLinks({ websiteUrl, isAdmin, role = OWNER_ROLE, onNavigate, notifications = null }) {
 	const pathname = usePathname();
-	const groups = [NEWSLETTER_ITEMS, [...ACCOUNT_ITEMS, ...(isAdmin ? [ADMIN_ITEM] : [])]]
+	const website = websiteUrl
+		? { href: websiteUrl, label: "View website", icon: ExternalLink, external: true }
+		: { href: "/newsletters/website", label: "Website settings", icon: Globe, role: "admin" };
+	const items = websiteUrl === undefined ? NEWSLETTER_ITEMS : [NEWSLETTER_ITEMS[0], website, ...NEWSLETTER_ITEMS.slice(1)];
+	const groups = [items, [...ACCOUNT_ITEMS, ...(isAdmin ? [ADMIN_ITEM] : [])]]
 		.map((items) => items.filter((item) => hasRole(role, item.role ?? "member")))
 		.filter((items) => items.length > 0);
 
@@ -19,12 +23,16 @@ export default function NavLinks({ isAdmin, role = OWNER_ROLE, onNavigate, notif
 		<nav className="flex flex-col gap-3">
 			{groups.map((items, index) => (
 				<ul key={index} className={GROUP_CLASS}>
-					{items.map(({ href, label, icon: Icon }) => {
-						const isActive = href === "/" ? pathname === href : pathname.startsWith(href);
+					{items.map(({ href, label, icon: Icon, external }) => {
+						const isActive = !external && (href === "/" ? pathname === href :
+							href === "/newsletters" && websiteUrl === null && pathname.startsWith("/newsletters/website") ? false : pathname.startsWith(href));
 						return (
 							<li key={href}>
 								<Link
 									href={href}
+									target={external ? "_blank" : undefined}
+									rel={external ? "noopener noreferrer" : undefined}
+									prefetch={external ? false : undefined}
 									onClick={onNavigate}
 									aria-current={isActive ? "page" : undefined}
 									className={cn(

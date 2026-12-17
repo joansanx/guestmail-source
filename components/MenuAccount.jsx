@@ -18,6 +18,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { formatCompact, formatNumber } from "@/lib/format";
+import { MAX_NEWSLETTERS_PER_ACCOUNT } from "@/lib/newsletters";
 import { PLANS } from "@/lib/plans";
 import { toast } from "@/lib/toast";
 
@@ -167,6 +168,7 @@ function FormUnblock({ accountId, email, blockedBy, blockReason, onDone }) {
 
 function FormLimits({ accountId, overrides, planLimits, onDone }) {
 	const [state, action, isPending] = useActionState(saveLimits, null);
+	const [unlimited, setUnlimited] = useState(overrides.unlimitedNewsletters === true);
 
 	useEffect(() => {
 		if (!state?.ok) return;
@@ -183,8 +185,14 @@ function FormLimits({ accountId, overrides, planLimits, onDone }) {
 			</DialogHeader>
 			<FieldLimit label="Emails a month" name="emailsPerMonth" value={overrides.emailsPerMonth} planValue={planLimits?.emailsPerMonth} />
 			<FieldLimit label="Subscribers" name="subscribers" value={overrides.subscribers} planValue={planLimits?.subscribers} />
+			<div className="flex flex-col gap-1.5">
+				<Label htmlFor="limit-newsletters">Maximum newsletters</Label>
+				<Input id="limit-newsletters" name="newsletters" type="number" min="1" step="1" inputMode="numeric"
+					disabled={unlimited} defaultValue={overrides.newsletters ?? ""} placeholder={String(MAX_NEWSLETTERS_PER_ACCOUNT)} />
+				<p className="text-xs text-muted-foreground">Leave blank for 3. Lowering the limit keeps existing newsletters.</p>
+			</div>
 			<label className="flex items-center gap-2 text-sm">
-				<input type="checkbox" name="unlimitedNewsletters" defaultChecked={overrides.unlimitedNewsletters === true} />
+				<input type="checkbox" name="unlimitedNewsletters" checked={unlimited} onChange={(event) => setUnlimited(event.target.checked)} />
 				Allow unlimited newsletters
 			</label>
 			{state?.error && <p className="text-sm text-destructive">{state.error}</p>}
