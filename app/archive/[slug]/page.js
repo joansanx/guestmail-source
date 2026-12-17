@@ -9,11 +9,8 @@ import { getHomeSeo, isHomeIndexed } from "@/lib/archive-seo";
 import { getLandingCopy } from "@/lib/landing";
 import { cn } from "@/lib/utils";
 
-export const revalidate = 3600;
-
-export function generateStaticParams() {
-	return [];
-}
+// The offer can expire between visits without a new publication.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }) {
 	const newsletter = await getArchiveNewsletter((await params).slug);

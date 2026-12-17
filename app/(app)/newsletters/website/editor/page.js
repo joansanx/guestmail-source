@@ -1,3 +1,4 @@
+import { getPropertyTimeZone } from "@/lib/time-zone";
 import { workflowEndpoint } from "@/lib/automation-assistant";
 import FormWebsiteEditor from "@/components/FormWebsiteEditor";
 import { countReaders } from "@/lib/archive-data";
@@ -18,7 +19,7 @@ export default async function WebsiteEditorPage() {
 		<>
 			<style dangerouslySetInnerHTML={{ __html: css }} />
 			<FormWebsiteEditor ai={Boolean(workflowEndpoint())} key={String(_id)}
-				site={serialize({ id: String(_id), name, imageUrl, description, socialLinks, websiteTexts, theme })}
+				site={serialize({ id: String(_id), zone: getPropertyTimeZone(newsletter), offerUntil: newsletter.signupForm?.offerUntil ?? "", name, imageUrl, description, socialLinks, websiteTexts, theme })}
 				landing={getLandingCopy({ ...newsletter, description: "", websiteTexts: null })}
 				notice={getSiteNotice(newsletter)} readers={await countReaders(newsletter)} />
 		</>

@@ -1,3 +1,5 @@
+import OfferWindow from "@/components/OfferWindow";
+import { offerDeadline } from "@/lib/offer-expiry";
 import { Check, Gift } from "lucide-react";
 import AvatarNewsletter from "@/components/AvatarNewsletter";
 import FormSubscribe from "@/components/FormSubscribe";
@@ -32,6 +34,7 @@ export default function WebsiteHero({ newsletter, landing, notice, readers, prev
 						</p>
 					)}
 					{landing.offer && (
+						<OfferWindow end={offerDeadline(newsletter.signupForm?.offerUntil, newsletter)?.getTime()}>
 						<div style={{ "--stagger": 3 }} className="mt-8 flex w-full max-w-md items-start gap-3 rounded-2xl bg-card p-4 text-left shadow-border animate-enter">
 							<span className="grid size-10 shrink-0 place-items-center rounded-full bg-foreground text-background">
 								<Gift className="size-5" aria-hidden="true" />
@@ -42,6 +45,7 @@ export default function WebsiteHero({ newsletter, landing, notice, readers, prev
 								<span className="text-sm text-muted-foreground">{landing.offer.note}</span>
 							</span>
 						</div>
+						</OfferWindow>
 					)}
 					<div
 						id={preview ? undefined : "subscribe"}

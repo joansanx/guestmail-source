@@ -132,6 +132,7 @@ const newsletterSchema = new mongoose.Schema(
 			allowedDomains: { type: [String], default: undefined },
 			// guestmail: what joining gives, like "10% off your next stay", and its code (lib/offer-code.js).
 			offerText: { type: String, trim: true },
+			offerUntil: String,
 			offerCode: { type: String, trim: true, uppercase: true },
 			offerUnique: { type: Boolean },
 		},

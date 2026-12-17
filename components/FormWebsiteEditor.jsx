@@ -1,5 +1,6 @@
 "use client";
 
+import { suggestedEnd, offerDeadline } from "@/lib/offer-expiry";
 import { offerPlan } from "@/lib/website-copy";
 import { createOfferDraft, suggestWebsite } from "@/app/(app)/newsletters/website/editor/assistant";
 import { Sparkles } from "lucide-react";
@@ -17,6 +18,7 @@ import { getThemeVariables, resolveTheme } from "@/lib/themes";
 export default function FormWebsiteEditor({ ai, site, landing, notice, readers }) {
 	const [language, setLanguage] = useState(landing.language);
 	const [confirmed, setConfirmed] = useState(false);
+	const [until, setUntil] = useState("");
 	const [bundle, setBundle] = useState(false);
 	const [workflow, setWorkflow] = useState(null);
 	const [brief, setBrief] = useState("");
@@ -24,7 +26,7 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 	const [idea, setIdea] = useState(null);
 	const [busy, generate] = useTransition();
 	const [saved, setSaved] = useState({
-		offerCode: "", offerText: "", description: site.description ?? "", socialLinks: (site.socialLinks ?? []).join("\n"),
+		offerUntil: site.offerUntil, offerCode: "", offerText: "", description: site.description ?? "", socialLinks: (site.socialLinks ?? []).join("\n"),
 		button: site.websiteTexts?.button ?? "", subscribed: site.websiteTexts?.subscribed ?? "",
 	});
 	const [draft, setDraft] = useState(saved);
@@ -59,7 +61,7 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 		start(async () => {
 			try {
 				const clean = Object.fromEntries(Object.entries(draft).map(([key, value]) => [key, value.trim()]));
-				const result = await saveWebsite(site.id, { ...clean, offerCode: clean.offerCode !== saved.offerCode ? clean.offerCode : "", socialLinks: links.links });
+				const result = await saveWebsite(site.id, { ...clean, changeExpiry: clean.offerUntil !== saved.offerUntil, offerCode: clean.offerCode !== saved.offerCode ? clean.offerCode : "", socialLinks: links.links });
 				if (result.error) return setMessage(result.error);
 				clean.socialLinks = links.links.join("\n");
 				setDraft(clean);
@@ -71,8 +73,9 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 		});
 	}
 
+	const cutoff = offerDeadline(draft.offerUntil, {timeZone: site.zone});
 	const copy = {
-		...landing, ...(draft.offerText && { offer: { title: landing.language === "es" ? "Consigue tu descuento" : "Get your discount", text: draft.offerText } }), about: draft.description.trim() || landing.about,
+		...landing, ...(cutoff && cutoff <= new Date() ? { offer: null } : draft.offerText && { offer: { title: landing.language === "es" ? "Consigue tu descuento" : "Get your discount", text: draft.offerText } }), about: draft.description.trim() || landing.about,
 		form: { ...landing.form, button: draft.button.trim() || landing.form.button, subscribed: draft.subscribed.trim() || landing.form.subscribed },
 	};
 
@@ -99,12 +102,12 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 					{ai && <section className="mt-5 grid gap-3 rounded-xl border bg-muted/40 p-4 text-sm">
 						<label className="grid gap-2 font-semibold">
 							<span className="flex items-center gap-2"><Sparkles className="size-4" />GuestMail AI</span>
-							<Textarea name="brief" disabled={busy || pending} maxLength={400} value={brief} onChange={(e) => { setBrief(e.target.value); setIdea(null); }}
+							<Textarea name="brief" disabled={busy || pending} maxLength={400} value={brief} onChange={(e) => { setUntil(suggestedEnd(e.target.value)); setBrief(e.target.value); setIdea(null); }}
 								placeholder="Invite guests to subscribe for weekend offers." />
 						</label>
 						<label className="flex items-center gap-2"><input type="checkbox" checked={bundle} disabled={busy || pending} onChange={(e) => { setBundle(e.target.checked); setIdea(null); }} />Include a direct booking offer</label>
 						<p className="text-xs text-muted-foreground">Leave out personal data. For an offer, include one whole percentage, such as 10%.</p>
-						{bundle && <p className="text-xs">Try “Offer 10% off from 1 to 30 June 2027, weekdays only, code JUNE”. Dates and conditions are shown as text. Your booking engine must enforce them.</p>}
+						{bundle && <p className="text-xs">Try “Offer 10% off from 1 to 30 June 2027, weekdays only, code JUNE”. Check the last day below. Your booking engine must enforce all redemption conditions.</p>}
 						{bundle && <select aria-label="Draft language" className="rounded border bg-background p-2" disabled={busy || pending} value={language} onChange={(e) => { setLanguage(e.target.value); setIdea(null); }}>
 							<option value="en">English</option><option value="es">Español</option>
 						</select>}
@@ -124,16 +127,21 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 							{plan ? <div className="grid gap-3">
 								<strong>Offer and discount code</strong>
 								<p data-no-translate>{plan.text} · {plan.code}</p>
+								<label className="grid gap-1">Last day of the offer
+									<Input type="date" name="expiry" value={until} disabled={pending} onChange={(e) => { setUntil(e.target.value); setConfirmed(false); }} />
+								</label>
+								<span data-no-translate>{site.zone}</span>
+								<p className="text-xs">The offer and its emails stop at midnight after this date. Leave blank for no expiry.</p>
 								<strong>Welcome email</strong>
 								<div data-no-translate><b>{idea.email.subject}</b><p className="mt-2">{idea.email.welcome}</p><p className="mt-2">{plan.text}</p><p>{plan.label} · {plan.code}</p></div>
 								<strong>Offer tag → Welcome email · Off</strong>
 								<p className="text-xs">Check the code in your booking engine. Saving replaces the current signup offer with this shared code. The email stays off until you activate the automation.</p>
 								<label className="flex items-start gap-2"><input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />I checked the offer, dates, conditions and email.</label>
 								<Button disabled={!confirmed || pending || busy || Boolean(workflow)} onClick={() => start(async () => {
-									const id = await createOfferDraft(site.id, brief, language, idea.email).catch(() => null);
+									const id = await createOfferDraft(site.id, brief, language, idea.email, until).catch(() => null);
 									if (!id) return setMessage("Could not create the automation. Check your drafts.");
 									setWorkflow(id);
-									setDraft({ ...draft, description: idea.description, button: idea.button, subscribed: idea.subscribed, offerCode: plan.code, offerText: plan.text });
+									setDraft({ ...draft, description: idea.description, button: idea.button, subscribed: idea.subscribed, offerUntil: until, offerCode: plan.code, offerText: plan.text });
 									setIdea(null);
 									setView("home");
 									setMessage("Automation saved off. Save to apply the website and offer.");
@@ -152,6 +160,11 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 					</div>}
 					<fieldset disabled={pending} className="mt-6 grid gap-5 text-sm font-medium">
 						{draft.offerCode && <strong data-no-translate>{draft.offerText} · {draft.offerCode}</strong>}
+						{(landing.offer || draft.offerCode) && <label className="grid gap-1">Last day of the offer
+							<Input type="date" disabled={Boolean(draft.offerCode)} {...field("offerUntil")} />
+							<span data-no-translate>{site.zone}</span>
+							<span className="text-xs text-muted-foreground">Extending the website offer does not extend an existing email automation.</span>
+						</label>}
 						<label className="grid gap-2">Description<Textarea rows={4} maxLength={200} {...field("description")} /></label>
 						<label className="grid gap-2">Subscribe button<Input maxLength={24} placeholder={landing.form.button} {...field("button")} /></label>
 						<label className="grid gap-2">Message after signup<Textarea maxLength={120} rows={2} placeholder={landing.form.subscribed} {...field("subscribed")} /></label>

@@ -25,6 +25,7 @@ const stepSchema = new mongoose.Schema(
 
 const automationSchema = new mongoose.Schema(
 	{
+		offerExpiresAt: Date,
 		newsletterId: { type: mongoose.Schema.Types.ObjectId, ref: "Newsletter", required: true },
 		name: { type: String, trim: true, required: true },
 		template: { type: String },

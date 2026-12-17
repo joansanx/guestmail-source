@@ -140,7 +140,8 @@ export async function saveWebsite(id, draft) {
 		id,
 		description: draft.description,
 		socialLinks: draft.socialLinks,
-		...(draft.offerCode && { signupForm: { offerText: draft.offerText, offerCode: draft.offerCode, offerUnique: false } }),
+		...(draft.offerCode && { signupForm: { offerText: draft.offerText, offerCode: draft.offerCode, offerUntil: draft.offerUntil || "", offerUnique: false } }),
+		...(!draft.offerCode && draft.changeExpiry && { signupForm: { offerUntil: draft.offerUntil || "" } }),
 		websiteTexts: { button: draft.button, subscribed: draft.subscribed },
 	});
 	if (failure) return toFormError(failure);

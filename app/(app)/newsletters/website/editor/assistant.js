@@ -60,7 +60,7 @@ export async function suggestWebsite(id, brief, language, bundle = false) {
 	}
 }
 
-export async function createOfferDraft(id, brief, language, email) {
+export async function createOfferDraft(id, brief, language, email, offerUntil) {
 	const { account, selected } = await requireRole("admin");
 	const plan = welcomePlan(brief, language, email);
 	if (!workflowEndpoint() || !plan || !selected || String(selected._id) !== id || isBlocked(account) || account.deletion?.requestedAt) return null;
@@ -69,6 +69,7 @@ export async function createOfferDraft(id, brief, language, email) {
 		trigger: "tag", tag: "offer", hours: 0, name: plan.code + " · " + plan.subject,
 		subject: plan.subject, body: plan.body,
 	});
+	if (offerUntil) input.offerUntil = offerUntil;
 	const { output, failure } = await runDashboardAction("create_automation", input);
 	return !failure && output.enabled === false ? output.id : null;
 }
