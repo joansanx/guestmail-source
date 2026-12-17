@@ -1,3 +1,5 @@
+import EditorialDesk from "@/components/EditorialDesk";
+import {editorialReady} from "@/lib/editorial";
 import { redirect } from "next/navigation";
 import HeaderPage from "@/components/HeaderPage";
 import LayoutNarrow from "@/components/LayoutNarrow";
@@ -32,6 +34,7 @@ export default async function AgentPage() {
 	return (
 		<LayoutNarrow>
 			<HeaderPage title="Content agent" parent={{ label: "Overview", href: "/" }} />
+			{editorialReady() && hasRole(role,"admin") && <EditorialDesk key={"desk-"+selected._id} id={String(selected._id)} name={selected.name} language={agent.output?.language??"en"}/>}
 			<PanelAgent
 				key={String(selected._id)}
 				newsletterId={String(selected._id)}
