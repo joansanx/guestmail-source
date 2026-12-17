@@ -15,10 +15,12 @@ import { parseSocialLinks } from "@/lib/social";
 import { getThemeVariables, resolveTheme } from "@/lib/themes";
 
 export default function FormWebsiteEditor({ ai, site, landing, notice, readers }) {
+	const [language, setLanguage] = useState(landing.language);
+	const [confirmed, setConfirmed] = useState(false);
 	const [bundle, setBundle] = useState(false);
 	const [workflow, setWorkflow] = useState(null);
 	const [brief, setBrief] = useState("");
-	const plan = bundle ? offerPlan(brief, landing.language) : null;
+	const plan = bundle ? offerPlan(brief, language) : null;
 	const [idea, setIdea] = useState(null);
 	const [busy, generate] = useTransition();
 	const [saved, setSaved] = useState({
@@ -102,11 +104,16 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 						</label>
 						<label className="flex items-center gap-2"><input type="checkbox" checked={bundle} disabled={busy || pending} onChange={(e) => { setBundle(e.target.checked); setIdea(null); }} />Include a direct booking offer</label>
 						<p className="text-xs text-muted-foreground">Leave out personal data. For an offer, include one whole percentage, such as 10%.</p>
-						{bundle && <p className="text-xs">Use “10% off direct bookings with code SUMMER”. No dates or extra conditions.</p>}
-						<Button disabled={busy || pending || brief.trim().length < 5 || (bundle && !plan)} onClick={() => generate(async () => {
+						{bundle && <p className="text-xs">Try “Offer 10% off from 1 to 30 June 2027, weekdays only, code JUNE”. Dates and conditions are shown as text. Your booking engine must enforce them.</p>}
+						{bundle && <select aria-label="Draft language" className="rounded border bg-background p-2" disabled={busy || pending} value={language} onChange={(e) => { setLanguage(e.target.value); setIdea(null); }}>
+							<option value="en">English</option><option value="es">Español</option>
+						</select>}
+						{bundle && brief && (!plan || plan.text.length > 120) && <p role="alert">Check the percentage, code and dates. Keep the offer within 120 characters.</p>}
+						<Button disabled={busy || pending || brief.trim().length < 5 || (bundle && (!plan || plan.text.length > 120))} onClick={() => generate(async () => {
 							setIdea(null);
 							setMessage("");
-							const result = await suggestWebsite(site.id, brief, landing.language).catch(() => null);
+							setConfirmed(false);
+							const result = await suggestWebsite(site.id, brief, bundle ? language : landing.language, bundle).catch(() => null);
 							if (result) setIdea(result);
 							else setMessage("No draft available. Check your request or try again later.");
 						})}>{busy ? "Writing…" : "Draft with AI"}</Button>
@@ -118,14 +125,15 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 								<strong>Offer and discount code</strong>
 								<p data-no-translate>{plan.text} · {plan.code}</p>
 								<strong>Welcome email</strong>
-								<div data-no-translate><b>{plan.subject}</b><p className="whitespace-pre-line">{plan.body}</p></div>
+								<div data-no-translate><b>{idea.email.subject}</b><p className="mt-2">{idea.email.welcome}</p><p className="mt-2">{plan.text}</p><p>{plan.label} · {plan.code}</p></div>
 								<strong>Offer tag → Welcome email · Off</strong>
 								<p className="text-xs">Check the code in your booking engine. Saving replaces the current signup offer with this shared code. The email stays off until you activate the automation.</p>
-								<Button disabled={pending || busy || Boolean(workflow)} onClick={() => start(async () => {
-									const id = await createOfferDraft(site.id, brief, landing.language).catch(() => null);
+								<label className="flex items-start gap-2"><input type="checkbox" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />I checked the offer, dates, conditions and email.</label>
+								<Button disabled={!confirmed || pending || busy || Boolean(workflow)} onClick={() => start(async () => {
+									const id = await createOfferDraft(site.id, brief, language, idea.email).catch(() => null);
 									if (!id) return setMessage("Could not create the automation. Check your drafts.");
 									setWorkflow(id);
-									setDraft({ ...draft, ...idea, offerCode: plan.code, offerText: plan.text });
+									setDraft({ ...draft, description: idea.description, button: idea.button, subscribed: idea.subscribed, offerCode: plan.code, offerText: plan.text });
 									setIdea(null);
 									setView("home");
 									setMessage("Automation saved off. Save to apply the website and offer.");

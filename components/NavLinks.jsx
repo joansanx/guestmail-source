@@ -14,8 +14,8 @@ export default function NavLinks({ websiteUrl, isAdmin, role = OWNER_ROLE, onNav
 	const website = websiteUrl
 		? { href: websiteUrl, label: "View website", icon: ExternalLink, external: true }
 		: { href: "/newsletters/website", label: "Website settings", icon: Globe, role: "admin" };
-	const items = websiteUrl === undefined ? NEWSLETTER_ITEMS : [NEWSLETTER_ITEMS[0], website, ...NEWSLETTER_ITEMS.slice(1)];
-	const groups = [items, [...ACCOUNT_ITEMS, ...(isAdmin ? [ADMIN_ITEM] : [])]]
+	const links = websiteUrl === undefined ? [] : [website];
+	const groups = [NEWSLETTER_ITEMS, [...links, ...ACCOUNT_ITEMS, ...(isAdmin ? [ADMIN_ITEM] : [])]]
 		.map((items) => items.filter((item) => hasRole(role, item.role ?? "member")))
 		.filter((items) => items.length > 0);
 
