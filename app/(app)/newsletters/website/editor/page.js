@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+import { hotelLive, hotelPreview } from "@/lib/hotel-setup";
 import { getPropertyTimeZone } from "@/lib/time-zone";
 import { workflowEndpoint } from "@/lib/automation-assistant";
 import FormWebsiteEditor from "@/components/FormWebsiteEditor";
@@ -19,7 +21,11 @@ export default async function WebsiteEditorPage() {
 		<>
 			<style dangerouslySetInnerHTML={{ __html: css }} />
 			<FormWebsiteEditor ai={Boolean(workflowEndpoint())} key={String(_id)}
-				site={serialize({ id: String(_id), zone: getPropertyTimeZone(newsletter), offerUntil: newsletter.signupForm?.offerUntil ?? "", name, imageUrl, description, socialLinks, websiteTexts, theme })}
+				site={serialize({ id: String(_id), ...((hotelPreview() || hotelLive()) && {
+					plan: newsletter.hotelCalendar, setup: true, preview: hotelPreview(), es: (await cookies()).get("locale")?.value === "es", slug: newsletter.slug,
+					archiveHost: newsletter.archiveHost, enabled: newsletter.archiveEnabled,
+					custom: Boolean(newsletter.websiteDomain?.host || (newsletter.archiveHost && !newsletter.archiveHost.endsWith(".myhotel.blog"))),
+				}), zone: getPropertyTimeZone(newsletter), offerUntil: newsletter.signupForm?.offerUntil ?? "", name, imageUrl, description, socialLinks, websiteTexts, theme })}
 				landing={getLandingCopy({ ...newsletter, description: "", websiteTexts: null })}
 				notice={getSiteNotice(newsletter)} readers={await countReaders(newsletter)} />
 		</>

@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import { accountScoped } from "../lib/account-scope.js";
 
-export const API_KEY_LEVELS = ["full", "signups"];
+export const API_KEY_LEVELS = ["full", "signups", "editor"];
 
 const apiKeySchema = new mongoose.Schema(
 	{

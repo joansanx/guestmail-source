@@ -38,7 +38,7 @@ export default function DocsPage() {
 						<LinkApp href="/api-keys" className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
 							API keys page
 						</LinkApp>
-						. Full access for scripts and AI assistants; signups only for signup forms in your website&apos;s code. Keys are shown once.
+						. Choose Editorial drafts for writing assistants or Signups only for public forms. Keys are shown once.
 					</p>
 				</Step>
 				<Step number="2" title="Make a request">

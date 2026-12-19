@@ -14,7 +14,8 @@ import { isLoopbackRedirect } from "@/lib/oauth-rules";
 
 export const metadata = { title: "Connect an app" };
 
-const ACCESS = [
+const preview = process.env.GUESTMAIL_PREVIEW === "true";
+const ACCESS = preview ? ["List hotel sites and create article and email drafts"] : [
 	"Read and change your newsletter, campaigns, contacts and domains",
 	"Send campaigns to your subscribers",
 	"Create and revoke API keys, and open billing",
@@ -62,7 +63,7 @@ export default async function ConsentPage({ searchParams }) {
 								</li>
 							))}
 						</ul>
-						<p className="text-xs text-muted-foreground">The same access as a full access API key.</p>
+						<p className="text-xs text-muted-foreground">{preview ? "Drafts only. Cannot publish or send." : "The same access as a full access API key."}</p>
 					</div>
 					<form action={switchAccount} className="flex items-center justify-between gap-3 border-t border-border/60 bg-muted/40 px-4 py-2.5">
 						<input type="hidden" name="oauth_query" value={query} />

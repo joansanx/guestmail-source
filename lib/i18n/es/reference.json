@@ -1,4 +1,9 @@
 {
+  "Key permissions": "Permisos de las claves",
+  "Full access or editorial drafts": "Acceso completo o borradores editoriales",
+  "Lists sites and saves article and email drafts across the account. Keep this key private.": "Lista las webs y guarda borradores de artículos y correos en toda la cuenta. Mantén esta clave en privado.",
+  "For editorial work, use an Editorial drafts bearer key with /mcp or import /api/v1/editor.json. OAuth grants full access. Call list_blog_sites first, then create_blog_draft once for web and once for email. Review both links before publishing or sending.": "Para trabajo editorial, usa una clave Bearer de Borradores editoriales con /mcp o importa /api/v1/editor.json. OAuth concede acceso completo. Llama a list_blog_sites y después a create_blog_draft una vez para web y otra para email. Revisa ambos enlaces antes de publicar o enviar.",
+  ". Choose Editorial drafts for writing assistants or Signups only for public forms. Keys are shown once.": ". Elige Borradores editoriales para asistentes de redacción o Solo altas para formularios públicos. Las claves se muestran una vez.",
   "All articles": "Todos los artículos",
   "Start": "Inicio",
   "Getting started": "Primeros pasos",

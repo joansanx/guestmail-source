@@ -1,5 +1,6 @@
 "use client";
 
+import HotelSetup from "@/components/HotelSetup";
 import { suggestedEnd, offerDeadline } from "@/lib/offer-expiry";
 import { offerPlan } from "@/lib/website-copy";
 import { createOfferDraft, suggestWebsite } from "@/app/(app)/newsletters/website/editor/assistant";
@@ -99,6 +100,7 @@ export default function FormWebsiteEditor({ ai, site, landing, notice, readers }
 				<aside className={(preview ? "hidden md:block " : "") + "w-full overflow-y-auto border-r p-6 md:w-80 lg:w-96"}>
 					<h1 className="text-xl font-semibold">Edit website</h1>
 					<p className="mt-2 text-sm text-muted-foreground">Saving updates your published website immediately.</p>
+					{site.setup && <HotelSetup site={site} disabled={busy || pending} apply={(description, copy = {}) => setDraft(current => ({...current, description, ...copy}))} />}
 					{ai && <section className="mt-5 grid gap-3 rounded-xl border bg-muted/40 p-4 text-sm">
 						<label className="grid gap-2 font-semibold">
 							<span className="flex items-center gap-2"><Sparkles className="size-4" />GuestMail AI</span>

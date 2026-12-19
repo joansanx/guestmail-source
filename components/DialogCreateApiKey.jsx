@@ -108,6 +108,7 @@ function FormApiKey() {
 }
 
 const LEVELS = [
+	{ value: "editor", label: "Editorial drafts", description: "Lists sites and creates drafts across this account. Cannot send, publish or access contacts." },
 	{
 		value: "full",
 		label: "Full access",

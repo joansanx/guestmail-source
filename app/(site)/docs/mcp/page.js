@@ -18,6 +18,11 @@ const LINK_CLASS = "font-medium text-foreground underline decoration-foreground/
 export default function McpPage() {
 	const appUrl = getAppUrl();
 	const mcpUrl = getMcpUrl(appUrl);
+	if (process.env.GUESTMAIL_PREVIEW === "true") return <main className="mx-auto max-w-xl space-y-6 p-8">
+		<h1 className="text-3xl font-semibold">GuestMail AI · MCP</h1>
+		<p>In this preview, Claude and ChatGPT can list your hotel sites and save article and email drafts. They cannot publish, send or access contacts. Connect via OAuth at {mcpUrl}.</p>
+		<p lang="es">En esta prueba, Claude y ChatGPT pueden listar las webs de tus hoteles y guardar borradores de artículos y correos. No pueden publicar, enviar ni acceder a contactos. Conéctalos por OAuth en {mcpUrl}.</p>
+	</main>;
 	const connectors = getMcpConnectors(appUrl);
 	const clients = getMcpClients(appUrl);
 	// guestmail: the same tools the server asks an assistant to confirm (lib/send-actions.js).
@@ -84,6 +89,9 @@ export default function McpPage() {
 
 				<section style={{ "--stagger": setups + 3 }} className="animate-enter">
 					<h2 className="text-xl font-semibold tracking-tight">Tools</h2>
+					<p className="mt-2 text-[15px] leading-7 text-pretty text-foreground/80">
+						{"For editorial work, use an Editorial drafts bearer key with /mcp or import /api/v1/editor.json. OAuth grants full access. Call list_blog_sites first, then create_blog_draft once for web and once for email. Review both links before publishing or sending."}
+					</p>
 					<p className="mt-2 text-[15px] leading-7 text-pretty text-foreground/80">
 						A signups only key sees add_contact alone. Each tool&apos;s inputs and outputs are in the{" "}
 						<Link href="/docs/api" className={LINK_CLASS}>

@@ -47,7 +47,7 @@ export default function AuthenticationPage() {
 				<BlockCode title="Header" className="mt-4" code="Authorization: Bearer mc_…" />
 			</Section>
 
-			<Section title="Two levels" stagger={2}>
+			<Section title="Key permissions" stagger={2}>
 				<div className="overflow-hidden rounded-xl shadow-border">
 					<table className="w-full text-left text-sm">
 						<thead>
@@ -63,6 +63,10 @@ export default function AuthenticationPage() {
 									Every endpoint and MCP tool, including creating and revoking keys. Keep it on a server or in your AI assistant&apos;s
 									settings.
 								</td>
+							</tr>
+							<tr>
+								<td className="py-3 pr-4 pl-4 font-medium whitespace-nowrap">Editorial drafts</td>
+								<td className="py-3 pr-4 text-muted-foreground">Lists sites and saves article and email drafts across the account. Keep this key private.</td>
 							</tr>
 							<tr>
 								<td className="py-3 pr-4 pl-4 font-medium whitespace-nowrap">Signups only</td>
