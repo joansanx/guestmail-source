@@ -16,7 +16,7 @@ import {
 	SectionTemplates,
 	SectionText,
 } from "@/components/marketing/SectionsLanding";
-import { isCloud } from "@/lib/config";
+import { hasMarketingSite } from "@/lib/config";
 import { getPage, getPost, listPosts } from "@/lib/marketing/content";
 import { DEMO_TABS } from "@/lib/marketing/landing-demo";
 import { DEMO_VENUES } from "@/lib/marketing/landing-templates";
@@ -28,7 +28,7 @@ import { cn } from "@/lib/utils";
 // files in app/(site) and app/(site-es) only say which page and which language. A self-hosted server has none of them:
 // proxy.js already answers 404 for the ones it knows by name, and this does for the rest.
 function requireCloud() {
-	if (!isCloud()) notFound();
+	if (!hasMarketingSite()) notFound();
 }
 
 export function getSiteMetadata(lang, slug) {

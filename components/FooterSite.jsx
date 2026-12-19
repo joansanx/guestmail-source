@@ -2,7 +2,7 @@ import Link from "next/link";
 import ButtonThemeToggle from "@/components/ButtonThemeToggle";
 import LogoWordmark from "@/components/LogoWordmark";
 import { FooterCredit, FooterNote } from "@/components/SiteExtensions";
-import { isCloud } from "@/lib/config";
+import { hasMarketingSite } from "@/lib/config";
 import { currentYear } from "@/lib/format";
 import { SOURCE_URL } from "@/lib/site";
 import { siteExtensions } from "@/lib/site-extensions";
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 // GuestMail Cloud the marketing site's columns, credit and company take its place.
 export default function FooterSite({ lang }) {
 	// guestmail: the marketing site's other languages bring their own footer (lib/marketing/site-extensions.js).
-	const cloudFooter = isCloud() ? (siteExtensions.langs?.[lang] ?? siteExtensions).footer : null;
+	const cloudFooter = hasMarketingSite() ? (siteExtensions.langs?.[lang] ?? siteExtensions).footer : null;
 	const { tagline, columns, company, homePath = "/" } = cloudFooter ?? SELF_HOSTED_FOOTER;
 	return (
 		<footer className="border-t border-border/60">

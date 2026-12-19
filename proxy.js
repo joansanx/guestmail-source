@@ -2,7 +2,7 @@ import { getSessionCookie } from "better-auth/cookies";
 import { NextResponse } from "next/server";
 import { PRIVATE_PATHS } from "@/app/robots";
 import { getArchiveHostUrl } from "@/lib/archive-hosts";
-import { isCloud } from "@/lib/config";
+import { hasMarketingSite } from "@/lib/config";
 import { resolveArchiveHost } from "@/lib/host-routing";
 import { siteExtensions } from "@/lib/site-extensions";
 
@@ -124,7 +124,7 @@ export async function proxy(request) {
 	// GuestMail Cloud's marketing site (site extensions): its landing page shows at / to signed-out visitors, rendered
 	// at landingPath, which never shows in the address bar. A self-hosted server has none of its pages.
 	const { landingPath, publicPages, isPublicPath } = siteExtensions;
-	if (isCloud()) {
+	if (hasMarketingSite()) {
 		if (pathname === "/" && landingPath) return hasSession ? NextResponse.next() : rewriteTo(request, landingPath);
 		if (pathname === landingPath) return NextResponse.redirect(new URL("/", request.url), 308);
 		// guestmail: a public page's twin in Markdown, like /pricing.md, is rendered by one route (lib/marketing/site-pages.js).

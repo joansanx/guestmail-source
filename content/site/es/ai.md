@@ -21,7 +21,7 @@ Los ejemplos usan textos preparados. Para las peticiones personalizadas, Qwen 3 
 
 ## Dónde usa GuestMail la IA: la revisión de contenido
 
-Antes de que salga una campaña, una revisión automática puede leer su asunto, su nombre de remitente y su contenido para buscar phishing, malware, estafas y contenido explícito. La revisión funciona con el modelo Gemini de Google, a través de OpenRouter, con servidores en Estados Unidos. Los emails y los teléfonos que haya en el texto se sustituyen por marcas antes de que salga. La revisión nunca recibe tus contactos, ningún dato de huéspedes ni los nombres de tus autores.
+Antes de que salga una campaña, una revisión automática puede leer su asunto, su nombre de remitente y su contenido para buscar phishing, malware, estafas y contenido explícito. La revisión funciona con el modelo DeepSeek, a través de OpenRouter. Los emails y los teléfonos que haya en el texto se sustituyen por marcas antes de que salga. No adjuntamos listas de contactos ni registros de reservas. Evita incluir datos personales en los textos y las instrucciones.
 
 La revisión no rechaza una campaña por sí sola. Cuando una parece claramente dañina se queda en espera, y una persona de GuestMail decide si se envía tal como la escribiste. La revisión puede equivocarse en los dos sentidos. Si crees que retuvo una campaña por error, escribe a {{support_email}}.
 
@@ -51,3 +51,5 @@ GuestMail tiene un servidor MCP y una API REST. Con ellos puedes conectar el asi
 ## Tus derechos sobre el uso de la IA en GuestMail
 
 Puedes preguntar qué concluyó la revisión de contenido sobre una de tus campañas y pedir que la revise una persona. Para cualquier asunto sobre datos personales, consulta la [política de privacidad](/es/privacy).
+
+DeepSeek redacta las guías de destino a partir de fuentes públicas a través de OpenRouter. Qwen revisa el borrador y el correo en nuestro servidor. Tú decides si los apruebas.

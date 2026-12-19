@@ -50,7 +50,7 @@ GuestMail pone sus propias cookies cuando inicias sesión y usas el panel: una q
 
 Algunos de estos proveedores están fuera del Espacio Económico Europeo. Las transferencias a proveedores de Estados Unidos se apoyan en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.
 
-Lo que llega a OpenRouter y al modelo Gemini de Google se limita al texto de tus campañas, con los emails y los teléfonos sustituidos por marcas, y a tu brief, sin contactos ni nombres de autores. OpenRouter solo lo envía a proveedores que no recogen esos datos para guardarlos ni para entrenar sus modelos.
+Lo que llega a OpenRouter y al modelo DeepSeek se limita al texto de tus campañas, con los emails y los teléfonos sustituidos por marcas, a tu brief y a fuentes públicas. No adjuntamos listas de contactos ni registros de reservas. Evita incluir datos personales en los textos y las instrucciones. Pedimos a OpenRouter que excluya a los proveedores que recopilan datos para entrenamiento.
 
 GuestMail no vende datos personales. La misma lista, con el aviso que recibes antes de que cambie, está en la página de [subencargados](/es/subprocessors).
 

@@ -23,7 +23,7 @@ GuestMail's subprocessors are the companies that handle personal data for it: ho
 
 Transfers to providers in the United States rely on the EU-US Data Privacy Framework or on the standard contractual clauses approved by the European Commission.
 
-The automated check and the content agent use Google's Gemini model through OpenRouter. What reaches them is the subject, the sender name and the text of your campaigns, and your brief. Email addresses and phone numbers in a campaign's text are replaced by placeholders before it leaves. OpenRouter only sends it to providers that don't collect it to store it or to train their models. Neither receives your contacts, any guest data or the names of your authors.
+The automated check and the content agent use the DeepSeek model through OpenRouter. OpenRouter receives the subject, the sender name and the text of your campaigns, your brief and public sources. Email addresses and phone numbers in a campaign's text are replaced by placeholders before it leaves. We ask OpenRouter to exclude providers that collect data for training. We do not attach contact lists or booking records. Keep personal details out of your copy and instructions.
 
 ## What no GuestMail subprocessor receives
 

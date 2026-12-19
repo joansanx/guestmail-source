@@ -71,6 +71,10 @@ export function SectionHero({ lang, title, lead, strings }) {
 			<Button asChild size="lg" className="mt-8 h-[42px]! rounded-lg px-5">
 				<Link href="/signin">{strings.start} <ArrowRight data-icon="inline-end" /></Link>
 			</Button>
+			<nav className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm underline decoration-muted-foreground/50 underline-offset-4">
+				<Link href={lang==="es"?"/help/hotels?lang=es":"/help/hotels"}>{lang==="es"?"Guía para hoteles":"Hotel guide"}</Link>
+				<Link href={lang==="es"?"/help/changelog?lang=es":"/help/changelog"}>{lang==="es"?"Novedades":"What’s new"}</Link>
+			</nav>
 			{areSalesPaused() && <p className="mt-3 text-xs text-muted-foreground">{strings.salesBand.split(".")[0]}.</p>}
 		</section>
 	);

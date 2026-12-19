@@ -21,7 +21,7 @@ The examples use prepared text. For a custom request, Qwen 3 (1.7B) runs on our 
 
 ## Where GuestMail uses AI: the content check
 
-Before a campaign goes out, an automated check can read its subject, its sender name and its content to look for phishing, malware, scams and explicit content. The check runs on Google's Gemini model, reached through OpenRouter, with servers in the United States. Email addresses and phone numbers in the text are replaced by placeholders before it leaves. The check never receives your contacts, any guest data or the names of your authors.
+Before a campaign goes out, an automated check can read its subject, its sender name and its content to look for phishing, malware, scams and explicit content. The check runs on the DeepSeek model, reached through OpenRouter. Email addresses and phone numbers in the text are replaced by placeholders before it leaves. We do not attach contact lists or booking records. Keep personal details out of your copy and instructions.
 
 The check does not refuse a campaign on its own. When one looks clearly harmful it waits, and a person at GuestMail decides whether it is sent as you wrote it. The check can be wrong in both directions. If you think it held a campaign by mistake, write to {{support_email}}.
 
@@ -51,3 +51,5 @@ GuestMail has an MCP server and a REST API. With them you can connect an AI assi
 ## Your rights over GuestMail's use of AI
 
 You can ask what the content check concluded about one of your campaigns and ask a person to review it. For anything about personal data, see the [privacy policy](/privacy).
+
+DeepSeek drafts destination guides from public sources through OpenRouter. Qwen reviews the draft and the email on our server. You decide whether to approve them.

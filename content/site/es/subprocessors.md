@@ -23,7 +23,7 @@ Los subencargados de GuestMail son las empresas que tratan datos personales por 
 
 Las transferencias a proveedores de Estados Unidos se apoyan en el Marco de Privacidad de Datos UE-EE. UU. o en las cláusulas contractuales tipo aprobadas por la Comisión Europea.
 
-La revisión automática y el agente de contenido usan el modelo Gemini de Google a través de OpenRouter. Lo que les llega es el asunto, el nombre del remitente y el texto de tus campañas, y tu brief. Los emails y los teléfonos que haya en el texto de una campaña se sustituyen por marcas antes de que salga. OpenRouter solo lo envía a proveedores que no recogen esos datos para guardarlos ni para entrenar sus modelos. Ninguno de los dos recibe tus contactos, ningún dato de huéspedes ni los nombres de tus autores.
+La revisión automática y el agente de contenido usan el modelo DeepSeek a través de OpenRouter. OpenRouter recibe el asunto, el nombre del remitente y el texto de tus campañas, tu brief y fuentes públicas. Los emails y los teléfonos que haya en el texto de una campaña se sustituyen por marcas antes de que salga. Pedimos a OpenRouter que excluya a los proveedores que recopilan datos para entrenamiento. No adjuntamos listas de contactos ni registros de reservas. Evita incluir datos personales en los textos y las instrucciones.
 
 ## Qué no recibe ningún subencargado de GuestMail
 

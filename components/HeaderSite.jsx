@@ -5,7 +5,7 @@ import ButtonSearch from "@/components/ButtonSearch";
 import LinkPopover from "@/components/LinkPopover";
 import LogoWordmark from "@/components/LogoWordmark";
 import { Button } from "@/components/ui/button";
-import { isCloud } from "@/lib/config";
+import { hasMarketingSite } from "@/lib/config";
 import { siteExtensions } from "@/lib/site-extensions";
 
 // Public pages are static, so the header can't tell who's signed in: signing in leads signed-in users on to the dashboard.
@@ -14,7 +14,7 @@ import { siteExtensions } from "@/lib/site-extensions";
 // link to a section of the same page (components/LinkPopover.jsx).
 export default function HeaderSite({ lang }) {
 	// guestmail: the marketing site's other languages bring their own links and home (lib/marketing/site-extensions.js).
-	const { headerLinks, headerAction, siteLinks = LINKS, homePath = "/", getAnnouncement } = isCloud() ? (siteExtensions.langs?.[lang] ?? siteExtensions) : { headerLinks: [], headerAction: null };
+	const { headerLinks, headerAction, siteLinks = LINKS, homePath = "/", getAnnouncement } = hasMarketingSite() ? (siteExtensions.langs?.[lang] ?? siteExtensions) : { headerLinks: [], headerAction: null };
 	const links = [...headerLinks, ...siteLinks];
 	// guestmail: a band over the header, which scrolls away with the page, and the links in the menu up to a laptop's
 	// width when there are more than fit beside the logo. With the band in view the header sits lower, so the menu opens
