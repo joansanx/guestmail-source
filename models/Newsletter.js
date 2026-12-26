@@ -2,6 +2,7 @@ import { PROPERTY_TIME_ZONE, readTimeZone } from "../lib/time-zone.js";
 import mongoose from "mongoose";
 import { accountScoped } from "../lib/account-scope.js";
 import { contentReviewSchema } from "../lib/content-review-schema.js";
+import { SIGNUP_NOTICES } from "../lib/signup-notice-rules.js";
 import { SUMMARY_FREQUENCIES } from "../lib/summary.js";
 
 const newsletterSchema = new mongoose.Schema(
@@ -203,6 +204,8 @@ const newsletterSchema = new mongoose.Schema(
 		// (lib/summary.js), weekly while unset.
 		notifications: {
 			summary: { type: String, enum: SUMMARY_FREQUENCIES },
+			// guestmail: an email to the owner for each new signup (lib/signup-notice-rules.js), on while unset.
+			signups: { type: String, enum: SIGNUP_NOTICES },
 		},
 		// The last summary email claimed, which a second delivery of its job doesn't send again (lib/summary-send.js).
 		// Apart from notifications, which a save of the settings replaces whole.

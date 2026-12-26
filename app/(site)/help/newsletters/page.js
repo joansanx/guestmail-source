@@ -8,6 +8,7 @@ import { formatWindow } from "@/lib/format";
 import { getHelpHref, getHelpPageMetadata } from "@/lib/help";
 import { INBOX_CHECK_LIMIT } from "@/lib/inbox-check";
 import { MAX_NEWSLETTERS_PER_ACCOUNT, SLUG_CHANGES } from "@/lib/newsletters";
+import { SIGNUP_NOTICE_CAP } from "@/lib/signup-notice-rules";
 import { SUMMARY_BARS, SUMMARY_HOUR } from "@/lib/summary";
 import { MAX_TEAM_MEMBERS } from "@/lib/team-rules";
 
@@ -227,6 +228,12 @@ export default function NewslettersPage() {
 					<p>
 						Share this week opens a page with your newsletter&apos;s name and its own totals, never a subscriber, to post on X or
 						LinkedIn. <Link href="/docs/api#get-summary">Get a summary</Link> in the API returns the same numbers.
+					</p>
+					<p>
+						New signup email, on the same page, emails you each time someone new signs up through the newsletter&apos;s website or a
+						form on your site, saying who they are and where they signed up. It&apos;s on until you turn it off, and stops at{" "}
+						{SIGNUP_NOTICE_CAP} an hour: past that, one email says the rest are in your contacts. Contacts you add, import or send
+						through the API don&apos;t email you.
 					</p>
 
 					<h2 id="inbox-check" data-cloud>Getting GuestMail&apos;s emails in your inbox</h2>

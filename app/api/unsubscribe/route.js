@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectDb } from "@/lib/db";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
+import { redirectTo } from "@/lib/redirect";
 import { moveContact } from "@/lib/status-changes";
 import { verifyUnsubscribeToken } from "@/lib/unsubscribe";
 import Campaign from "@/models/Campaign";
@@ -57,19 +58,14 @@ async function unsubscribe({ contactId, newsletterId }, via) {
 	);
 }
 
-function redirectToPage(request, params) {
-	const url = new URL("/unsubscribe", request.url);
-	for (const [key, value] of Object.entries(params)) {
-		if (value) url.searchParams.set(key, value);
-	}
-	const response = NextResponse.redirect(url, 303);
-	response.headers.set("Cache-Control", "no-store");
-	return response;
+function redirectToPage(params) {
+	const query = new URLSearchParams(Object.entries(params).filter(([, value]) => value)).toString();
+	return redirectTo(`/unsubscribe${query ? `?${query}` : ""}`, 303, NO_STORE);
 }
 
 // Some mail apps open the List-Unsubscribe URL in a browser: never change anything on GET.
 export function GET(request) {
-	return redirectToPage(request, { token: new URL(request.url).searchParams.get("token") });
+	return redirectToPage({ token: new URL(request.url).searchParams.get("token") });
 }
 
 // RFC 8058 one-click endpoint. The confirmation page form posts here too, with source=page.
@@ -80,7 +76,7 @@ export async function POST(request) {
 
 	function respond(status, pageStatus) {
 		if (!isPageForm) return new NextResponse(null, { status, headers: NO_STORE });
-		return redirectToPage(request, {
+		return redirectToPage({
 			token: pageStatus === "invalid" ? null : token,
 			status: pageStatus,
 		});

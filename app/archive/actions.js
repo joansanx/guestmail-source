@@ -15,6 +15,7 @@ import { getInbox } from "@/lib/inbox-links";
 import { findSignupNewsletterWithScale } from "@/lib/public-newsletters";
 import { getClientIp, isRateLimited } from "@/lib/rate-limit";
 import { queueConfirmationEmail, queueWelcomeEmail } from "@/lib/sending";
+import { notifySignup } from "@/lib/signup-notice";
 import { getOfferCode, saveOfferCode } from "@/lib/offer-code";
 import { toSignupFormSettings } from "@/lib/signup-form";
 import { normalizeEmail } from "@/lib/validation";
@@ -84,6 +85,8 @@ export async function subscribe(_state, formData) {
 	} catch {
 		return { error: CONSENT_UNAVAILABLE };
 	}
+	// guestmail: the owner hears of each new signup (lib/signup-notice.js).
+	if (created) after(() => notifySignup({ newsletter, contact }));
 	const isPending = contact.status === "pending";
 	if (isSendingEnabled() && (isPending || (created && contact.status === "active"))) {
 		const queue = isPending ? queueConfirmationEmail : queueWelcomeEmail;

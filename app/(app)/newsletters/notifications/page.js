@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import CardSignupEmail from "@/components/CardSignupEmail";
 import CardSummaryEmail from "@/components/CardSummaryEmail";
 import HeaderPage from "@/components/HeaderPage";
 import LayoutNarrow from "@/components/LayoutNarrow";
@@ -8,6 +9,7 @@ import { gravatarHash } from "@/lib/gravatar";
 import { NOTIFICATIONS_SECTION, SETTINGS_PARENT, SETTINGS_PATH } from "@/lib/newsletter-sections";
 import { ADD_NEWSLETTER_PATH } from "@/lib/newsletters";
 import { requireRole } from "@/lib/selected-newsletter";
+import { SIGNUP_NOTICE_CAP, getSignupNotice } from "@/lib/signup-notice-rules";
 import { SUMMARY_HOUR, getSummaryFrequency, isSummaryEligible } from "@/lib/summary";
 import { OWNER_ROLE } from "@/lib/team-rules";
 import Newsletter from "@/models/Newsletter";
@@ -37,6 +39,7 @@ export default async function NotificationsPage() {
 					recipient={getSummaryRecipient(user)}
 					stagger={1}
 				/>
+				<CardSignupEmail key={`signups-${newsletterId}`} newsletterId={newsletterId} notice={getSignupNotice(newsletter)} cap={SIGNUP_NOTICE_CAP} stagger={2} />
 			</div>
 		</LayoutNarrow>
 	);
